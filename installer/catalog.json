@@ -47,7 +47,8 @@
       "versionCode": 107,
       "minSdk": 28,
       "bytes": 7518395,
-      "sha256": "5f1a3d4ba58a21e13bc40af565a68f0462e285e6e65096da3c8fc2f16fa91910"
+      "sha256": "5f1a3d4ba58a21e13bc40af565a68f0462e285e6e65096da3c8fc2f16fa91910",
+      "github": "Aowa048/geely-sound-updates"
     },
     {
       "id": "yandexmusiclite",
@@ -64,7 +65,8 @@
       "versionCode": 66,
       "minSdk": 25,
       "bytes": 9278923,
-      "sha256": "fbd32522b7856a2fda0c52db83bc17226b0b8e1af4fe1718b04a289c6bbaa04f"
+      "sha256": "fbd32522b7856a2fda0c52db83bc17226b0b8e1af4fe1718b04a289c6bbaa04f",
+      "github": "KorenskoyR/YandexMusicLite"
     }
   ]
 }

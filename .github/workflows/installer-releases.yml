@@ -1,0 +1,54 @@
+name: Update installer releases
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/installer-releases.yml'
+      - 'scripts/sync-installer-releases.mjs'
+      - 'installer/lib/**'
+      - 'installer/catalog.json'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: installer-releases
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch and verify latest APKs
+        id: sync
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/sync-installer-releases.mjs
+      - name: Publish changed catalog and APKs
+        id: commit
+        run: |
+          git add -- installer/catalog.json installer/assets/apps installer/licenses
+          if git diff --cached --quiet; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Update latest installer APKs from upstream releases'
+            git push origin HEAD:main
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Rebuild GitHub Pages after bot commit
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Report synchronization failure
+        if: steps.sync.outcome == 'failure'
+        run: exit 1
