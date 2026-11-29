@@ -39,7 +39,7 @@
       "name": "GeelySound",
       "author": "Aowa048",
       "description": "Музыкальный плеер: онлайн-сервисы, радио и музыка с флешки.",
-      "file": "assets/apps/GeelySound-1.07-release.apk",
+      "file": "assets/apps/geelysound-latest.apk",
       "icon": "assets/icons/geelysound.svg",
       "sourceUrl": "https://github.com/Aowa048/geely-sound-updates/releases/tag/v1.07",
       "package": "com.geelysound.player",
@@ -48,14 +48,15 @@
       "minSdk": 28,
       "bytes": 7518395,
       "sha256": "5f1a3d4ba58a21e13bc40af565a68f0462e285e6e65096da3c8fc2f16fa91910",
-      "github": "Aowa048/geely-sound-updates"
+      "github": "Aowa048/geely-sound-updates",
+      "githubAssetId": 800402010
     },
     {
       "id": "yandexmusiclite",
       "name": "YandexMusicLite",
       "author": "KorenskoyR",
       "description": "Неофициальный клиент Яндекс Музыки с «Моей волной», радио и офлайн-режимом.",
-      "file": "assets/apps/YandexMusicLite-1.16.2.apk",
+      "file": "assets/apps/yandexmusiclite-latest.apk",
       "icon": "assets/icons/yandexmusiclite.png",
       "sourceUrl": "https://github.com/KorenskoyR/YandexMusicLite/releases/tag/v1.16.2",
       "sourceArchive": "https://github.com/KorenskoyR/YandexMusicLite/archive/refs/tags/v1.16.2.zip",
@@ -66,7 +67,8 @@
       "minSdk": 25,
       "bytes": 9278923,
       "sha256": "fbd32522b7856a2fda0c52db83bc17226b0b8e1af4fe1718b04a289c6bbaa04f",
-      "github": "KorenskoyR/YandexMusicLite"
+      "github": "KorenskoyR/YandexMusicLite",
+      "githubAssetId": 798460519
     }
   ]
 }
