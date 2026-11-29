@@ -1,0 +1,9 @@
+service galaxysplit_ex5_helper /system/bin/sh /vendor/etc/galaxysplit-ex5-helper.sh
+    user root
+    group root
+    disabled
+    oneshot
+    seclabel u:r:su:s0
+
+on property:sys.boot_completed=1
+    start galaxysplit_ex5_helper

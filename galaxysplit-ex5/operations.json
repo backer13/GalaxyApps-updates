@@ -94,5 +94,45 @@
     "parameters": {
       "user": "^[0-9]{1,4}$"
     }
+  },
+  "root": {
+    "command": "id -u"
+  },
+  "product": {
+    "command": "getprop ro.build.product"
+  },
+  "autostartPrepare": {
+    "command": "if [ \"$(id -u)\" != 0 ]; then echo \"Root ADB required\" >&2; exit 1; fi; d=/data/local/tmp/galaxysplit-ex5-autostart; if [ -L \"$d\" ] || { [ -e \"$d\" ] && { [ ! -d \"$d\" ] || [ \"$(stat -c %u \"$d\")\" != 0 ]; }; }; then exit 1; fi; mkdir -p \"$d\" && chmod 0700 \"$d\"; for f in galaxysplit-ex5.rc galaxysplit-ex5-helper.sh configure-init.sh; do if [ -L \"$d/$f\" ] || { [ -e \"$d/$f\" ] && { [ ! -f \"$d/$f\" ] || [ \"$(stat -c %u \"$d/$f\")\" != 0 ]; }; }; then exit 1; fi; done"
+  },
+  "autostartConfigure": {
+    "command": "sh /data/local/tmp/galaxysplit-ex5-autostart/configure-init.sh {mode} {user}",
+    "parameters": {
+      "mode": "^(Status|Enable|Disable)$",
+      "user": "^[0-9]{1,4}$"
+    }
+  },
+  "autostartCleanup": {
+    "command": "rm -f /data/local/tmp/galaxysplit-ex5-autostart/galaxysplit-ex5.rc /data/local/tmp/galaxysplit-ex5-autostart/galaxysplit-ex5-helper.sh /data/local/tmp/galaxysplit-ex5-autostart/configure-init.sh; rmdir /data/local/tmp/galaxysplit-ex5-autostart 2>/dev/null || true"
+  },
+  "serviceState": {
+    "command": "getprop init.svc.galaxysplit_ex5_helper"
+  },
+  "serviceStop": {
+    "command": "if [ -n \"$(getprop init.svc.galaxysplit_ex5_helper)\" ]; then setprop ctl.stop galaxysplit_ex5_helper; fi"
+  },
+  "serviceStart": {
+    "command": "if [ -n \"$(getprop init.svc.galaxysplit_ex5_helper)\" ]; then setprop ctl.start galaxysplit_ex5_helper; echo started; else echo pending-reboot; fi"
+  },
+  "batterySet": {
+    "command": "cmd deviceidle whitelist +ru.galaxysplit.ex5test"
+  },
+  "batteryGet": {
+    "command": "cmd deviceidle whitelist"
+  },
+  "bootHelperLog": {
+    "command": "cat /data/misc/galaxysplit-ex5/helper.log"
+  },
+  "removeUpload": {
+    "command": "rm -f /data/local/tmp/galaxysplit-ex5-test.apk"
   }
 }

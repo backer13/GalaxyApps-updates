@@ -1,9 +1,26 @@
 {
-  "version": "0.03",
+  "version": "0.04",
   "package": "ru.galaxysplit.ex5test",
   "apk": {
-    "file": "GalaxySplit-EX5-0.03-Exit-And-Overlay-Fix.apk",
-    "bytes": 899313,
-    "sha256": "af38ff2aaf29705b6012b7b034daca171b58d00dcb8de6128443020846dde4c1"
-  }
+    "file": "GalaxySplit-EX5-0.04-Autostart.apk",
+    "bytes": 623537,
+    "sha256": "aa499de596a0deab1f2d04cf5727e05586e4a2f2a6404ffbf6ed8a7c4da24340"
+  },
+  "autostart": [
+    {
+      "file": "galaxysplit-ex5.rc",
+      "bytes": 228,
+      "sha256": "af7c37c0efb29a15231fbf7727ed196e45becc9416e0038902359ccb1beba30a"
+    },
+    {
+      "file": "galaxysplit-ex5-helper.sh",
+      "bytes": 2019,
+      "sha256": "b0e4632a80c0dd81a4ac9aec53847fcb89a388710859f287f0b0cb936925c4a3"
+    },
+    {
+      "file": "configure-init.sh",
+      "bytes": 3458,
+      "sha256": "a104b392dd9a4a3ba997a64a5be889a3778cbf786d10d42abd0937499780c26f"
+    }
+  ]
 }
