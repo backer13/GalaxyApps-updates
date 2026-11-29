@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "name": "GalaxyApps · Starship 7",
+  "apps": [
+    {
+      "id": "galaxysplit",
+      "name": "GalaxySplit",
+      "author": "Den Topchiev",
+      "description": "Два или три приложения на экране, пресеты, быстрая замена и боковые камеры.",
+      "file": "assets/apps/GalaxySplit-1.54-Three-Windows.apk",
+      "icon": "assets/icons/galaxysplit.png",
+      "sourceUrl": "https://github.com/backer13/GalaxyApps-updates/blob/main/galaxysplit/README.md",
+      "requiresPlatform": true,
+      "package": "ru.galaxysplit",
+      "version": "1.54",
+      "versionCode": 1055,
+      "minSdk": 28,
+      "bytes": 526447,
+      "sha256": "25eca4083b12b9d14a1eb4ebf95892bc7843e587f1c8e55c70543721901d56af"
+    },
+    {
+      "id": "galaxybar",
+      "name": "GalaxyBar",
+      "author": "Den Topchiev",
+      "description": "Панель ярлыков, виджеты автомобиля, статистика поездок и боковые камеры.",
+      "file": "assets/apps/GalaxyBar-1.71-Trip-Cameras.apk",
+      "icon": "assets/icons/galaxybar.png",
+      "sourceUrl": "https://github.com/backer13/GalaxyApps-updates/blob/main/galaxybar/README.md",
+      "requiresPlatform": true,
+      "package": "ru.galaxybar",
+      "version": "1.71",
+      "versionCode": 97,
+      "minSdk": 28,
+      "bytes": 1487208,
+      "sha256": "4a439bcb1e426651bd1cf26f98e3276a827811131c52315c911d52410e27d4fc"
+    },
+    {
+      "id": "geelysound",
+      "name": "GeelySound",
+      "author": "Aowa048",
+      "description": "Музыкальный плеер: онлайн-сервисы, радио и музыка с флешки.",
+      "file": "assets/apps/GeelySound-1.07-release.apk",
+      "icon": "assets/icons/geelysound.svg",
+      "sourceUrl": "https://github.com/Aowa048/geely-sound-updates/releases/tag/v1.07",
+      "package": "com.geelysound.player",
+      "version": "1.07",
+      "versionCode": 107,
+      "minSdk": 28,
+      "bytes": 7518395,
+      "sha256": "5f1a3d4ba58a21e13bc40af565a68f0462e285e6e65096da3c8fc2f16fa91910"
+    },
+    {
+      "id": "yandexmusiclite",
+      "name": "YandexMusicLite",
+      "author": "KorenskoyR",
+      "description": "Неофициальный клиент Яндекс Музыки с «Моей волной», радио и офлайн-режимом.",
+      "file": "assets/apps/YandexMusicLite-1.16.2.apk",
+      "icon": "assets/icons/yandexmusiclite.png",
+      "sourceUrl": "https://github.com/KorenskoyR/YandexMusicLite/releases/tag/v1.16.2",
+      "sourceArchive": "https://github.com/KorenskoyR/YandexMusicLite/archive/refs/tags/v1.16.2.zip",
+      "licenseUrl": "https://github.com/KorenskoyR/YandexMusicLite/blob/v1.16.2/LICENSE",
+      "package": "YandexMusicLite.KorenskoyR",
+      "version": "1.16.2",
+      "versionCode": 66,
+      "minSdk": 25,
+      "bytes": 9278923,
+      "sha256": "fbd32522b7856a2fda0c52db83bc17226b0b8e1af4fe1718b04a289c6bbaa04f"
+    }
+  ]
+}

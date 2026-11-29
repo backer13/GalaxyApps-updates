@@ -3,3 +3,4 @@
 /galaxysplit/index.html -text
 
 /galaxysplit-ex5/** -text
+/installer/** -text

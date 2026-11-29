@@ -1,0 +1,11 @@
+{
+ "sdk":{"command":"getprop ro.build.version.sdk"},
+ "model":{"command":"getprop ro.product.model"},
+ "device":{"command":"getprop ro.product.device"},
+ "firmware":{"command":"getprop ro.build.fingerprint"},
+ "user":{"command":"am get-current-user"},
+ "install":{"command":"pm install -r --user {user} /data/local/tmp/galaxyapps-install.apk","parameters":{"user":"^[0-9]{1,4}$"}},
+ "removeUpload":{"command":"rm -f /data/local/tmp/galaxyapps-install.apk"},
+ "launch":{"command":"am start --user {user} -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p {package}","parameters":{"user":"^[0-9]{1,4}$","package":"^[A-Za-z][A-Za-z0-9_]*(?:\\.[A-Za-z0-9_]+)*$"}},
+ "packageInfo":{"command":"dumpsys package {package}","parameters":{"package":"^[A-Za-z][A-Za-z0-9_]*(?:\\.[A-Za-z0-9_]+)*$"}}
+}
