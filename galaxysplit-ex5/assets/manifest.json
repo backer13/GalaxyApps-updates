@@ -1,9 +1,9 @@
 {
-  "version": "0.02",
+  "version": "0.03",
   "package": "ru.galaxysplit.ex5test",
   "apk": {
-    "file": "GalaxySplit-EX5-0.02-Full-Interface-Preview.apk",
-    "bytes": 895333,
-    "sha256": "ff5ee811f4368adaac4bfc8bc2f7b585fa36360959b64e31a576c3cf09d28f66"
+    "file": "GalaxySplit-EX5-0.03-Exit-And-Overlay-Fix.apk",
+    "bytes": 899313,
+    "sha256": "af38ff2aaf29705b6012b7b034daca171b58d00dcb8de6128443020846dde4c1"
   }
 }
