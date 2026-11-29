@@ -9,6 +9,5 @@
 !/galaxysplit-ex5/assets/*.apk
 !/galaxysplit-ex5/downloads/*.zip
 
-# Public Starship 7 installer catalog and bridge kits, authorized 2026-11-29.
+# Public Starship 7 installer catalog APKs, authorized 2026-11-29.
 !/installer/assets/apps/*.apk
-!/installer/downloads/*.zip

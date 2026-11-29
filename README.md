@@ -6,7 +6,7 @@
 
 [Установщик для Starship 7 / Android 9](https://backer13.github.io/GalaxyApps-updates/installer/) · [Как пополнить каталог](installer/README.md)
 
-Каталог: GalaxySplit, GalaxyBar, GeelySound, YandexMusicLite. Подключение по USB и Wi-Fi через локальный мост; установка собственного APK с компьютера или телефона.
+Каталог: GalaxySplit, GalaxyBar, GeelySound, YandexMusicLite. Подключение по USB в браузере; установка собственного APK с компьютера или телефона.
 
 Приложения для ГУ **Geely Galaxy Starship 7 (дорестайлинг)**.
 
