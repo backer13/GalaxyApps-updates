@@ -19,7 +19,7 @@ body{padding:0}
 </script>
 </head>
 <body>
-<iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="GalaxySplit — интерактивный макет" data-srcdoc="&lt;!doctype html&gt;
+<iframe id="codex-visualization" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" title="GalaxySplit — интерактивный макет" data-srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
@@ -1961,7 +1961,7 @@ html&gt;body{padding:0}&lt;/style&gt;
 #galaxysplit-full-mockup button,#galaxysplit-full-mockup input,#galaxysplit-full-mockup select{font:inherit;color:inherit}
 #galaxysplit-full-mockup button{border:0;background:none;padding:0;cursor:pointer}
 #galaxysplit-full-mockup button:disabled{opacity:.4;cursor:default}
-#galaxysplit-full-mockup :is(button,input,select):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#galaxysplit-full-mockup :is(button,input,select,.gs-shell nav a):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #galaxysplit-full-mockup .gs-ico{display:inline-grid;place-items:center;flex:0 0 24px;width:24px;height:24px;font-size:20px;line-height:1}
 #galaxysplit-full-mockup .gs-ico svg{width:21px;height:21px}
 #galaxysplit-full-mockup .gs-ico svg+span{display:none}
@@ -1987,6 +1987,7 @@ html&gt;body{padding:0}&lt;/style&gt;
 #galaxysplit-full-mockup .gs-brand small{font-size:12px;margin-left:2px}
 #galaxysplit-full-mockup .gs-shell nav{display:grid;gap:3px}
 #galaxysplit-full-mockup .gs-shell nav button{display:flex;align-items:center;text-align:left;gap:13px;padding:7px 14px 7px 22px;border-left:4px solid transparent;min-height:47px;color:var(--muted);font-size:calc(16px * var(--scale,1))}
+#galaxysplit-full-mockup .gs-shell nav a.gs-install-link{display:inline-flex;align-items:center;gap:6px;justify-self:start;margin:7px 0 7px 26px;max-width:calc(100% - 26px);text-decoration:none;font-size:calc(16px * var(--scale,1));overflow-wrap:anywhere}
 #galaxysplit-full-mockup .gs-shell nav button[aria-current=page]{border-color:var(--blue);background:linear-gradient(90deg,var(--tile),transparent);color:var(--accent)}
 #galaxysplit-full-mockup .gs-shell main{padding:26px 16px 24px 13px;min-height:0;overflow:auto;scrollbar-width:none;overscroll-behavior:contain;touch-action:pan-y;font-size:calc(16px * var(--scale,1))}
 #galaxysplit-full-mockup .gs-shell:has(.gs-editor){grid-template-columns:22% minmax(0,1fr)}
@@ -2441,7 +2442,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
 
   const sections=[[&#x27;presets&#x27;,&#x27;Пресеты&#x27;,&#x27;app-window&#x27;],[&#x27;screen&#x27;,&#x27;Экран&#x27;,&#x27;panels-top-left&#x27;],[&#x27;island&#x27;,&#x27;Островок&#x27;,&#x27;panel-top&#x27;],[&#x27;start&#x27;,&#x27;Запуск&#x27;,&#x27;play&#x27;],[&#x27;background&#x27;,&#x27;Фоновая работа&#x27;,&#x27;power&#x27;],[&#x27;backup&#x27;,&#x27;Резервная копия&#x27;,&#x27;download&#x27;],[&#x27;about&#x27;,&#x27;О программе&#x27;,&#x27;message-square&#x27;],[&#x27;diag&#x27;,&#x27;Диагностика&#x27;,&#x27;activity&#x27;]];
-  const marks={&#x27;shield&#x27;:&#x27;♧&#x27;,&#x27;wifi&#x27;:&#x27;◔&#x27;,&#x27;bluetooth&#x27;:&#x27;ᛒ&#x27;,&#x27;signal&#x27;:&#x27;▮&#x27;,&#x27;volume-2&#x27;:&#x27;◖&#x27;,&#x27;grid-2x2&#x27;:&#x27;⊞&#x27;,&#x27;car-front&#x27;:&#x27;▱&#x27;,&#x27;fan&#x27;:&#x27;✣&#x27;,&#x27;armchair&#x27;:&#x27;♨&#x27;,&#x27;app-window&#x27;:&#x27;▣&#x27;,&#x27;panels-top-left&#x27;:&#x27;▥&#x27;,&#x27;panel-top&#x27;:&#x27;▤&#x27;,&#x27;sun&#x27;:&#x27;☼&#x27;,&#x27;play&#x27;:&#x27;▶&#x27;,&#x27;power&#x27;:&#x27;⏻&#x27;,&#x27;download&#x27;:&#x27;⇩&#x27;,&#x27;message-square&#x27;:&#x27;▢&#x27;,&#x27;activity&#x27;:&#x27;∿&#x27;,&#x27;plus&#x27;:&#x27;＋&#x27;,&#x27;settings&#x27;:&#x27;⚙&#x27;,&#x27;folder&#x27;:&#x27;▱&#x27;,&#x27;refresh-cw&#x27;:&#x27;↻&#x27;,&#x27;arrow-left-right&#x27;:&#x27;↔&#x27;,&#x27;upload&#x27;:&#x27;⇧&#x27;,&#x27;archive&#x27;:&#x27;▤&#x27;};
+  const marks={&#x27;external-link&#x27;:&#x27;↗&#x27;,&#x27;shield&#x27;:&#x27;♧&#x27;,&#x27;wifi&#x27;:&#x27;◔&#x27;,&#x27;bluetooth&#x27;:&#x27;ᛒ&#x27;,&#x27;signal&#x27;:&#x27;▮&#x27;,&#x27;volume-2&#x27;:&#x27;◖&#x27;,&#x27;grid-2x2&#x27;:&#x27;⊞&#x27;,&#x27;car-front&#x27;:&#x27;▱&#x27;,&#x27;fan&#x27;:&#x27;✣&#x27;,&#x27;armchair&#x27;:&#x27;♨&#x27;,&#x27;app-window&#x27;:&#x27;▣&#x27;,&#x27;panels-top-left&#x27;:&#x27;▥&#x27;,&#x27;panel-top&#x27;:&#x27;▤&#x27;,&#x27;sun&#x27;:&#x27;☼&#x27;,&#x27;play&#x27;:&#x27;▶&#x27;,&#x27;power&#x27;:&#x27;⏻&#x27;,&#x27;download&#x27;:&#x27;⇩&#x27;,&#x27;message-square&#x27;:&#x27;▢&#x27;,&#x27;activity&#x27;:&#x27;∿&#x27;,&#x27;plus&#x27;:&#x27;＋&#x27;,&#x27;settings&#x27;:&#x27;⚙&#x27;,&#x27;folder&#x27;:&#x27;▱&#x27;,&#x27;refresh-cw&#x27;:&#x27;↻&#x27;,&#x27;arrow-left-right&#x27;:&#x27;↔&#x27;,&#x27;upload&#x27;:&#x27;⇧&#x27;,&#x27;archive&#x27;:&#x27;▤&#x27;};
   const islandControls=[[&#x27;reduce&#x27;,&#x27;‹&#x27;,&#x27;Уменьшить левую область&#x27;],[&#x27;enlarge&#x27;,&#x27;›&#x27;,&#x27;Увеличить левую область&#x27;],[&#x27;swap&#x27;,&#x27;⟳&#x27;,&#x27;Поменять приложения местами&#x27;],[&#x27;close&#x27;,&#x27;×&#x27;,&#x27;Закрыть пресет&#x27;],[&#x27;collapse&#x27;,&#x27;◉&#x27;,&#x27;Свернуть островок&#x27;]];
   const extraIslandControls=[[&#x27;replace&#x27;,&#x27;&#x27;,&#x27;Быстрая замена приложений&#x27;],[&#x27;attach&#x27;,&#x27;&#x27;,&#x27;Прикрепление островка к другой границе (3 окна)&#x27;]];
   const colorOptions=[[&#x27;#242c35&#x27;,&#x27;Графит&#x27;],[&#x27;#f4f8ff&#x27;,&#x27;Белый&#x27;],[&#x27;#206fe8&#x27;,&#x27;Синий&#x27;],[&#x27;#1ca989&#x27;,&#x27;Бирюзовый&#x27;]];
@@ -2790,7 +2791,9 @@ html&gt;body{padding:0}&lt;/style&gt;
     if(view===&#x27;split&#x27;){
       renderSplit();
     }else{
-      nav.innerHTML=sections.map(([id,title,mark])=&gt;&#x27;&lt;button type=&quot;button&quot; data-action=&quot;go:&#x27;+id+&#x27;&quot;&#x27;+(id===active?&#x27; aria-current=&quot;page&quot;&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+glyph(mark)+title+&#x27;&lt;/button&gt;&#x27;).join(&#x27;&#x27;);
+      nav.innerHTML=sections.map(([id,title,mark])=&gt;&#x27;&lt;button type=&quot;button&quot; data-action=&quot;go:&#x27;+id+&#x27;&quot;&#x27;+(id===active?&#x27; aria-current=&quot;page&quot;&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+glyph(mark)+title+&#x27;&lt;/button&gt;&#x27;).join(&#x27;&#x27;)+
+        &#x27;&lt;a class=&quot;gs-btn gs-primary gs-install-link&quot; href=&quot;https://backer13.github.io/GalaxyApps-updates/installer/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;&#x27;+
+        glyph(&#x27;external-link&#x27;)+&#x27;&lt;span&gt;Онлайн-установщик&lt;/span&gt;&lt;/a&gt;&#x27;;
       const title=draft?(draft.once?&#x27;Разовый запуск&#x27;:draft.id?&#x27;Изменить пресет&#x27;:&#x27;Создать пресет&#x27;):sections.find(([id])=&gt;id===active)[1];
       main.innerHTML=&#x27;&lt;h1&gt;&#x27;+title+&#x27;&lt;/h1&gt;&#x27;+(draft?editorPage():pages[active]());
       main.dataset.section=draft?&#x27;editor&#x27;:active;
