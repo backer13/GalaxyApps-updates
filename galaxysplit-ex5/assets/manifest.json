@@ -1,10 +1,10 @@
 {
-  "version": "0.04",
+  "version": "0.05",
   "package": "ru.galaxysplit.ex5test",
   "apk": {
-    "file": "GalaxySplit-EX5-0.04-Autostart.apk",
-    "bytes": 623537,
-    "sha256": "aa499de596a0deab1f2d04cf5727e05586e4a2f2a6404ffbf6ed8a7c4da24340"
+    "file": "GalaxySplit-EX5-0.05-Autostart.apk",
+    "bytes": 634081,
+    "sha256": "059651fc501cafdfd0678358a497826cee21c77016702fd69c566e64bf707893"
   },
   "autostart": [
     {
@@ -14,13 +14,13 @@
     },
     {
       "file": "galaxysplit-ex5-helper.sh",
-      "bytes": 2019,
-      "sha256": "b0e4632a80c0dd81a4ac9aec53847fcb89a388710859f287f0b0cb936925c4a3"
+      "bytes": 2084,
+      "sha256": "12d329eab6d11ab6dd41d032b51581242c67c4712177b3e2b84a1d9ee612b33f"
     },
     {
       "file": "configure-init.sh",
-      "bytes": 3458,
-      "sha256": "a104b392dd9a4a3ba997a64a5be889a3778cbf786d10d42abd0937499780c26f"
+      "bytes": 3523,
+      "sha256": "8502c9d5c6ebe0d014a4be9adc07dd6a569e5a986fdccbc90a13304798978b3c"
     }
   ]
 }

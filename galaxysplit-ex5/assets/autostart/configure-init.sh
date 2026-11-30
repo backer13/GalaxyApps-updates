@@ -6,7 +6,7 @@ driver_user=${2:-$(am get-current-user)}
 stage=${0%/*}
 rc=/vendor/etc/init/galaxysplit-ex5.rc
 worker=/vendor/etc/galaxysplit-ex5-helper.sh
-trusted_workers='af90bd3e6f4d5bb36f5b4549db7833fc22f8047782dbc9418b04bb851ece6a67 929fc8afeccda715c6eacea1131aa391d044bb5b671a83e06f0bb7be0a38990f bb7852ec57720b9dc2ba0266e320bf5cd2f0bbccf17d20e651cd8174b0aa4cd6 b0e4632a80c0dd81a4ac9aec53847fcb89a388710859f287f0b0cb936925c4a3'
+trusted_workers='af90bd3e6f4d5bb36f5b4549db7833fc22f8047782dbc9418b04bb851ece6a67 929fc8afeccda715c6eacea1131aa391d044bb5b671a83e06f0bb7be0a38990f bb7852ec57720b9dc2ba0266e320bf5cd2f0bbccf17d20e651cd8174b0aa4cd6 b0e4632a80c0dd81a4ac9aec53847fcb89a388710859f287f0b0cb936925c4a3 12d329eab6d11ab6dd41d032b51581242c67c4712177b3e2b84a1d9ee612b33f'
 trusted_rc='af7c37c0efb29a15231fbf7727ed196e45becc9416e0038902359ccb1beba30a'
 if [ "$(id -u)" != 0 ] || [ "$(getprop ro.build.version.sdk)" != 30 ] ||
    [ "$(getprop ro.build.product)" != antora1000_p145_eu ]; then
@@ -39,7 +39,7 @@ if [ "$mode" = Enable ]; then
     apk=$(pm path --user "$driver_user" ru.galaxysplit.ex5test | sed -n 's/^package:\(\/data\/app\/.*\/base\.apk\)$/\1/p')
     if [ -z "$apk" ] || [ ! -f "$apk" ]; then echo 'Install GalaxySplit EX5 first' >&2; exit 1; fi
     digest=$(sha256sum "$apk")
-    if [ "${digest%% *}" != 'aa499de596a0deab1f2d04cf5727e05586e4a2f2a6404ffbf6ed8a7c4da24340' ]; then echo 'Installed APK does not match this autostart installer' >&2; exit 1; fi
+    if [ "${digest%% *}" != '059651fc501cafdfd0678358a497826cee21c77016702fd69c566e64bf707893' ]; then echo 'Installed APK does not match this autostart installer' >&2; exit 1; fi
 fi
 cleanup() {
     result=$?
