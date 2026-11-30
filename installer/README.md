@@ -37,3 +37,9 @@ GeelySound и YandexMusicLite взяты из релизов авторов бе
 GitHub Actions проверяет эти два приложения каждые 15 минут и обновляет копии APK на нашем сайте. Выполнение по расписанию может задерживаться GitHub. Перед публикацией проверяются размер, SHA-256 релиза (если GitHub его предоставляет), манифест и имя пакета. Номер версии, минимальный Android и ссылки на соответствующие исходники берутся из новой сборки/релиза.
 
 Пока новая копия APK ещё не опубликована, сайт сообщает о синхронизации и не подменяет её старым файлом. Можно подождать и нажать «Проверить версии» либо скачать новый APK по ссылке в карточке и установить через «Свой APK». Подключение остаётся только по USB.
+
+## Stable and beta channels
+
+GalaxySplit and GalaxyBar keep their public stable APK in the existing app fields. Optional `beta` holds only `file`, `version`, `versionCode`, `minSdk`, `bytes`, `sha256`. Stable is selected by default. Beta is available only when versionName differs and versionCode is higher. Equal versions disable the selector. Current stable: GalaxySplit 1.54 / 1055, GalaxyBar 1.71 / 97, confirmed by public versions.json.
+
+For EVERY new test APK, raise BOTH versionName and versionCode above stable AND previous beta. Never replace a different build under an existing version. From this directory run `node scripts/add-beta.mjs galaxysplit PATH_TO_APK` (or `galaxybar`), then `node scripts/build.mjs` and channel/core/browser checks. Copy dist/ into GitHub/GalaxyApps-updates/installer/, commit and push to main, verify Pages. Sync the public catalog/assets into public/ before each new publication to preserve other updates. Do not update root versions.json or public release announcements when uploading beta. Promote stable only after the owner confirms public release; then remove beta or keep the equal version disabled. Android 11 EX5 is separate.
