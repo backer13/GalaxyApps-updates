@@ -3,3 +3,5 @@
 .app-card .apk-download{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;margin-top:12px;background:var(--button);color:var(--text);border-radius:5px;font-size:14px;font-weight:500}.app-card .apk-download:hover{filter:brightness(1.08);text-decoration:none}
 
 .app-card .channel-label{display:block;margin-top:16px;font-size:14px}.release-channel:disabled{opacity:.55;cursor:not-allowed}.app-card .channel-note{min-height:44px}
+
+.autorun{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}.autorun .autorun-report{white-space:pre-line;overflow-wrap:anywhere;line-height:1.55}
