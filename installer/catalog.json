@@ -69,17 +69,17 @@
       "description": "Неофициальный клиент Яндекс Музыки с «Моей волной», радио и офлайн-режимом.",
       "file": "assets/apps/yandexmusiclite-latest.apk",
       "icon": "assets/icons/yandexmusiclite.png",
-      "sourceUrl": "https://github.com/KorenskoyR/YandexMusicLite/releases/tag/v1.16.2",
-      "sourceArchive": "https://github.com/KorenskoyR/YandexMusicLite/archive/refs/tags/v1.16.2.zip",
-      "licenseUrl": "https://github.com/KorenskoyR/YandexMusicLite/blob/v1.16.2/LICENSE",
+      "sourceUrl": "https://github.com/KorenskoyR/YandexMusicLite/releases/tag/v1.17.0",
+      "sourceArchive": "https://github.com/KorenskoyR/YandexMusicLite/archive/refs/tags/v1.17.0.zip",
+      "licenseUrl": "https://github.com/KorenskoyR/YandexMusicLite/blob/v1.17.0/LICENSE",
       "package": "YandexMusicLite.KorenskoyR",
-      "version": "1.16.2",
-      "versionCode": 66,
+      "version": "1.17.0",
+      "versionCode": 67,
       "minSdk": 25,
-      "bytes": 9278923,
-      "sha256": "fbd32522b7856a2fda0c52db83bc17226b0b8e1af4fe1718b04a289c6bbaa04f",
+      "bytes": 9330185,
+      "sha256": "0eac4eb20fe2f0df3a651c74241423458cf335ad55443428f3890d7e67043a6a",
       "github": "KorenskoyR/YandexMusicLite",
-      "githubAssetId": 798460519
+      "githubAssetId": 812067180
     }
   ]
 }
