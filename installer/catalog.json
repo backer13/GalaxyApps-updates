@@ -16,7 +16,8 @@
       "versionCode": 1055,
       "minSdk": 28,
       "bytes": 526447,
-      "sha256": "25eca4083b12b9d14a1eb4ebf95892bc7843e587f1c8e55c70543721901d56af"
+      "sha256": "25eca4083b12b9d14a1eb4ebf95892bc7843e587f1c8e55c70543721901d56af",
+      "authorUrl": "https://t.me/Den_Topchiev"
     },
     {
       "id": "galaxybar",
@@ -32,7 +33,8 @@
       "versionCode": 97,
       "minSdk": 28,
       "bytes": 1487208,
-      "sha256": "4a439bcb1e426651bd1cf26f98e3276a827811131c52315c911d52410e27d4fc"
+      "sha256": "4a439bcb1e426651bd1cf26f98e3276a827811131c52315c911d52410e27d4fc",
+      "authorUrl": "https://t.me/Den_Topchiev"
     },
     {
       "id": "geelysound",
@@ -49,7 +51,8 @@
       "bytes": 7518395,
       "sha256": "5f1a3d4ba58a21e13bc40af565a68f0462e285e6e65096da3c8fc2f16fa91910",
       "github": "Aowa048/geely-sound-updates",
-      "githubAssetId": 800402010
+      "githubAssetId": 800402010,
+      "authorUrl": "https://t.me/aowa048"
     },
     {
       "id": "yandexmusiclite",
