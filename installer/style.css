@@ -2,7 +2,7 @@
 
 .app-card .apk-download{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;margin-top:12px;background:var(--button);color:var(--text);border-radius:5px;font-size:14px;font-weight:500}.app-card .apk-download:hover{filter:brightness(1.08);text-decoration:none}
 
-.app-card .channel-label{display:block;margin-top:16px;font-size:14px}.release-channel:disabled{opacity:.55;cursor:not-allowed}.app-card .channel-note{min-height:44px}
+.app-card .channel-label{display:block;margin-top:16px;font-size:14px}.release-channel:disabled{opacity:.55;cursor:not-allowed}
 .autorun{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}.autorun .autorun-report{white-space:pre-line;overflow-wrap:anywhere;line-height:1.55}
 
 .brand img{border-radius:10px}#installSite{width:100%;margin-bottom:16px}[hidden]{display:none!important}
@@ -46,3 +46,11 @@
     vertical-align:1px;border-radius:50%;background:#32b77d
   }
 }
+
+.installer-details,.app-description{margin:12px 0}
+.installer-details summary,.app-description summary{width:fit-content;cursor:pointer}
+#installSelection ul{margin:4px 0 12px;padding-inline-start:22px}
+.install-hint{margin:8px 0}
+html[data-theme=light] a{color:#0059bd}
+@media(prefers-color-scheme:light){html[data-theme=auto] a{color:#0059bd}}
+@media(min-width:901px){.app-description summary{display:none}}
