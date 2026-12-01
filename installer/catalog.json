@@ -25,7 +25,8 @@
         "minSdk": 28,
         "bytes": 633656,
         "sha256": "4b40abf0c2a774f737125d1762dd910272c6824a711d9173a8ab6f2f2dc5cd35"
-      }
+      },
+      "telegramUrl": "https://t.me/GalaxyAppsRU"
     },
     {
       "id": "galaxybar",
@@ -50,7 +51,8 @@
         "minSdk": 28,
         "bytes": 1520312,
         "sha256": "9c26bda9f27cd85bf68f5d733a60e4b924cd56de1cf00acc2d291ca8bd8dabfe"
-      }
+      },
+      "telegramUrl": "https://t.me/GalaxyAppsRU"
     },
     {
       "id": "geelysound",
@@ -68,7 +70,8 @@
       "sha256": "e4517fb192c3e7c742d2b32b1b6c4f928f39036ce628335880449967277398f9",
       "github": "Aowa048/geely-sound-updates",
       "githubAssetId": 813734810,
-      "authorUrl": "https://t.me/aowa048"
+      "authorUrl": "https://t.me/aowa048",
+      "telegramUrl": "https://t.me/geelyex5emidev/45378"
     },
     {
       "id": "yandexmusiclite",
@@ -87,7 +90,8 @@
       "bytes": 9330185,
       "sha256": "0eac4eb20fe2f0df3a651c74241423458cf335ad55443428f3890d7e67043a6a",
       "github": "KorenskoyR/YandexMusicLite",
-      "githubAssetId": 812067180
+      "githubAssetId": 812067180,
+      "telegramUrl": "https://t.me/YandexMusicLite"
     }
   ]
 }
