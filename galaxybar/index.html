@@ -2187,9 +2187,11 @@ html&gt;body{padding:0}&lt;/style&gt;
 #galaxybar-app-demo .gb-pop.gb-light-modes {width:min(250px,calc(100% - 16px));padding:0;overflow:hidden;border-radius:12px;background:#2c353e;color:#e6eaee}
 #galaxybar-app-demo[data-theme=&quot;light&quot;] .gb-pop.gb-light-modes {background:#f0f3f7;color:#24303c}
 #galaxybar-app-demo .gb-light-modes h2 {display:none}
-#galaxybar-app-demo .gb-light-modes button {display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;margin:0;border:0;border-radius:11px;font:inherit;font-size:20px;font-weight:500;background:transparent;color:inherit}
+#galaxybar-app-demo .gb-light-modes button {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:64px;margin:0;border:0;border-radius:11px;font:inherit;font-size:20px;font-weight:500;background:transparent;color:inherit}
 #galaxybar-app-demo .gb-light-modes button[aria-pressed=&quot;true&quot;] {background:#1368fb;color:#fff}
 #galaxybar-app-demo .gb-light-modes button:disabled {opacity:.78}
+#galaxybar-app-demo .gb-light-mode-title {position:relative}
+#galaxybar-app-demo .gb-light-mode-title &gt; [aria-hidden] {position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%)}
 #galaxybar-app-demo .gb-light-modes button small {display:block;color:inherit;font-weight:400}
 #galaxybar-app-demo .gb-light-modes button small:empty {display:none}
 #galaxybar-app-demo .gb-light-modes svg,#galaxybar-app-demo .gb-stock-position {width:32px;height:32px}
@@ -4498,7 +4500,7 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
         const symbol=mode===1?&#x27;&lt;span class=&quot;gb-stock-position&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&#x27;
           :mode===2?&#x27;&lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot; stroke-linecap=&quot;round&quot; d=&quot;M12 5Q22 5 22 12Q22 19 12 19Q8 12 12 5Z M2 10L8 7 M2 14L8 11 M2 18L8 15&quot;/&gt;&lt;/svg&gt;&#x27;:&#x27;&#x27;;
         const reason=lightRestriction(mode);
-        return &#x27;&lt;button type=&quot;button&quot; data-action=&quot;chooseLight:&#x27;+mode+&#x27;&quot; aria-pressed=&quot;&#x27;+(demo.lightMode===mode)+&#x27;&quot;&#x27;+(reason?&#x27; disabled&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+symbol+&#x27;&lt;span&gt;&#x27;+lightLabels[mode]+&#x27;&lt;small&gt;&#x27;+reason+&#x27;&lt;/small&gt;&lt;/span&gt;&lt;/button&gt;&#x27;;
+        return &#x27;&lt;button type=&quot;button&quot; data-action=&quot;chooseLight:&#x27;+mode+&#x27;&quot; aria-pressed=&quot;&#x27;+(demo.lightMode===mode)+&#x27;&quot;&#x27;+(reason?&#x27; disabled&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+&#x27;&lt;span class=&quot;gb-light-mode-title&quot;&gt;&#x27;+symbol+lightLabels[mode]+&#x27;&lt;/span&gt;&lt;small&gt;&#x27;+reason+&#x27;&lt;/small&gt;&lt;/button&gt;&#x27;;
       }).join(&#x27;&#x27;);
       showPopup(anchor,label(id),rows);
       return;
