@@ -2648,7 +2648,7 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
   const seatKeys = [&#x27;heat&#x27;,&#x27;heat2&#x27;,&#x27;vent&#x27;,&#x27;vent2&#x27;,&#x27;massage&#x27;,&#x27;massage2&#x27;];
   const toggleKeys = [&#x27;glass&#x27;,&#x27;wipers&#x27;,&#x27;lightMode&#x27;,&#x27;rearFog&#x27;];
   const lightLabels=[&#x27;Выкл&#x27;,&#x27;Габариты&#x27;,&#x27;Ближний&#x27;,&#x27;Авто&#x27;];
-  const vehicleKeys = [...seatKeys,...toggleKeys,&#x27;sounds&#x27;,&#x27;cameraLeft&#x27;,&#x27;cameraRight&#x27;];
+  const vehicleKeys = [...seatKeys,&#x27;seatMemory&#x27;,...toggleKeys,&#x27;sounds&#x27;,&#x27;cameraLeft&#x27;,&#x27;cameraRight&#x27;];
   const serviceKeys = [&#x27;tasks&#x27;,&#x27;shot&#x27;,&#x27;battery&#x27;,&#x27;engine&#x27;,&#x27;cabin&#x27;,&#x27;night&#x27;,&#x27;recent&#x27;];
   const seatLevels = {};
   const seatOrderHelp = &#x27;Выключено: 0 → 1 → 2 → 3 → 0. Включено: 0 → 3 → 2 → 1 → 0, как в штатной системе. Настройка действует для подогрева, вентиляции и массажа на панели и в папках.&#x27;;
@@ -2667,7 +2667,7 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
   };
   const functions = {tasks:&#x27;Диспетчер задач&#x27;,shot:&#x27;Скриншот&#x27;,heat:&#x27;Подогрев водителя&#x27;,heat2:&#x27;Подогрев пассажира&#x27;,
     vent:&#x27;Вентиляция водителя&#x27;,vent2:&#x27;Вентиляция пассажира&#x27;,massage:&#x27;Массаж водителя&#x27;,
-    massage2:&#x27;Массаж пассажира&#x27;,glass:&#x27;Обогрев заднего стекла и зеркал&#x27;,wipers:&#x27;Сервисное положение дворников&#x27;,lightMode:&#x27;Наружный свет&#x27;,rearFog:&#x27;Задние ПТФ&#x27;,sounds:&#x27;Внешние звуки&#x27;,cameraLeft:&#x27;Левая камера&#x27;,cameraRight:&#x27;Правая камера&#x27;,night:&#x27;Ночной режим&#x27;,battery:&#x27;Виджет батареи&#x27;,engine:&#x27;Виджет ДВС&#x27;,cabin:&#x27;Виджет салона&#x27;,recent:&#x27;Последние приложения&#x27;};
+    massage2:&#x27;Массаж пассажира&#x27;,seatMemory:&#x27;Память сидений&#x27;,glass:&#x27;Обогрев заднего стекла и зеркал&#x27;,wipers:&#x27;Сервисное положение дворников&#x27;,lightMode:&#x27;Наружный свет&#x27;,rearFog:&#x27;Задние ПТФ&#x27;,sounds:&#x27;Внешние звуки&#x27;,cameraLeft:&#x27;Левая камера&#x27;,cameraRight:&#x27;Правая камера&#x27;,night:&#x27;Ночной режим&#x27;,battery:&#x27;Виджет батареи&#x27;,engine:&#x27;Виджет ДВС&#x27;,cabin:&#x27;Виджет салона&#x27;,recent:&#x27;Последние приложения&#x27;};
   const appearance = {left:220,center:36,height:44,round:2,style:0,backplate:false,reserve:false,hide:true};
   const state = {
     section:0, enabled:true, limit:3, diagnosticSpeedGranted:false,
@@ -2825,7 +2825,7 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
   const isAtlas=()=&gt;state.vehicleProfile===&#x27;atlas&#x27;;
   const cameraKey=key=&gt;key===&#x27;cameraLeft&#x27;||key===&#x27;cameraRight&#x27;;
   const controlsLights=()=&gt;state.vehicleProfile===&#x27;starship&#x27;&amp;&amp;state.lightControl;
-  const availableShortcut=key=&gt;(key===&#x27;lightMode&#x27;||key===&#x27;rearFog&#x27;)?controlsLights():cameraKey(key)?state.vehicleProfile===&#x27;starship&#x27;:!isAtlas()||(key!==&#x27;battery&#x27;&amp;&amp;key!==&#x27;wipers&#x27;);
+  const availableShortcut=key=&gt;(key===&#x27;lightMode&#x27;||key===&#x27;rearFog&#x27;)?controlsLights():(cameraKey(key)||key===&#x27;seatMemory&#x27;)?state.vehicleProfile===&#x27;starship&#x27;:!isAtlas()||(key!==&#x27;battery&#x27;&amp;&amp;key!==&#x27;wipers&#x27;);
   const nominalCapacity = {tank:51,battery:19.1};
   const tankCapacity=()=&gt;isAtlas()?54:nominalCapacity.tank;
   const quantity = (percent,capacity) =&gt; capacity*percent/100;
@@ -2837,7 +2837,7 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
     &#x27;&lt;/span&gt; &lt;span data-power-unit&#x27;+(value==null?&#x27; hidden&#x27;:&#x27;&#x27;)+&#x27;&gt;кВт&lt;/span&gt;&#x27;;
   const demo = {charge:53, batteryTemp:&#x27;9,0 °C&#x27;, voltage:&#x27;327,8 В&#x27;, auxiliaryVoltage:&#x27;14,50 В&#x27;, batteryPower:3.8,cabinTemp:15.1, humidity:41, evRange:34,factoryEvRange:41,
     rpm:1548, coolant:57, fuel:46, fuelLiters:25.2, factoryFuelRange:588, fuelConsumption:6.1, fuelSampleKm:64, fuelPendingKm:6,
-    speed:72,odometer:11159,electricOdometer:7303,outside:4,rearHeat:false,wiperService:false,lightMode:3,rearFog:false,gear:&quot;D&quot;,parked:false,wiperOfferShown:false};
+    speed:72,odometer:11159,electricOdometer:7303,outside:4,rearHeat:false,wiperService:false,seatPosition:1,lightMode:3,rearFog:false,gear:&quot;D&quot;,parked:false,wiperOfferShown:false};
   const fuelLiters = () =&gt; isAtlas()?15:demo.fuelLiters ?? quantity(demo.fuel,nominalCapacity.tank);
   const fuelPercent=()=&gt;isAtlas()?Math.round(fuelLiters()*100/tankCapacity()):demo.fuel;
   const fuelWeight = () =&gt; Math.min(1,demo.fuelSampleKm/60);
@@ -2931,7 +2931,7 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
   const nativeLevel = key =&gt; key===&#x27;glass&#x27; ? Number(demo.rearHeat)
     : key===&#x27;lightMode&#x27; ? demo.lightMode : key===&#x27;rearFog&#x27; ? Number(demo.rearFog) : key===&#x27;wipers&#x27; ? Number(demo.wiperService) : seatLevels[key]||0;
   const binarySeat=key=&gt;isAtlas()&amp;&amp;(key===&#x27;massage&#x27;||key===&#x27;massage2&#x27;);
-  const nativeStateLabel = key =&gt; key===&#x27;lightMode&#x27;?lightLabels[demo.lightMode]:toggleKeys.includes(key)||binarySeat(key) ? (nativeLevel(key)?&#x27;Вкл&#x27;:&#x27;Выкл&#x27;)
+  const nativeStateLabel = key =&gt; key===&#x27;seatMemory&#x27;?&#x27;Положение &#x27;+demo.seatPosition:key===&#x27;lightMode&#x27;?lightLabels[demo.lightMode]:toggleKeys.includes(key)||binarySeat(key) ? (nativeLevel(key)?&#x27;Вкл&#x27;:&#x27;Выкл&#x27;)
     : seatKeys.includes(key) ? (nativeLevel(key)?&#x27;Уровень &#x27;+nativeLevel(key):&#x27;Выкл&#x27;) : &#x27;&#x27;;
   function nativeIconData(key) {
     const level=nativeLevel(key), foreground=getComputedStyle(root).getPropertyValue(&#x27;--gb-text&#x27;).trim()||&#x27;#e8eff6&#x27;;
@@ -3038,6 +3038,7 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
   const icon = key =&gt; presets[key] ? &#x27;&lt;span class=&quot;gb-preset-icon&quot;&gt;&#x27;+icon(presets[key][1])+icon(presets[key][2])+&#x27;&lt;/span&gt;&#x27;
     : apps[key] ? &#x27;&lt;img class=&quot;gb-icon&quot; alt=&quot;&quot; src=&quot;&#x27;+apps[key][1]+&#x27;&quot;&gt;&#x27;
     : seatKeys.includes(key)||toggleKeys.includes(key) ? nativeFunctionIcon(key)
+    : key === &#x27;seatMemory&#x27; ? glyph(&#x27;armchair&#x27;,&#x27;М&#x27;)
     : key === &#x27;battery&#x27; ? glyph(&#x27;battery-medium&#x27;,&#x27;▱&#x27;)
     : key === &#x27;engine&#x27; ? glyph(&#x27;gauge&#x27;,&#x27;◴&#x27;)
     : key === &#x27;cabin&#x27; ? glyph(&#x27;thermometer&#x27;,&#x27;°&#x27;)
@@ -3728,7 +3729,7 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
     if(same) return;
     popupTrigger=trigger;
     trigger.setAttribute(&#x27;aria-expanded&#x27;,&#x27;true&#x27;);
-    pop.classList.toggle(&#x27;gb-light-modes&#x27;,body.includes(&#x27;data-action=&quot;chooseLight:&#x27;));
+    pop.classList.toggle(&#x27;gb-light-modes&#x27;,(body.includes(&#x27;data-action=&quot;chooseLight:&#x27;) || body.includes(&#x27;data-action=&quot;chooseSeatPosition:&#x27;)));
     pop.classList.toggle(&#x27;gb-grid&#x27;,grid);
     pop.classList.toggle(&#x27;gb-ev&#x27;,telemetry);
     pop.classList.toggle(&#x27;gb-hint&#x27;,hint);
@@ -4497,6 +4498,19 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
       return;
     }
     if(action===&#x27;launch&#x27;&amp;&amp;(id===&#x27;rearFog&#x27;||id===&#x27;lightMode&#x27;)&amp;&amp;!controlsLights())return;
+    if(action===&#x27;launch&#x27; &amp;&amp; id===&#x27;seatMemory&#x27;) {
+      const anchor=pop.contains(button)?popupTrigger:button;
+      if(pop.contains(button))closePopup();
+      const parked=demo.gear===&#x27;P&#x27; &amp;&amp; demo.speed===0;
+      const rows=[1,2,3].map(position=&gt;&#x27;&lt;button type=&quot;button&quot; data-action=&quot;chooseSeatPosition:&#x27;+position+&#x27;&quot; aria-pressed=&quot;&#x27;+(demo.seatPosition===position)+&#x27;&quot;&#x27;+(parked?&#x27;&#x27;:&#x27; disabled&#x27;)+&#x27;&gt;Положение &#x27;+position+&#x27;&lt;/button&gt;&#x27;).join(&#x27;&#x27;);
+      showPopup(anchor,label(id),rows+(parked?&#x27;&#x27;:&#x27;&lt;p&gt;Доступно после остановки в P&lt;/p&gt;&#x27;));
+      return;
+    }
+    if(action===&#x27;chooseSeatPosition&#x27;) {
+      const position=Number(id);
+      if(demo.gear===&#x27;P&#x27; &amp;&amp; demo.speed===0 &amp;&amp; [1,2,3].includes(position))demo.seatPosition=position;
+      closePopup();updateNativeFunction(&#x27;seatMemory&#x27;);return;
+    }
     if(action===&#x27;launch&#x27; &amp;&amp; id===&#x27;lightMode&#x27;) {
       const inFolder=pop.contains(button);
       const anchor=inFolder?popupTrigger:button;
