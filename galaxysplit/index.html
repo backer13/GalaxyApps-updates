@@ -20,7 +20,7 @@ body{padding:0}
 </script>
 </head>
 <body>
-<iframe id="codex-visualization" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" title="GalaxySplit — интерактивный макет" data-srcdoc="&lt;!doctype html&gt;
+<iframe id="codex-visualization" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads" referrerpolicy="no-referrer" title="GalaxySplit — интерактивный макет" data-srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
@@ -2384,6 +2384,11 @@ html&gt;body{padding:0}&lt;/style&gt;
 #galaxysplit-full-mockup .gs-split-row .gs-mini-layout .gs-icon{width:18px;height:18px;min-width:0;max-width:18px;max-height:18px;object-fit:contain;position:static}
 #galaxysplit-full-mockup .gs-last-actions{display:flex;align-items:center;gap:6px;flex:none}
 #galaxysplit-full-mockup .gs-last-actions .gs-btn{min-height:43px;padding:7px 10px;white-space:nowrap;font-size:13px}
+#galaxysplit-full-mockup .gs-diagnostic-report{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.45;margin:14px 0}
+#galaxysplit-full-mockup .gs-diagnostic-download{display:inline-flex;align-items:center;text-decoration:none}
+#galaxysplit-full-mockup .gs-modal:has(.gs-diagnostic-report){width:min(720px,92%);max-width:92%}
+#galaxysplit-full-mockup .gs-diagnostic-status{display:grid;gap:8px}
+#galaxysplit-full-mockup .gs-diagnostic-number{font-size:26px;font-variant-numeric:tabular-nums}
 #galaxysplit-full-mockup .gs-preview-three{position:absolute;inset:0;display:grid;gap:3px}
 #galaxysplit-full-mockup .gs-preview-three&gt;div{display:grid;place-items:center;background:var(--tile);min-height:0}
 #galaxysplit-full-mockup .gs-island-preview .gs-icon{width:22px;height:22px}
@@ -2489,6 +2494,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   ];
   let nextId=4,lastId=1,lastSnapshot=null,section=&#x27;presets&#x27;,view=&#x27;settings&#x27;,draft=null,game=null,suspended=null;
   let confirmation=null,toastTimer,playing=true,diagnostics=&#x27;Нет запусков в этом сеансе&#x27;,backupId=1;
+  const diagnosticDemo={snapshot:null,lastSnapshot:null,receipt:&#x27;&#x27;,sequence:124,sending:false};
   const backups=[],scrolls=new Map();
   const esc=s=&gt;String(s??&#x27;&#x27;).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g,c=&gt;({&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;,&quot;&#x27;&quot;:&#x27;&amp;#39;&#x27;}[c]));
   const glyph=name=&gt;&#x27;&lt;span class=&quot;gs-ico&quot; aria-hidden=&quot;true&quot;&gt;&lt;i data-lucide=&quot;&#x27;+name+&#x27;&quot;&gt;&lt;/i&gt;&lt;span&gt;&#x27;+(marks[name]||&#x27;◇&#x27;)+&#x27;&lt;/span&gt;&lt;/span&gt;&#x27;;
@@ -2517,6 +2523,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     toastTimer=setTimeout(()=&gt;{toastBox.hidden=true;},2300);
   }
   function showDialog(title,content,save=null,saveTitle=&#x27;Готово&#x27;) {
+    delete modal.dataset.diagnostic;
     delete modal.dataset.replacement;
     delete modal.dataset.release;
     delete modal.dataset.update;
@@ -2840,6 +2847,66 @@ html&gt;body{padding:0}&lt;/style&gt;
       })?.catch(()=&gt;{});
     }
   }
+  function diagnosticReport(){
+    const last=lastSnapshot||presets.find(p=&gt;p.id===lastId);
+    return [&#x27;GalaxySplit 1.61 · Диагностика&#x27;,&#x27;Демонстрационные данные веб-макета&#x27;,
+      &#x27;Дата · &#x27;+new Date().toISOString(),&#x27;&#x27;,&#x27;Работа GalaxySplit&#x27;,
+      &#x27;Состояние: &#x27;+(suspended?&#x27;разделение свёрнуто&#x27;:&#x27;разделение не запущено&#x27;),
+      &#x27;Последний запуск: &#x27;+diagnostics,
+      &#x27;Последнее разделение: &#x27;+(last?last.name+&#x27; · &#x27;+splitDescription(last):&#x27;нет&#x27;),
+      &#x27;&#x27;,&#x27;ГУ и приложение&#x27;,&#x27;Android: 9 · API 28&#x27;,&#x27;Модель: P145 · Устройство: IHU039G&#x27;,
+      &#x27;Дисплей: 1920×1080 · 160 dpi&#x27;,&#x27;GalaxySplit: демонстрационный макет · пакет ru.galaxysplit&#x27;,
+      &#x27;&#x27;,&#x27;[Настройки]&#x27;,&#x27;Верхняя панель: &#x27;+[&#x27;Обычная&#x27;,&#x27;Скрыта&#x27;,&#x27;Прозрачная&#x27;][settings.chrome],
+      &#x27;Масштаб интерфейса: &#x27;+settings.scale+&#x27;%&#x27;,
+      &#x27;Островок: &#x27;+(settings.compact?&#x27;на разделителе&#x27;:&#x27;плавающий&#x27;)+&#x27; · прозрачность &#x27;+settings.opacity+&#x27;%&#x27;,
+      &#x27;&#x27;,&#x27;[Пресеты]&#x27;,...presets.map(p=&gt;p.name+&#x27; | &#x27;+[p.left,p.right,p.third].filter(Boolean).join(&#x27; + &#x27;)+&#x27; | &#x27;+splitDescription(p)),
+      &#x27;&#x27;,&#x27;Серийный номер и Android ID не собираются.&#x27;,&#x27;Веб-макет не считывает данные ГУ и не отправляет отчёт по сети.&#x27;].join(&#x27;\n&#x27;);
+  }
+  function diagnosticsPage(){
+    const status=diagnosticDemo.sending?&#x27;Демонстрационная отправка…&#x27;:diagnosticDemo.receipt?
+      &#x27;Последняя демонстрационная отправка: &#x27;+diagnosticDemo.receipt:&#x27;Отчёт ещё не отправлялся&#x27;;
+    return card(&#x27;Состояние разделения&#x27;,&#x27;&lt;div class=&quot;gs-diagnostic-status&quot;&gt;&lt;strong&gt;&#x27;+
+      esc(suspended?&#x27;Разделение свёрнуто&#x27;:&#x27;Разделение не запущено&#x27;)+&#x27;&lt;/strong&gt;&lt;small&gt;Последний запуск · &#x27;+esc(diagnostics)+&#x27;&lt;/small&gt;&lt;/div&gt;&#x27;)+
+      card(&#x27;ГУ и приложение&#x27;,&#x27;&lt;p&gt;Geely Galaxy Starship 7 · дорестайлинг&lt;/p&gt;&lt;p&gt;Android 9 · API 28 · P145 / IHU039G&lt;/p&gt;&lt;small&gt;1920×1080 · 160 dpi · Демонстрационные данные&lt;/small&gt;&#x27;)+
+      &#x27;&lt;p class=&quot;gs-heading&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&#x27;+esc(status)+&#x27;&lt;/p&gt;&#x27;+
+      tile(&#x27;Показать отчёт&#x27;,&#x27;diagnostics&#x27;,glyph(&#x27;activity&#x27;),diagnosticDemo.sending)+
+      &#x27;&lt;small&gt;Сначала просмотрите отчёт. В макете отправка имитируется — данные никуда не передаются.&lt;/small&gt;&#x27;;
+  }
+  function showDiagnosticReport(){
+    diagnosticDemo.snapshot={key:&#x27;demo-&#x27;+Date.now(),report:diagnosticReport()};
+    showDialog(&#x27;Отчёт диагностики&#x27;,&#x27;&lt;p&gt;В приложении разработчик получит этот текст в закрытом репозитории. В макете отправка только имитируется.&lt;/p&gt;&#x27;+
+      (diagnosticDemo.receipt?&#x27;&lt;p&gt;Последний отправленный отчёт: &lt;strong&gt;&#x27;+esc(diagnosticDemo.receipt)+&#x27;&lt;/strong&gt; · демонстрация&lt;/p&gt;&#x27;:&#x27;&#x27;)+
+      &#x27;&lt;div class=&quot;gs-diagnostic-report&quot;&gt;&#x27;+esc(diagnosticDemo.snapshot.report)+&#x27;&lt;/div&gt;&#x27;);
+    const actions=modal.querySelector(&#x27;.gs-actions&#x27;);
+    const download=document.createElement(&#x27;a&#x27;);
+    download.className=&#x27;gs-btn gs-diagnostic-download&#x27;;
+    download.textContent=&#x27;Сохранить TXT&#x27;;
+    download.download=&#x27;GalaxySplit-diagnostics-demo.txt&#x27;;
+    download.href=&#x27;data:text/plain;charset=utf-8,&#x27;+encodeURIComponent(diagnosticDemo.snapshot.report);
+    // Keep this local TXT download out of the wrapper&#x27;s external-link handler.
+    download.addEventListener(&#x27;click&#x27;,event=&gt;event.stopPropagation());
+    actions.append(download);
+    actions.insertAdjacentHTML(&#x27;beforeend&#x27;,button(&#x27;Отправить разработчику&#x27;,&#x27;sendDiagnostics&#x27;,true,diagnosticDemo.sending));
+  }
+  function sendDiagnosticReport(){
+    if(diagnosticDemo.sending||!diagnosticDemo.snapshot)return;
+    const snapshot=diagnosticDemo.snapshot;
+    diagnosticDemo.sending=true;
+    showDialog(&#x27;Отправка диагностики&#x27;,&#x27;&lt;p role=&quot;status&quot;&gt;Имитируем отправку отчёта…&lt;/p&gt;&lt;small&gt;Данные не передаются по сети.&lt;/small&gt;&#x27;);
+    modal.dataset.diagnostic=snapshot.key;
+    if(section===&#x27;diag&#x27;)render();
+    setTimeout(()=&gt;{
+      diagnosticDemo.sending=false;
+      if(diagnosticDemo.lastSnapshot?.key!==snapshot.key){
+        diagnosticDemo.lastSnapshot=snapshot;diagnosticDemo.receipt=&#x27;GS-&#x27;+diagnosticDemo.sequence++;
+      }
+      if(section===&#x27;diag&#x27;)render();
+      if(modal.open&amp;&amp;modal.dataset.diagnostic===snapshot.key)
+        showDialog(&#x27;Пример номера отчёта&#x27;,&#x27;&lt;p class=&quot;gs-diagnostic-number&quot;&gt;&#x27;+esc(diagnosticDemo.receipt)+
+          &#x27;&lt;/p&gt;&lt;p&gt;На ГУ после отправки этот номер можно сообщить разработчику.&lt;/p&gt;&lt;small&gt;Демонстрация: отчёт никуда не отправлялся.&lt;/small&gt;&#x27;);
+      else say(&#x27;Демонстрационная отправка завершена · &#x27;+diagnosticDemo.receipt);
+    },650);
+  }
   const pages={
     presets:presetPage,screen:screenPage,island:islandPage,theme:themePage,start:startupPage,
     background:()=&gt;card(&#x27;Оптимизация батареи&#x27;,&#x27;&lt;p&gt;&#x27;+esc(settings.batteryExempt?&#x27;GalaxySplit добавлен в исключения Android&#x27;:&#x27;Оптимизация для GalaxySplit включена&#x27;)+&#x27;&lt;/p&gt;&#x27;+
@@ -2854,8 +2921,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       tile(&#x27;Релизы и обсуждение • Telegram • @GalaxyAppsRU&#x27;,&#x27;telegram:GalaxyAppsRU&#x27;)+
       tile(&#x27;SnickPro Store&#x27;,&#x27;store&#x27;,glyph(&#x27;app-window&#x27;))+&#x27;&lt;/div&gt;&#x27;+
       card(&#x27;Поддержать автора&#x27;,&#x27;&lt;img class=&quot;gs-qr&quot; src=&quot;&#x27;+aboutQr+&#x27;&quot; alt=&quot;QR-код для поддержки автора&quot;&gt;&lt;small&gt;Донаты полностью добровольные.&lt;/small&gt;&#x27;)+historySection(),
-    diag:()=&gt;card(&#x27;Последний запуск&#x27;,&#x27;&lt;p&gt;&#x27;+esc(diagnostics)+&#x27;&lt;/p&gt;&#x27;)+
-      tile(&#x27;Экспорт диагностики устройства&#x27;,&#x27;diagnostics&#x27;,glyph(&#x27;download&#x27;))
+    diag:()=&gt;diagnosticsPage()
   };
   function render(resetScroll=false) {
     const active=section;
@@ -3188,7 +3254,8 @@ html&gt;body{padding:0}&lt;/style&gt;
         showDialog(&#x27;Удалить резервную копию?&#x27;,esc(backup.name),()=&gt;{
           backups.splice(backups.indexOf(backup),1);backupList(&#x27;manage&#x27;);return false;
         },&#x27;Удалить&#x27;);return;}
-      case &#x27;diagnostics&#x27;: showDialog(&#x27;Диагностика&#x27;,&#x27;&lt;p&gt;Демонстрационные данные макета.&lt;/p&gt;&lt;p&gt;&#x27;+esc(diagnostics)+&#x27;&lt;/p&gt;&#x27;);return;
+      case &#x27;diagnostics&#x27;: showDiagnosticReport();return;
+      case &#x27;sendDiagnostics&#x27;: sendDiagnosticReport();return;
       case &#x27;telegram&#x27;: say(&#x27;@&#x27;+id);return;
       case &#x27;store&#x27;: say(&#x27;В приложении откроется SnickPro Store на ГУ&#x27;);return;
       case &#x27;updates&#x27;: showUpdateInfo();return;

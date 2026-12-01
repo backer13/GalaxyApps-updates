@@ -19,12 +19,12 @@
       "sha256": "25eca4083b12b9d14a1eb4ebf95892bc7843e587f1c8e55c70543721901d56af",
       "authorUrl": "https://t.me/Den_Topchiev",
       "beta": {
-        "file": "assets/apps/GalaxySplit-1.60-beta.apk",
-        "version": "1.60",
-        "versionCode": 1061,
+        "file": "assets/apps/GalaxySplit-1.61-beta.apk",
+        "version": "1.61",
+        "versionCode": 1062,
         "minSdk": 28,
-        "bytes": 621368,
-        "sha256": "85908b7cf0680bee84cab67f5ce190fe7fdc5eb28f6aa8fb470c077363c118ec"
+        "bytes": 633656,
+        "sha256": "4b40abf0c2a774f737125d1762dd910272c6824a711d9173a8ab6f2f2dc5cd35"
       }
     },
     {
