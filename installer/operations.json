@@ -10,6 +10,7 @@
  "barOp":{"command":"cmd appops get --user {user} ru.galaxybar {op}","parameters":{"user":"^[0-9]{1,4}$","op":"^(RUN_IN_BACKGROUND|RUN_ANY_IN_BACKGROUND)$"}},
  "allowBarOp":{"command":"cmd appops set --user {user} ru.galaxybar {op} allow","parameters":{"user":"^[0-9]{1,4}$","op":"^(RUN_IN_BACKGROUND|RUN_ANY_IN_BACKGROUND)$"}},
  "install":{"command":"pm install -r --user {user} /data/local/tmp/galaxyapps-install.apk","parameters":{"user":"^[0-9]{1,4}$"}},
+ "grantGalaxyPermission":{"command":"pm grant --user {user} {package} {permission}","parameters":{"user":"^[0-9]{1,4}$","package":"^ru[.](galaxysplit|galaxybar)$","permission":"^android[.]permission[.](CAMERA|READ_EXTERNAL_STORAGE|WRITE_EXTERNAL_STORAGE)$"}},
  "removeUpload":{"command":"rm -f /data/local/tmp/galaxyapps-install.apk"},
  "launch":{"command":"am start --user {user} -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p {package}","parameters":{"user":"^[0-9]{1,4}$","package":"^[A-Za-z][A-Za-z0-9_]*(?:\\.[A-Za-z0-9_]+)*$"}},
  "packageInfo":{"command":"dumpsys package {package}","parameters":{"package":"^[A-Za-z][A-Za-z0-9_]*(?:\\.[A-Za-z0-9_]+)*$"}}
