@@ -49,16 +49,33 @@
 
 .installer-details,.app-description{margin:12px 0}
 .installer-details summary,.app-description summary{width:fit-content;cursor:pointer}
-#installSelection ul{margin:4px 0 12px;padding-inline-start:22px}
 .install-hint{margin:8px 0}
 html[data-theme=light] a{color:#0059bd}
 @media(prefers-color-scheme:light){html[data-theme=auto] a{color:#0059bd}}
 @media(min-width:901px){.app-description summary{display:none}}
 
 #installSelection{scroll-margin-top:16px}
-#installSelectionList li+li{margin-top:5px}
-.remove-selection{min-height:44px;padding:6px 10px;margin-inline-start:6px;background:var(--button);color:var(--text);font-size:14px}
-.selection-block{margin:0 0 4px;font-size:14px}
+#installSelectionList{
+  list-style:none;margin:8px 0 12px;padding:0;
+  background:var(--field);border-radius:8px
+}
+#installSelectionList li{
+  display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;
+  gap:4px 8px;padding:4px 6px 4px 12px
+}
+#installSelectionList li+li{border-top:1px solid var(--line)}
+.selection-info{display:flex;align-items:center;gap:10px;min-width:0;line-height:1.35}
+.selection-info img{flex:none;object-fit:contain;border-radius:7px}
+.selection-info div{min-width:0;overflow-wrap:anywhere}
+.selection-name,.selection-version{display:block}
+.selection-name{font-weight:600}
+.selection-version{color:var(--muted);font-size:13px}
+.remove-selection{
+  display:grid;place-items:center;justify-self:end;width:44px;height:44px;min-height:44px;
+  padding:0;background:transparent;color:var(--muted);font-size:24px;line-height:1
+}
+.remove-selection:not(:disabled):hover{background:var(--button);color:var(--text)}
+.selection-block{grid-column:1 / -1;margin:0 0 4px;font-size:14px}
 #installResult section h3{margin:12px 0 4px;font-size:16px}
 #installResult section ul{margin:4px 0;padding-inline-start:22px}
 #installResult section p{margin:4px 0}
