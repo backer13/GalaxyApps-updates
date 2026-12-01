@@ -17,7 +17,15 @@
       "minSdk": 28,
       "bytes": 526447,
       "sha256": "25eca4083b12b9d14a1eb4ebf95892bc7843e587f1c8e55c70543721901d56af",
-      "authorUrl": "https://t.me/Den_Topchiev"
+      "authorUrl": "https://t.me/Den_Topchiev",
+      "beta": {
+        "file": "assets/apps/GalaxySplit-1.55-beta.apk",
+        "version": "1.55",
+        "versionCode": 1056,
+        "minSdk": 28,
+        "bytes": 604984,
+        "sha256": "b9e1eb70a3999cce4e063a8d59a0a74a6d855292cbe01679cfc2615129bc3640"
+      }
     },
     {
       "id": "galaxybar",
