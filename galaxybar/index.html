@@ -1931,7 +1931,8 @@ html&gt;body{padding:0}&lt;/style&gt;
     &lt;div class=&quot;gb-native-demo&quot; data-turn-demo hidden&gt;&lt;small&gt;Поворотники&lt;/small&gt;&lt;div&gt;
       &lt;button type=&quot;button&quot; data-action=&quot;demoTurn:cameraLeft&quot; aria-pressed=&quot;false&quot; aria-label=&quot;Левый поворотник&quot;&gt;← Левый&lt;/button&gt;
       &lt;button type=&quot;button&quot; data-action=&quot;demoTurn:cameraRight&quot; aria-pressed=&quot;false&quot; aria-label=&quot;Правый поворотник&quot;&gt;Правый →&lt;/button&gt;
-    &lt;/div&gt;&lt;label&gt;Скорость &lt;output data-demo-speed-label&gt;72 км/ч&lt;/output&gt;&lt;input type=&quot;range&quot; data-demo-speed min=&quot;0&quot; max=&quot;180&quot; value=&quot;72&quot;&gt;&lt;/label&gt;&lt;/div&gt;
+    &lt;/div&gt;&lt;/div&gt;
+    &lt;label class=&quot;gb-demo-cabin&quot; data-speed-control&gt;Скорость &lt;output data-demo-speed-label&gt;72 км/ч&lt;/output&gt;&lt;input type=&quot;range&quot; data-demo-speed min=&quot;0&quot; max=&quot;180&quot; value=&quot;72&quot;&gt;&lt;/label&gt;
     &lt;label&gt;Передача &lt;select data-demo-gear aria-label=&quot;Передача в макете&quot;&gt;&lt;option&gt;P&lt;/option&gt;&lt;option&gt;R&lt;/option&gt;&lt;option&gt;N&lt;/option&gt;&lt;option selected&gt;D&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
     &lt;label class=&quot;gb-switch gb-demo-wireless&quot;&gt;&lt;input type=&quot;checkbox&quot; data-demo-wireless&gt;&lt;span&gt;Беспроводная зарядка&lt;/span&gt;&lt;/label&gt;
   &lt;/section&gt;
@@ -2187,7 +2188,9 @@ html&gt;body{padding:0}&lt;/style&gt;
 #galaxybar-app-demo .gb-light-modes h2 {display:none}
 #galaxybar-app-demo .gb-light-modes button {display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;margin:0;border:0;border-radius:11px;font:inherit;font-size:20px;font-weight:500;background:transparent;color:inherit}
 #galaxybar-app-demo .gb-light-modes button[aria-pressed=&quot;true&quot;] {background:#1368fb;color:#fff}
-#galaxybar-app-demo .gb-light-modes button:disabled {opacity:.48}
+#galaxybar-app-demo .gb-light-modes button:disabled {opacity:.78}
+#galaxybar-app-demo .gb-light-modes button small {display:block;color:inherit;font-weight:400}
+#galaxybar-app-demo .gb-light-modes button small:empty {display:none}
 #galaxybar-app-demo .gb-light-modes svg,#galaxybar-app-demo .gb-stock-position {width:32px;height:32px}
 #galaxybar-app-demo .gb-stock-position {background:currentColor;mask:url(&#x27;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAYAAAA6/NlyAAAETklEQVR42u2ZTWhdRRTHfyltatq01k8CDWq0oUGwlFiqiIJSCNjWupG6cRNsqboQ3Qga3FjFrUJFxLa7YlEsEmKgCi6MXwFRolZjiLH5KrVgaNImUKv5uzlPh+PcuS8JTTGdAxdm3jlz5vzuvXPnnHk1kriSZBlXmGTgDJyBM3AGzsAZOANn4AycgTNwBq4G+A6gfgnx1RvTP1LjDgB+ARqBHuBDoBv4+X8GeTvwoF33ASNAcxHwqAFXRHYTuoGjwJfOeR1wGGiw/iTQBRwDJhYYeBtwL7DF5gE4DTwOzDjbe4BHgYeAW4CaQDcC3PwvkRRe36pYzjpbJL1cYHtBUqekRyJjyq7HJA1Imi3w/VJkzFQi7m9CWz+wTtIOSW9KGnMDpyMTDSsts5J6JDVVAdpktmVyMjJ22tkMG8NOYyoE9tdmSS9YIGNO1+Im6ZP0qaSZSJC/S9qYmOcue4Nics6eeCje15jN/bykTSkm5vHKVa69LogG+32NpHZJJ5x+LLAJr62RJzQt6TlJG8zmBkl/Bvo98417IcCHggD6I/paSW84kHcjdv678bqk6yJ2Xwc2hy4HcG8QwOGE3TEHdH+ga3e6/Qk/bwd2vfONe9kC97uKfJewawd+C/pPBe3dQXsceDHh50TB3IuSWl7rMrKTCdtJ4EDQ3277ah3wQPD7ayVzDrgMat18Al/u+rcCN0XsZE+p3/prnf5UyTydwH5rrwY2W3KwMrD5oMTHGddfB5y19sYg+fEyCgwVAR8HbqtkYQ54ErimAHiqJNh+118f8T9Y4uO864cx9EZiCtPl5iLgq1wgBPC1BZMBXCgJ9g/gHLDG+teXwMTkQqQwqMiKgrhxcf9nDY8nJgx1FyM5dTWVS0Um7I2J6YpkVeQmVrOkxlNr+O4q1/7MHIFb3BMYdXe+xmz6Ez5WJ2JovtRf6UnXbyix3xW0/wL6gJ9s7Vbk4RIfN7r+xGJuSyOu31hi/0TQ/sSezhng8+D3fSU+Gt1NO73YRzxDbjsrkmeBpqD/XtA+ErSbgGcSfkIfv8476gWkll1Bqne8wGabpIuJnHulpFFXR28r8PVRYNd1OVLLH4L2nRH903ZSsjzYa/dFtpoOt4V0A3sj/lqDdt+leMKrJLVJelXSV5JGnH53QY26K1IaSlJHYq63IvZHrHSM1d47IvVwr8XaZrFXVS212hFKj71eoZx3tuudfkDSREERf7CK1+1owdgJdwAwK6nejT0fOWLqMZbWFPBg4mhlKhLkQMlxzJg98WrXWEfiLKsiX8zxTGswtYZrC3LRA1bleHm/YKX8CDxpX+/OOaywV6yweMft0aF8HPltu8U4HNGtSJ1LD1li/1lwLp3KftYCBy3tO2Xju9wHjQWUoFuArVbBNVrOvaekWGkBdrpz6Q1FwJustp1iacjVdrO+LwLOf6Zl4AycgTNwBs7AGTgDZ+AMnIEzcAbOwEtQ/gatknsDxcJnwAAAAABJRU5ErkJggg==&#x27;) center/contain no-repeat}
 #galaxybar-app-demo .gb-pop.gb-grid {width:min(295px,calc(100% - 16px))}
@@ -2391,7 +2394,7 @@ html&gt;body{padding:0}&lt;/style&gt;
 #galaxybar-app-demo .gb-help-caption {display:inline-flex;align-items:center;gap:4px;max-width:100%}
 #galaxybar-app-demo .gb-help-caption .gb-mini {flex:none}
 #galaxybar-app-demo .gb-widget-options &gt; .gb-help-caption {gap:4px}
-#galaxybar-app-demo :is(.gb-field-columns,[data-field-row]) {display:grid;grid-template-columns:minmax(0,1fr) 48px 54px 30px;align-items:center;gap:3px}
+#galaxybar-app-demo :is(.gb-field-columns,[data-field-row]) {display:grid;grid-template-columns:minmax(0,1fr) 48px 54px 48px;align-items:center;gap:3px}
 #galaxybar-app-demo .gb-field-columns {padding:4px 0;color:var(--gb-muted);font-size:12px;text-align:center}
 #galaxybar-app-demo .gb-field-columns span:first-child {text-align:left}
 #galaxybar-app-demo [data-field-row] {padding:0;min-height:44px}
@@ -2400,6 +2403,7 @@ html&gt;body{padding:0}&lt;/style&gt;
 #galaxybar-app-demo .gb-field-option {display:grid;place-items:center;min-height:44px;cursor:pointer}
 #galaxybar-app-demo .gb-field-option:has(:disabled) {opacity:.4;cursor:default}
 #galaxybar-app-demo [data-field-row] .gb-widget-help {grid-column:1 / -1}
+#galaxybar-app-demo .gb-row .gb-field-handle,#galaxybar-app-demo [data-order-index] &gt; .gb-mini {min-width:48px;min-height:48px}
 #galaxybar-app-demo .gb-field-handle {margin-inline-start:auto;cursor:grab;touch-action:none;user-select:none;color:var(--gb-muted)}
 #galaxybar-app-demo .gb-field-handle:active {cursor:grabbing}
 #galaxybar-app-demo .gb-field-target {background:color-mix(in srgb,var(--gb-blue) 18%,transparent);border-radius:8px}
@@ -2414,7 +2418,7 @@ html&gt;body{padding:0}&lt;/style&gt;
 #galaxybar-app-demo .gb-telegram .gb-control {width:100%;text-align:left}
 #galaxybar-app-demo .gb-telegram .gb-control span {white-space:nowrap}
 #galaxybar-app-demo .gb-updates {margin:18px 0 22px}
-#galaxybar-app-demo [data-turn-demo][hidden],#galaxybar-app-demo .gb-side-camera[hidden] {display:none}
+#galaxybar-app-demo [data-speed-control][hidden],#galaxybar-app-demo [data-turn-demo][hidden],#galaxybar-app-demo .gb-side-camera[hidden] {display:none}
 #galaxybar-app-demo .gb-side-camera {position:absolute;z-index:45;background:#202a34;color:white;overflow:hidden;border-radius:20px;box-shadow:0 4px 24px #0006}
 #galaxybar-app-demo .gb-side-camera header {height:36px;display:flex;align-items:stretch}
 #galaxybar-app-demo .gb-side-camera header strong {flex:1;padding:8px 12px;cursor:move}
@@ -2479,7 +2483,9 @@ html&gt;body{padding:0}&lt;/style&gt;
 #galaxybar-app-demo .gb-trip-columns article {border-radius:10px;background:var(--gb-card);padding:15px}
 #galaxybar-app-demo .gb-trip-track {display:flex;height:10px;gap:1px;margin:9px 0}
 @container(max-width:640px){#galaxybar-app-demo .gb-trip-columns{grid-template-columns:1fr}#galaxybar-app-demo[data-section=&quot;5&quot;] main{grid-column:auto}}
-#galaxybar-app-demo:is([data-section=&quot;7&quot;],[data-section=&quot;8&quot;],[data-section=&quot;9&quot;]) .gb-test-drive {display:none}
+#galaxybar-app-demo:is([data-section=&quot;7&quot;],[data-section=&quot;9&quot;]) .gb-test-drive,
+#galaxybar-app-demo[data-section=&quot;8&quot;] .gb-test-drive:has([data-speed-control][hidden]),
+#galaxybar-app-demo[data-section=&quot;8&quot;] .gb-test-drive &gt; :not([data-speed-control],[data-turn-demo],:has([data-demo-gear])) {display:none}
 #galaxybar-app-demo .gb-diagnostics p {margin:0 0 6px;overflow-wrap:anywhere}
 #galaxybar-app-demo .gb-diagnostics .gb-diagnostic-status {background:var(--gb-card);border-left:3px solid var(--gb-accent);border-radius:6px;padding:9px 12px;margin-bottom:10px;line-height:1.35}
 #galaxybar-app-demo .gb-diagnostic-status small {display:block;margin-bottom:3px}
@@ -2497,7 +2503,7 @@ html&gt;body{padding:0}&lt;/style&gt;
 #galaxybar-app-demo .gb-report-screen {white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.4}
 #galaxybar-app-demo .gb-dialog:has(.gb-report-screen) {width:min(720px,92%);max-width:92%}
 
-#galaxybar-app-demo .gb-remove-spacer {flex:0 0 28px}
+#galaxybar-app-demo .gb-remove-spacer {flex:0 0 48px}
 #galaxybar-app-demo .gb-pop-scroll .gb-row &gt; span:last-child {white-space:nowrap;font-variant-numeric:tabular-nums}
 
 #galaxybar-app-demo .gb-engine-behavior {border-top:1px solid var(--gb-line);margin-top:11px;padding-top:11px}
@@ -2896,7 +2902,7 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
     engine:&#x27;Сначала отображается штатный запас хода. По мере накопления статистики растёт вклад расчёта GalaxyBar. После 60 км учтённого пробега прогноз полностью опирается на фактический расход. Для расчёта GalaxyBar берёт уровень топлива в литрах или в процентах, если литры недоступны. Для расчёта нужно накопить от 15 км. Короткие гибридные участки от 3 км суммируются между поездками, если на каждом из них изменился уровень топлива, а заряд в начале и конце отличается максимум на 1 п. п. Остановки и паузы ДВС до 3 км учитываются после его запуска. Учитывается до 300 км. Вес каждого километра: последние 20 км — ×9, предыдущие 80 км — ×3, остальные — ×1. После заправки история сохраняется.&#x27;
   };
   const widgetTapHelp = {
-    lightMode:&quot;«Выкл» доступен только на стоянке в P. Если разрешить управление на малой скорости, «Габариты» можно выбрать также в D, R и N до 20 км/ч включительно. Выше 20 км/ч GalaxyBar переключит «Выкл» или «Габариты» в «Авто». Если в R или D фары выключены, GalaxyBar выберет «Авто», в том числе после сна ГУ. При неизвестной скорости вне P GalaxyBar также вернёт эти режимы в «Авто».&quot;,
+    lightMode:&quot;«Выкл» доступен только на стоянке в P. Если разрешить управление на малой скорости, «Габариты» можно выбрать также в D, R и N до 20 км/ч включительно. Выше 20 км/ч GalaxyBar переключит «Выкл» или «Габариты» в «Авто». В R и D GalaxyBar вернёт выключенный свет в «Авто», в том числе после сна ГУ. Если габариты на малой скорости не разрешены, они также перейдут в «Авто». При неизвестной скорости вне P GalaxyBar также вернёт эти режимы в «Авто».&quot;,
     night:&#x27;При работающем ДВС правый индикатор показывает обороты. При заглушённом ДВС — мощность тяговой батареи в кВт: положительное значение — потребление, отрицательное — возврат энергии. Полная шкала — 36 кВт в каждом направлении. При отсутствии свежих данных отображается прочерк. В макете показания тестовые. Яркость и состав экрана меняются через карандаш. Короткое нажатие показывает панели на 5 секунд. Для выхода удерживайте экран 1 секунду.&#x27;,
     cabin:&#x27;Нажмите на виджет, чтобы посмотреть температуру и влажность салона. Заливка зависит от температуры от −30 до +30 °C.&#x27;,
     battery:&#x27;Нажмите на виджет батареи в верхней панели, чтобы открыть данные о заряде, температуре, мощности в кВт и напряжении обеих батарей. Если включён прогноз EV, там же виден запас хода.&#x27;,
@@ -2936,7 +2942,7 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
       ctx.stroke(new Path2D(&#x27;M3,12H23V24H3Z M8,29c3,-5 -2,-6 0,-10 M13,29c3,-5 -2,-6 0,-10 M18,29c3,-5 -2,-6 0,-10 M6,20l2,-3 2,3 M11,20l2,-3 2,3 M16,20l2,-3 2,3 M26,21q0,-2 2,-2h7q2,0 2,2v6H26Z M29,29q1,-2 0,-4 M32,29q1,-2 0,-4 M35,29q1,-2 0,-4 M37,27l2,2&#x27;));
     } else if(key===&#x27;rearFog&#x27;||key===&#x27;lightMode&#x27;) {
       ctx.scale(canvas.width/24,canvas.height/24);ctx.lineWidth=1.6;
-      ctx.strokeStyle=level?(key===&#x27;rearFog&#x27;?&#x27;#ffab41&#x27;:&#x27;#68ca85&#x27;):foreground;
+      ctx.strokeStyle=level?(key===&#x27;rearFog&#x27;?&#x27;#ffab41&#x27;:root.dataset.theme===&#x27;light&#x27;?&#x27;#176038&#x27;:&#x27;#68ca85&#x27;):foreground;
       const shape=key===&#x27;rearFog&#x27;?&#x27;M10,5 Q1,5 1,12 Q1,19 10,19 Q14,12 10,5 Z M14,8 H23 M14,12 H23 M14,16 H23 M18,5 Q15,8 18,12 Q21,16 18,19&#x27;:level===3?&#x27;M10,5 Q22,5 22,12 Q22,19 10,19 Q7,12 10,5 Z M12,15 L15,9 L18,15 M13,13 H17 M2,8 H6 M1,12 H5 M2,16 H6&#x27;:&#x27;M12,5 Q22,5 22,12 Q22,19 12,19 Q8,12 12,5 Z M2,10 L8,7 M2,14 L8,11 M2,18 L8,15&#x27;;
       ctx.stroke(new Path2D(shape));
     } else if(key===&#x27;wipers&#x27;) {
@@ -2987,20 +2993,28 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
   function syncDemoLights(){
     const movingGear=demo.gear===&#x27;R&#x27;||demo.gear===&#x27;D&#x27;;
     const requireDrivingLights=Math.abs(demo.speed)&gt;20||(!Number.isFinite(demo.speed)&amp;&amp;[&#x27;D&#x27;,&#x27;R&#x27;,&#x27;N&#x27;].includes(demo.gear));
-    if(controlsLights() &amp;&amp; ((movingGear&amp;&amp;demo.lightMode===0) ||
+    if(controlsLights() &amp;&amp; ((movingGear&amp;&amp;(demo.lightMode===0||(demo.lightMode===1&amp;&amp;!state.lowSpeedLights))) ||
         (requireDrivingLights&amp;&amp;(demo.lightMode===0||demo.lightMode===1)))){
       demo.lightMode=3;
       updateNativeFunction(&#x27;lightMode&#x27;);
     }
     for(const row of pop.querySelectorAll(&#x27;[data-action^=&quot;chooseLight:&quot;]&#x27;)){
       const mode=Number(row.dataset.action.split(&#x27;:&#x27;)[1]);
-      row.disabled=!canChooseLight(mode);
+      const reason=lightRestriction(mode);
+      row.disabled=Boolean(reason);
+      row.querySelector(&#x27;small&#x27;).textContent=reason;
       row.setAttribute(&#x27;aria-pressed&#x27;,String(demo.lightMode===mode));
     }
   }
-  const canChooseLight=mode=&gt;controlsLights()&amp;&amp;(mode===2||mode===3||
-    (demo.gear===&#x27;P&#x27;&amp;&amp;demo.speed===0)||(mode===1&amp;&amp;state.lowSpeedLights&amp;&amp;[&#x27;D&#x27;,&#x27;R&#x27;,&#x27;N&#x27;].includes(demo.gear)&amp;&amp;
-    Number.isFinite(demo.speed)&amp;&amp;Math.abs(demo.speed)&lt;=20));
+  function lightRestriction(mode){
+    if(!controlsLights())return &#x27;Управление выключено&#x27;;
+    if(mode===2||mode===3)return &#x27;&#x27;;
+    if(![&#x27;P&#x27;,&#x27;R&#x27;,&#x27;D&#x27;,&#x27;N&#x27;].includes(demo.gear))return &#x27;Передача неизвестна&#x27;;
+    if(demo.gear!==&#x27;P&#x27;&amp;&amp;(mode===0||!state.lowSpeedLights))return &#x27;Только в P&#x27;;
+    if(!Number.isFinite(demo.speed))return &#x27;Скорость неизвестна&#x27;;
+    if(demo.gear===&#x27;P&#x27;)return demo.speed===0?&#x27;&#x27;:&#x27;После полной остановки&#x27;;
+    return Math.abs(demo.speed)&lt;=20?&#x27;&#x27;:&#x27;До 20 км/ч&#x27;;
+  }
   function updateNativeFunction(key) {
     root.querySelectorAll(&#x27;[data-native-key=&quot;&#x27;+key+&#x27;&quot;]&#x27;).forEach(image=&gt;{
       image.src=nativeIconData(key);image.dataset.nativeLevel=nativeLevel(key);
@@ -3097,6 +3111,7 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
   }
   function updateBar() {
     root.querySelector(&#x27;[data-turn-demo]&#x27;).hidden=!autoCamera||state.vehicleProfile!==&#x27;starship&#x27;;
+    root.querySelector(&#x27;[data-speed-control]&#x27;).hidden=!controlsLights()&amp;&amp;(!autoCamera||state.vehicleProfile!==&#x27;starship&#x27;);
     const manualLeft=state.left+(state.reserve?76:0);
     const nativeCount=state.systemIconCount+(state.wirelessCharging?1:0);
     const nativeMinimum=nativeCount&gt;1?220+(nativeCount-1)*96:0;
@@ -3919,7 +3934,12 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
       }).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;+
       &#x27;&lt;p role=&quot;alert&quot; data-widget-error hidden&gt;Выберите хотя бы один показатель&lt;/p&gt;&#x27;+behavior+styleControls,()=&gt;{
         const fields=readFields();
-        if(!fields.some(Boolean)) {dialog.querySelector(&#x27;[data-widget-error]&#x27;).hidden=false;return false;}
+        if(!fields.some(Boolean)) {
+          fieldError.hidden=false;
+          controls.scrollTop=0;
+          controls.querySelector(&#x27;[data-field]&#x27;).focus({preventScroll:true});
+          return false;
+        }
         state.widgetFields[key]=fields;
         state.widgetOrder[key]=[...order];
         state.widgetStyles[key]=appearance;
@@ -3938,6 +3958,8 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
     const controls=dialog.querySelector(&#x27;.gb-dialog-body&#x27;);
     const preview=controls.querySelector(&#x27;.gb-widget-preview&#x27;);
     controls.before(preview);
+    const fieldError=controls.querySelector(&#x27;[data-widget-error]&#x27;);
+    controls.after(fieldError);
     const fillCheck=controls.querySelector(&#x27;[data-meter-option=&quot;fill&quot;]&#x27;);
     const sources=controls.querySelectorAll(&#x27;[data-meter-source]&#x27;);
     const rpmUnits=controls.querySelectorAll(&#x27;[data-rpm-unit]&#x27;);
@@ -3952,6 +3974,7 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
     });
     function refreshPreview() {
       const fields=readFields();
+      if(fields.some(Boolean))fieldError.hidden=true;
       for(const option of controls.querySelectorAll(&#x27;[data-field-mask]&#x27;)) option.disabled=!fields[Number(option.value)];
       preview.innerHTML=fields.some(Boolean)?meter(key,fields,appearance,fillSource,true,order):&#x27;&#x27;;
       fillCheck.checked=appearance.background&amp;&amp;appearance.fill;
@@ -4457,13 +4480,14 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
       const rows=[0,3,1,2].map(mode=&gt;{
         const symbol=mode===1?&#x27;&lt;span class=&quot;gb-stock-position&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&#x27;
           :mode===2?&#x27;&lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot; stroke-linecap=&quot;round&quot; d=&quot;M12 5Q22 5 22 12Q22 19 12 19Q8 12 12 5Z M2 10L8 7 M2 14L8 11 M2 18L8 15&quot;/&gt;&lt;/svg&gt;&#x27;:&#x27;&#x27;;
-        return &#x27;&lt;button type=&quot;button&quot; data-action=&quot;chooseLight:&#x27;+mode+&#x27;&quot; aria-pressed=&quot;&#x27;+(demo.lightMode===mode)+&#x27;&quot;&#x27;+(canChooseLight(mode)?&#x27;&#x27;:&#x27; disabled&#x27;)+&#x27;&gt;&#x27;+symbol+lightLabels[mode]+&#x27;&lt;/button&gt;&#x27;;
+        const reason=lightRestriction(mode);
+        return &#x27;&lt;button type=&quot;button&quot; data-action=&quot;chooseLight:&#x27;+mode+&#x27;&quot; aria-pressed=&quot;&#x27;+(demo.lightMode===mode)+&#x27;&quot;&#x27;+(reason?&#x27; disabled&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+symbol+&#x27;&lt;span&gt;&#x27;+lightLabels[mode]+&#x27;&lt;small&gt;&#x27;+reason+&#x27;&lt;/small&gt;&lt;/span&gt;&lt;/button&gt;&#x27;;
       }).join(&#x27;&#x27;);
       showPopup(anchor,label(id),rows);
       return;
     }
     if(action===&#x27;chooseLight&#x27;) {
-      if(!canChooseLight(Number(id)))return;
+      if(lightRestriction(Number(id)))return;
       demo.lightMode=Number(id);closePopup();updateNativeFunction(&#x27;lightMode&#x27;);return;
     }
     if(action===&#x27;launch&#x27; &amp;&amp; toggleKeys.includes(id)) {
