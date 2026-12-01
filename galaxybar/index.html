@@ -2190,6 +2190,10 @@ html&gt;body{padding:0}&lt;/style&gt;
 #galaxybar-app-demo .gb-light-modes button {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:64px;margin:0;border:0;border-radius:11px;font:inherit;font-size:20px;font-weight:500;background:transparent;color:inherit}
 #galaxybar-app-demo .gb-light-modes button[aria-pressed=&quot;true&quot;] {background:#1368fb;color:#fff}
 #galaxybar-app-demo .gb-light-modes button:disabled {opacity:.78}
+#galaxybar-app-demo {--memory-1:#50dac7;--memory-2:#ffc067;--memory-3:#c5a6ff}
+#galaxybar-app-demo[data-theme=&quot;light&quot;] {--memory-1:#087669;--memory-2:#955700;--memory-3:#7745b4}
+#galaxybar-app-demo .gb-light-modes [aria-pressed=&quot;true&quot;] {--memory-1:#91ffed;--memory-2:#ffe0a2;--memory-3:#f0d7ff}
+#galaxybar-app-demo .gb-light-modes button[data-action^=&quot;chooseSeatPosition:&quot;] {flex-direction:row;gap:12px}
 #galaxybar-app-demo .gb-light-mode-title {position:relative}
 #galaxybar-app-demo .gb-light-mode-title &gt; [aria-hidden] {position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%)}
 #galaxybar-app-demo .gb-light-modes button small {display:block;color:inherit;font-weight:400}
@@ -3026,7 +3030,14 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
     if(demo.gear===&#x27;P&#x27;)return demo.speed===0?&#x27;&#x27;:&#x27;После полной остановки&#x27;;
     return Math.abs(demo.speed)&lt;=20?&#x27;&#x27;:&#x27;До 20 км/ч&#x27;;
   }
+  const memoryDigits=[&#x27;M7.1 6.5 11 3.8V17&#x27;,&#x27;M5.7 7.3C6.5 2.4 15.1 2.3 14.8 7.7C14.6 10.1 12.3 12 6.2 17H15&#x27;,&#x27;M5.9 5.2C9.5 2.7 15 3.4 14.5 7.6C14.3 9.5 12.6 10.4 9.3 10.4C13.2 10.3 15.1 11.6 14.9 14.2C14.6 18.5 8.6 18.8 5.8 16.4&#x27;];
+  function seatMemoryIcon(position,followSelection=false) {
+    return &#x27;&lt;svg class=&quot;gb-seat-icon&quot; viewBox=&quot;-2 -3 38 38&quot; aria-hidden=&quot;true&quot;&#x27;+(followSelection?&#x27; data-seat-memory-current&#x27;:&#x27;&#x27;)+&#x27; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&#x27;+
+      &#x27;&lt;path d=&quot;M3 26C7 22 16 23 22 26Q25 28 25 30H5Q3 30 3 26Z M22 22C26 18 29 11 30 4Q34 6 32 12C31 17 29 21 26 24&quot;/&gt;&#x27;+
+      &#x27;&lt;path style=&quot;stroke:var(--memory-&#x27;+position+&#x27;)&quot; d=&quot;&#x27;+memoryDigits[position-1]+&#x27;&quot;/&gt;&lt;/svg&gt;&#x27;;
+  }
   function updateNativeFunction(key) {
+    if(key===&#x27;seatMemory&#x27;)root.querySelectorAll(&#x27;[data-seat-memory-current]&#x27;).forEach(icon=&gt;{icon.outerHTML=seatMemoryIcon(demo.seatPosition,true)});
     root.querySelectorAll(&#x27;[data-native-key=&quot;&#x27;+key+&#x27;&quot;]&#x27;).forEach(image=&gt;{
       image.src=nativeIconData(key);image.dataset.nativeLevel=nativeLevel(key);
     });
@@ -3038,7 +3049,7 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
   const icon = key =&gt; presets[key] ? &#x27;&lt;span class=&quot;gb-preset-icon&quot;&gt;&#x27;+icon(presets[key][1])+icon(presets[key][2])+&#x27;&lt;/span&gt;&#x27;
     : apps[key] ? &#x27;&lt;img class=&quot;gb-icon&quot; alt=&quot;&quot; src=&quot;&#x27;+apps[key][1]+&#x27;&quot;&gt;&#x27;
     : seatKeys.includes(key)||toggleKeys.includes(key) ? nativeFunctionIcon(key)
-    : key === &#x27;seatMemory&#x27; ? glyph(&#x27;armchair&#x27;,&#x27;М&#x27;)
+    : key === &#x27;seatMemory&#x27; ? seatMemoryIcon(demo.seatPosition,true)
     : key === &#x27;battery&#x27; ? glyph(&#x27;battery-medium&#x27;,&#x27;▱&#x27;)
     : key === &#x27;engine&#x27; ? glyph(&#x27;gauge&#x27;,&#x27;◴&#x27;)
     : key === &#x27;cabin&#x27; ? glyph(&#x27;thermometer&#x27;,&#x27;°&#x27;)
@@ -4502,7 +4513,7 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
       const anchor=pop.contains(button)?popupTrigger:button;
       if(pop.contains(button))closePopup();
       const parked=demo.gear===&#x27;P&#x27; &amp;&amp; demo.speed===0;
-      const rows=[1,2,3].map(position=&gt;&#x27;&lt;button type=&quot;button&quot; data-action=&quot;chooseSeatPosition:&#x27;+position+&#x27;&quot; aria-pressed=&quot;&#x27;+(demo.seatPosition===position)+&#x27;&quot;&#x27;+(parked?&#x27;&#x27;:&#x27; disabled&#x27;)+&#x27;&gt;Положение &#x27;+position+&#x27;&lt;/button&gt;&#x27;).join(&#x27;&#x27;);
+      const rows=[1,2,3].map(position=&gt;&#x27;&lt;button type=&quot;button&quot; data-action=&quot;chooseSeatPosition:&#x27;+position+&#x27;&quot; aria-pressed=&quot;&#x27;+(demo.seatPosition===position)+&#x27;&quot;&#x27;+(parked?&#x27;&#x27;:&#x27; disabled&#x27;)+&#x27;&gt;&#x27;+seatMemoryIcon(position)+&#x27;Положение &#x27;+position+&#x27;&lt;/button&gt;&#x27;).join(&#x27;&#x27;);
       showPopup(anchor,label(id),rows+(parked?&#x27;&#x27;:&#x27;&lt;p&gt;Доступно после остановки в P&lt;/p&gt;&#x27;));
       return;
     }
