@@ -2373,6 +2373,25 @@ html&gt;body{padding:0}&lt;/style&gt;
 
 #galaxysplit-full-mockup .gs-side-icon&gt;img{position:static;width:82%;height:82%;object-fit:contain}
 
+
+#galaxysplit-full-mockup .gs-last-summary{display:flex;align-items:center;gap:16px;margin-bottom:12px;min-width:0}
+#galaxysplit-full-mockup .gs-last-description{min-width:0;display:grid;gap:6px;overflow-wrap:anywhere}
+#galaxysplit-full-mockup .gs-mini-layout{width:128px;flex:none}
+#galaxysplit-full-mockup .gs-mini-layout :is(.gs-triple-diagram,.gs-ratio-preview){height:68px;padding:3px;gap:3px}
+#galaxysplit-full-mockup .gs-mini-layout :is(.gs-triple-diagram,.gs-ratio-preview)&gt;div{font-size:0;min-width:0;border-radius:4px;overflow:hidden}
+#galaxysplit-full-mockup .gs-mini-layout .gs-triple-diagram span{display:none}
+#galaxysplit-full-mockup .gs-mini-layout img{width:20px;height:20px}
+#galaxysplit-full-mockup .gs-preview-three{position:absolute;inset:0;display:grid;gap:3px}
+#galaxysplit-full-mockup .gs-preview-three&gt;div{display:grid;place-items:center;background:var(--tile);min-height:0}
+#galaxysplit-full-mockup .gs-island-preview .gs-icon{width:22px;height:22px}
+#galaxysplit-full-mockup .gs-island{max-width:calc(100% - 16px);max-height:calc(100% - 16px);overflow:auto;scrollbar-width:thin}
+#galaxysplit-full-mockup .gs-island&gt;button{flex-shrink:0}
+#galaxysplit-full-mockup .gs-active-boundary{position:absolute;z-index:6;pointer-events:none;background:#4ca7ff;box-shadow:0 0 12px #4ca7ff}
+#galaxysplit-full-mockup .gs-active-boundary.vertical{width:5px;transform:translateX(-50%)}
+#galaxysplit-full-mockup .gs-active-boundary.horizontal{height:5px;transform:translateY(-50%)}
+#galaxysplit-full-mockup .gs-editor-diagram [data-action^=&quot;picker:&quot;]{cursor:pointer}
+#galaxysplit-full-mockup .gs-result[disabled]{opacity:.5}
+
 &lt;/style&gt;
 &lt;script&gt;
 (() =&gt; {
@@ -2500,15 +2519,27 @@ html&gt;body{padding:0}&lt;/style&gt;
     if(!modal.open)modal.showModal();
     refreshIcons();
   }
+  function splitDescription(p) {
+    if(!p.third)return &#x27;Два окна · &#x27;+p.ratio+&#x27;:&#x27;+(100-p.ratio);
+    const sizes=p.layout===2?[p.ratio,p.second,100-p.ratio-p.second]:[p.ratio,100-p.ratio];
+    return [&#x27;Большое слева&#x27;,&#x27;Большое справа&#x27;,&#x27;Три столбца&#x27;][p.layout||0]+&#x27; · &#x27;+sizes.join(&#x27;:&#x27;)+
+      (p.layout===2?&#x27;&#x27;:&#x27; · малые &#x27;+(p.second||50)+&#x27;:&#x27;+(100-(p.second||50)));
+  }
+  function lastSplitCard(last){
+    return card(&#x27;Последний запуск&#x27;,&#x27;&lt;div class=&quot;gs-last-summary&quot;&gt;&lt;div class=&quot;gs-mini-layout&quot; aria-label=&quot;&#x27;+esc(splitDescription(last))+&#x27;&quot;&gt;&#x27;+
+      (last.third?tripleDiagram(last):paneDiagram(last.left,last.right,last.ratio))+&#x27;&lt;/div&gt;&lt;div class=&quot;gs-last-description&quot;&gt;&lt;strong&gt;&#x27;+esc(last.name)+
+      &#x27;&lt;/strong&gt;&lt;small&gt;&#x27;+esc(splitDescription(last))+&#x27;&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;gs-actions&quot;&gt;&#x27;+
+      button(&#x27;▶  Повторить&#x27;,&#x27;launchLast&#x27;,true)+(lastSnapshot?button(&#x27;Сохранить как пресет&#x27;,&#x27;saveLast&#x27;):&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;);
+  }
   function presetPage() {
     const last=lastSnapshot||presets.find(item=&gt;item.id===lastId);
     return tile(&#x27;Разовый запуск&#x27;,&#x27;new:once&#x27;,glyph(&#x27;app-window&#x27;))+
       (suspended?tile(&#x27;Вернуться к разделению&#x27;,&#x27;resume&#x27;,glyph(&#x27;arrow-left-right&#x27;)):&#x27;&#x27;)+
-      (last?card(&#x27;Последний запуск&#x27;,tile(&#x27;▶  &#x27;+last.name,&#x27;launchLast&#x27;)):&#x27;&#x27;)+
+      (last?lastSplitCard(last):&#x27;&#x27;)+
       heading(&#x27;Мои пресеты&#x27;)+
       (presets.length?presets.map(p=&gt;&#x27;&lt;div class=&quot;gs-preset&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;gs-preset-main&quot; data-action=&quot;launch:&#x27;+p.id+&#x27;&quot;&gt;&#x27;+
         &#x27;&lt;span class=&quot;gs-pair&quot;&gt;&#x27;+icon(p.left)+icon(p.right)+(p.third?icon(p.third):&#x27;&#x27;)+&#x27;&lt;/span&gt;&lt;span&gt;&lt;span class=&quot;gs-preset-name&quot;&gt;&#x27;+esc(p.name)+&#x27;&lt;/span&gt;&#x27;+
-        &#x27;&lt;small&gt;&#x27;+esc(label(p.left)+&#x27; · &#x27;+label(p.right)+(p.third?&#x27; · &#x27;+label(p.third):&#x27;&#x27;)+&#x27; · &#x27;+p.ratio+&#x27;:&#x27;+(100-p.ratio))+&#x27;&lt;/small&gt;&lt;/span&gt;&lt;/button&gt;&#x27;+
+        &#x27;&lt;small&gt;&#x27;+esc(label(p.left)+&#x27; · &#x27;+label(p.right)+(p.third?&#x27; · &#x27;+label(p.third):&#x27;&#x27;)+&#x27; · &#x27;+splitDescription(p))+&#x27;&lt;/small&gt;&lt;/span&gt;&lt;/button&gt;&#x27;+
         iconButton(&#x27;⋯&#x27;,&#x27;Действия: &#x27;+p.name,&#x27;actions:&#x27;+p.id)+iconButton(&#x27;▶&#x27;,&#x27;Запустить: &#x27;+p.name,&#x27;launch:&#x27;+p.id,true)+&#x27;&lt;/div&gt;&#x27;).join(&#x27;&#x27;)
         : card(&#x27;Создай первый пресет&#x27;,&#x27;&lt;small&gt;Выбери два приложения и задай ширину каждой области.&lt;/small&gt;&#x27;))+
       &#x27;&lt;div class=&quot;gs-actions&quot;&gt;&#x27;+button(&#x27;+  Создать пресет&#x27;,&#x27;new:preset&#x27;,true)+&#x27;&lt;/div&gt;&#x27;+
@@ -2609,33 +2640,51 @@ html&gt;body{padding:0}&lt;/style&gt;
   function divider(preview) {
     return !DIVIDER_ENABLED||settings.dividerHidden?&#x27;&#x27;:&#x27;&lt;span aria-hidden=&quot;true&quot; class=&quot;&#x27;+(preview?&#x27;gs-preview-divider&#x27;:&#x27;gs-divisor&#x27;)+&#x27;&quot; style=&quot;--divider-width:&#x27;+(settings.dividerWidth*(preview ? .15 : .52))+&#x27;px;--divider-color:&#x27;+esc(settings.dividerColor)+&#x27;&quot;&gt;&lt;/span&gt;&#x27;;
   }
+  let islandPreviewCount=0,islandPreviewBoundary=0,boundaryFlashUntil=0,boundaryFlashTimer;
+  function islandPreviewPreset(){
+    const latest=lastSnapshot||presets.find(p=&gt;p.id===lastId);
+    const count=islandPreviewCount||(latest?.third?3:2);
+    const source=(latest&amp;&amp;Boolean(latest.third)===(count===3)?latest:null)||presets.find(p=&gt;Boolean(p.third)===(count===3));
+    return {...(source||{left:&#x27;nav&#x27;,right:&#x27;music&#x27;,third:count===3?&#x27;hud&#x27;:&#x27;&#x27;,ratio:70,second:50,layout:0}),boundary:islandPreviewBoundary};
+  }
+  function islandFitNote(){
+    const p=islandPreviewPreset(),three=Boolean(p.third),count=(settings.controls.replace!==false?(three?3:2):0)+
+      (three&amp;&amp;settings.controls.attach!==false?1:0)+islandControls.filter(([id])=&gt;settings.controls[id]).length;
+    const needed=(count*settings.size+Math.max(0,count-1)*settings.gap+12)*settings.scale/100;
+    return settings.compact&amp;&amp;needed&gt;896?&#x27;&lt;small role=&quot;status&quot;&gt;Островок может не поместиться по высоте. Уменьшите кнопки или промежутки; длинный островок можно прокрутить.&lt;/small&gt;&#x27;:&#x27;&#x27;;
+  }
   function island(ratio,collapsed,preview=false) {
     let [x,y,edge]=positionOf(ratio);
-    const three=!preview&amp;&amp;Boolean(game?.third);
+    const model=preview?islandPreviewPreset():game;
+    const three=Boolean(model?.third);
     if(three&amp;&amp;settings.compact){
-      x=game.layout===2?(game.boundary?game.ratio+game.second:game.ratio):game.layout===1?100-game.ratio:game.ratio;
-      if(game.layout!==2&amp;&amp;game.boundary){x=game.layout===1?(100-game.ratio)/2:game.ratio+(100-game.ratio)/2;y=game.second;edge=&#x27;free&#x27;;}
+      x=model.layout===2?(model.boundary?model.ratio+model.second:model.ratio):model.layout===1?100-model.ratio:model.ratio;
+      if(model.layout!==2&amp;&amp;model.boundary){x=model.layout===1?(100-model.ratio)/2:model.ratio+(100-model.ratio)/2;y=model.second;edge=&#x27;free&#x27;;}
     }
-    const count=collapsed?1:2+islandControls.filter(([id])=&gt;settings.controls[id]).length;
+    const count=collapsed?1:(settings.controls.replace!==false?(three?3:2):0)+(three&amp;&amp;settings.controls.attach!==false?1:0)+islandControls.filter(([id])=&gt;settings.controls[id]).length;
     const height=count*settings.size+Math.max(0,count-1)*settings.gap;
     const sizeScale=preview?Math.min(.55,settings.compact?158/Math.max(1,height):.55):.84;
     const style=&#x27;--ix:&#x27;+x+&#x27;%;--iy:&#x27;+y+&#x27;%;--island-alpha:&#x27;+(1-settings.opacity/100)+&#x27;;--isize:&#x27;+(settings.size*sizeScale)+&#x27;px;--igap:&#x27;+(settings.gap*sizeScale)+&#x27;px&#x27;;
-    const horizontalBoundary=three&amp;&amp;game.layout!==2&amp;&amp;Boolean(game.boundary);
+    const horizontalBoundary=three&amp;&amp;model.layout!==2&amp;&amp;Boolean(model.boundary);
     const controlMarkup=(id,mark,title)=&gt;&#x27;&lt;button type=&quot;button&quot; aria-label=&quot;&#x27;+esc(title)+&#x27;&quot; data-action=&quot;island:&#x27;+id+&#x27;&quot;&#x27;+
       (!three&amp;&amp;((id===&#x27;reduce&#x27;&amp;&amp;ratio&lt;=20)||(id===&#x27;enlarge&#x27;&amp;&amp;ratio&gt;=80))?&#x27; disabled&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+(id===&#x27;swap&#x27;?glyph(&#x27;refresh-ccw&#x27;):horizontalBoundary&amp;&amp;id===&#x27;reduce&#x27;?glyph(&#x27;chevron-up&#x27;):horizontalBoundary&amp;&amp;id===&#x27;enlarge&#x27;?glyph(&#x27;chevron-down&#x27;):esc(mark))+&#x27;&lt;/button&gt;&#x27;;
     const showRatio=!settings.compact&amp;&amp;(settings.controls.reduce||settings.controls.enlarge);
     const appButtons=[&#x27;left&#x27;,&#x27;right&#x27;,...(three?[&#x27;third&#x27;]:[])].filter(side=&gt;settings.controls.replace!==false).map(side=&gt;{
-      const app=preview?(side===&#x27;left&#x27;?&#x27;nav&#x27;:&#x27;music&#x27;):game[side];
+      const app=model[side];
       return &#x27;&lt;button type=&quot;button&quot; class=&quot;gs-replace-icon&quot; data-action=&quot;replacePicker:&#x27;+side+&#x27;&quot; aria-label=&quot;Заменить &#x27;+(side===&#x27;left&#x27;?&#x27;первое&#x27;:side===&#x27;right&#x27;?&#x27;второе&#x27;:&#x27;третье&#x27;)+&#x27; приложение: &#x27;+esc(label(app))+&#x27;&quot;&gt;&#x27;+icon(app)+&#x27;&lt;span class=&quot;gs-window-label&quot;&gt;&#x27;+(side===&#x27;left&#x27;?&#x27;1&#x27;:side===&#x27;right&#x27;?&#x27;2&#x27;:&#x27;3&#x27;)+&#x27;&lt;/span&gt;&lt;/button&gt;&#x27;;
     }).join(&#x27;&#x27;);
     const controls=collapsed ? controlMarkup(&#x27;collapse&#x27;,&#x27;◌&#x27;,&#x27;Развернуть островок&#x27;)
-      : appButtons+(three&amp;&amp;settings.controls.attach!==false?&#x27;&lt;button type=&quot;button&quot; class=&quot;gs-boundary&quot; data-action=&quot;island:boundary&quot; aria-label=&quot;Переключить границу&quot;&gt;&#x27;+(game.layout===2?(game.boundary?&#x27;2|3&#x27;:&#x27;1|2&#x27;):(game.boundary?&#x27;↕&#x27;:&#x27;↔&#x27;))+&#x27;&lt;/button&gt;&#x27;:&#x27;&#x27;)+islandControls.map((item,index)=&gt;(index===1&amp;&amp;showRatio&amp;&amp;!preview?&#x27;&lt;span class=&quot;gs-island-output&quot;&gt;&#x27;+ratio+&#x27;:&#x27;+(100-ratio)+&#x27;&lt;/span&gt;&#x27;:&#x27;&#x27;)+
+      : appButtons+(three&amp;&amp;settings.controls.attach!==false?&#x27;&lt;button type=&quot;button&quot; class=&quot;gs-boundary&quot; data-action=&quot;island:boundary&quot; aria-label=&quot;Переключить границу; сейчас &#x27;+(model.layout===2?(model.boundary?&#x27;окна 2 и 3&#x27;:&#x27;окна 1 и 2&#x27;):(model.boundary?&#x27;между малыми окнами&#x27;:&#x27;между большим и малыми окнами&#x27;))+&#x27;&quot;&gt;&#x27;+(model.layout===2?(model.boundary?&#x27;2|3&#x27;:&#x27;1|2&#x27;):(model.boundary?&#x27;↕&#x27;:&#x27;↔&#x27;))+&#x27;&lt;/button&gt;&#x27;:&#x27;&#x27;)+islandControls.map((item,index)=&gt;(index===1&amp;&amp;showRatio&amp;&amp;!preview?&#x27;&lt;span class=&quot;gs-island-output&quot;&gt;&#x27;+ratio+&#x27;:&#x27;+(100-ratio)+&#x27;&lt;/span&gt;&#x27;:&#x27;&#x27;)+
         (settings.controls[item[0]]?controlMarkup(...item):&#x27;&#x27;)).join(&#x27;&#x27;);
-    return controls?&#x27;&lt;div class=&quot;gs-island&quot; data-compact=&quot;&#x27;+settings.compact+&#x27;&quot; data-horizontal=&quot;&#x27;+(three&amp;&amp;settings.compact&amp;&amp;game.layout!==2&amp;&amp;Boolean(game.boundary))+&#x27;&quot; data-edge=&quot;&#x27;+edge+&#x27;&quot; style=&quot;&#x27;+style+&#x27;&quot;&gt;&#x27;+controls+&#x27;&lt;/div&gt;&#x27;:&#x27;&#x27;;
+    return controls?&#x27;&lt;div class=&quot;gs-island&quot; data-compact=&quot;&#x27;+settings.compact+&#x27;&quot; data-horizontal=&quot;&#x27;+(three&amp;&amp;settings.compact&amp;&amp;model.layout!==2&amp;&amp;Boolean(model.boundary))+&#x27;&quot; data-edge=&quot;&#x27;+edge+&#x27;&quot; style=&quot;&#x27;+style+&#x27;&quot;&gt;&#x27;+controls+&#x27;&lt;/div&gt;&#x27;:&#x27;&#x27;;
   }
   function islandDiagram() {
-    return &#x27;&lt;div class=&quot;gs-island-preview&quot; data-island-preview style=&quot;--ratio:70%&quot;&gt;&lt;div class=&quot;gs-demo-pane&quot;&gt;&lt;/div&gt;&lt;div class=&quot;gs-demo-pane&quot;&gt;&lt;/div&gt;&#x27;+
-      divider(true)+island(70,settings.collapsed,true)+&#x27;&lt;/div&gt;&#x27;;
+    const p=islandPreviewPreset(),three=Boolean(p.third),g=three?threeSpec(p):null;
+    return &#x27;&lt;div class=&quot;gs-island-preview&quot; data-island-preview style=&quot;--ratio:&#x27;+p.ratio+&#x27;%&quot;&gt;&#x27;+
+      (three?&#x27;&lt;div class=&quot;gs-preview-three&quot; style=&quot;grid-template-columns:&#x27;+g.cols+&#x27;;grid-template-rows:&#x27;+g.rows+&#x27;;grid-template-areas:&#x27;+g.areas+&#x27;&quot;&gt;&#x27;+
+        [p.left,p.right,p.third].map((app,i)=&gt;&#x27;&lt;div style=&quot;grid-area:&#x27;+[&#x27;a&#x27;,&#x27;b&#x27;,&#x27;c&#x27;][i]+&#x27;&quot;&gt;&#x27;+icon(app)+&#x27;&lt;/div&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;:
+        &#x27;&lt;div class=&quot;gs-demo-pane&quot;&gt;&#x27;+icon(p.left)+&#x27;&lt;/div&gt;&lt;div class=&quot;gs-demo-pane&quot;&gt;&#x27;+icon(p.right)+&#x27;&lt;/div&gt;&#x27;)+
+      divider(true)+island(p.ratio,settings.collapsed,true)+&#x27;&lt;/div&gt;&#x27;+islandFitNote();
   }
   const DIVIDER_ENABLED=false; // Keep the implementation, temporarily hide the feature.
   function islandPage() {
@@ -2643,7 +2692,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     return segments(&#x27;compact&#x27;,&#x27;Расположение островка&#x27;,[&#x27;Плавающий&#x27;,&#x27;На разделителе&#x27;],Number(settings.compact))+toggle(&#x27;По умолчанию свёрнут&#x27;,&#x27;collapsed&#x27;)+
       segments(settings.compact?&#x27;compactPosition&#x27;:&#x27;position&#x27;,&#x27;Положение островка&#x27;,labels,settings.compact?settings.compactPosition:settings.position)+
       &#x27;&lt;small&gt;&#x27;+esc(settings.compact?&#x27;Островок следует за стыком приложений.&#x27;:&#x27;В режиме «Свободно» перемещай островок внутри схемы.&#x27;)+&#x27;&lt;/small&gt;&#x27;+
-      &#x27;&lt;div data-island-diagram&gt;&#x27;+islandDiagram()+&#x27;&lt;/div&gt;&#x27;+
+      segments(&#x27;previewWindows&#x27;,&#x27;Окна в превью&#x27;,[&#x27;2 окна&#x27;,&#x27;3 окна&#x27;],islandPreviewPreset().third?1:0)+&#x27;&lt;div data-island-diagram&gt;&#x27;+islandDiagram()+&#x27;&lt;/div&gt;&#x27;+
       range(&#x27;opacity&#x27;,&#x27;Прозрачность фона островка&#x27;,0,100,10,settings.opacity,&#x27;%&#x27;)+
       range(&#x27;size&#x27;,&#x27;Размер кнопок&#x27;,36,56,1,settings.size,&#x27; dp&#x27;)+
       range(&#x27;gap&#x27;,&#x27;Расстояние между кнопками&#x27;,0,16,1,settings.gap,&#x27; dp&#x27;)+
@@ -2662,7 +2711,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   function startupPage() {
     const start=presets.find(p=&gt;p.id===settings.startup);
     return toggle(&#x27;Запускать пресет при старте&#x27;,&#x27;autoStart&#x27;)+heading(&#x27;Пресет для автозапуска&#x27;)+
-      tile(start?start.name:&#x27;Последний использованный пресет&#x27;,&#x27;chooseStartup&#x27;,glyph(&#x27;app-window&#x27;),!presets.length)+
+      tile(start?start.name:&#x27;Последнее разделение&#x27;,&#x27;chooseStartup&#x27;,glyph(&#x27;app-window&#x27;),!presets.length)+
       &#x27;&lt;div class=&quot;gs-row gs-heading&quot;&gt;&lt;h3&gt;При сворачивании сплита&lt;/h3&gt;&#x27;+help(&#x27;При сворачивании сплита&#x27;,&#x27;background&#x27;)+&#x27;&lt;/div&gt;&#x27;+
       segments(&#x27;backgroundMode&#x27;,&#x27;При сворачивании сплита&#x27;,[&#x27;Оставить в фоне&#x27;,&#x27;Освободить окна&#x27;,&#x27;Закрыть окна&#x27;],settings.backgroundMode)+
       card(&#x27;Свайп «Назад»&#x27;,toggle(&#x27;Закрывать разделение и выходить из GalaxySplit&#x27;,&#x27;backCloses&#x27;));
@@ -2805,6 +2854,9 @@ html&gt;body{padding:0}&lt;/style&gt;
   function renderSplit(){
     lastSnapshot={...clone(game),id:0,once:true,name:[game.left,game.right,game.third].filter(Boolean).map(label).join(&#x27; + &#x27;)};
     splitView.style.setProperty(&#x27;--ratio&#x27;,game.ratio+&#x27;%&#x27;);
+    splitView.dataset.boundaryFlash=String(Date.now()&lt;boundaryFlashUntil);
+    splitView.dataset.boundary=String(game.boundary);
+    splitView.dataset.layout=String(game.layout||0);
     splitView.style.setProperty(&#x27;--rounded-ratio&#x27;,game.ratio/100);
     splitView.dataset.rounded=String(settings.rounded);
     splitView.dataset.three=String(Boolean(game.third));
@@ -2813,6 +2865,13 @@ html&gt;body{padding:0}&lt;/style&gt;
       const windows=&#x27;&lt;div class=&quot;gs-triple-live&quot; style=&quot;grid-template-columns:&#x27;+spec.cols+&#x27;;grid-template-rows:&#x27;+spec.rows+&#x27;;grid-template-areas:&#x27;+spec.areas+&#x27;&quot;&gt;&#x27;+
         [game.left,game.right,game.third].map((app,i)=&gt;&#x27;&lt;div class=&quot;gs-triple-cell&quot; style=&quot;grid-area:&#x27;+[&#x27;a&#x27;,&#x27;b&#x27;,&#x27;c&#x27;][i]+&#x27;&quot;&gt;&#x27;+pane(app,game.layout===2?[game.ratio,game.second,100-game.ratio-game.second][i]:i===0?game.ratio:100-game.ratio)+&#x27;&lt;/div&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;;
       splitView.innerHTML=windows+island(game.ratio,game.collapsed);
+      if(Date.now()&lt;boundaryFlashUntil){
+        const vertical=game.layout===2||!game.boundary;
+        const x=game.layout===2?(game.boundary?game.ratio+game.second:game.ratio):game.layout===1?100-game.ratio:game.ratio;
+        const horizontalWidth=game.layout===1?100-game.ratio:100-game.ratio;
+        splitView.insertAdjacentHTML(&#x27;beforeend&#x27;,&#x27;&lt;div class=&quot;gs-active-boundary &#x27;+(vertical?&#x27;vertical&#x27;:&#x27;horizontal&#x27;)+&#x27;&quot; aria-hidden=&quot;true&quot; style=&quot;&#x27;+
+          (vertical?&#x27;left:&#x27;+x+&#x27;%;top:0;height:100%&#x27;:&#x27;left:&#x27;+(game.layout===1?0:game.ratio)+&#x27;%;top:&#x27;+game.second+&#x27;%;width:&#x27;+horizontalWidth+&#x27;%&#x27;)+&#x27;&quot;&gt;&lt;/div&gt;&#x27;);
+      }
       const bar=splitView.querySelector(&#x27;.gs-island&#x27;);
       if(bar&amp;&amp;bar.dataset.horizontal===&#x27;true&#x27;){
         const half=bar.offsetWidth/2+6,desired=splitView.clientWidth*parseFloat(bar.style.getPropertyValue(&#x27;--ix&#x27;))/100;
@@ -2893,8 +2952,12 @@ html&gt;body{padding:0}&lt;/style&gt;
   function appPicker(side) {
     showDialog(side===&#x27;left&#x27;?&#x27;Окно 1&#x27;:side===&#x27;right&#x27;?&#x27;Окно 2&#x27;:&#x27;Окно 3&#x27;,
       &#x27;&lt;input type=&quot;search&quot; class=&quot;gs-input&quot; aria-label=&quot;Поиск приложения&quot; placeholder=&quot;Поиск приложения&quot; data-search&gt;&#x27;+
-      Object.entries(apps).filter(([id])=&gt;id!==&#x27;split&#x27;).map(([id,[name]])=&gt;
-      &#x27;&lt;button type=&quot;button&quot; class=&quot;gs-result&quot; data-option=&quot;&#x27;+esc(name.toLowerCase())+&#x27;&quot; data-action=&quot;pick:&#x27;+side+&#x27;:&#x27;+id+&#x27;&quot;&gt;&#x27;+icon(id)+esc(name)+&#x27;&lt;/button&gt;&#x27;).join(&#x27;&#x27;));
+      Object.entries(apps).filter(([id])=&gt;id!==&#x27;split&#x27;).map(([id,[name]])=&gt;{
+        const occupied=[&#x27;left&#x27;,&#x27;right&#x27;,...(draft.count===3?[&#x27;third&#x27;]:[])].find(key=&gt;key!==side&amp;&amp;draft[key]===id);
+        const current=draft[side]===id;
+        return &#x27;&lt;button type=&quot;button&quot; class=&quot;gs-result&quot; data-option=&quot;&#x27;+esc(name.toLowerCase())+&#x27;&quot; data-action=&quot;pick:&#x27;+side+&#x27;:&#x27;+id+&#x27;&quot;&#x27;+
+          (occupied?&#x27; disabled&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+icon(id)+esc(name)+(occupied?&#x27; · уже в окне &#x27;+([&#x27;left&#x27;,&#x27;right&#x27;,&#x27;third&#x27;].indexOf(occupied)+1):current?&#x27; · выбрано&#x27;:&#x27;&#x27;)+&#x27;&lt;/button&gt;&#x27;;
+      }).join(&#x27;&#x27;)+&#x27;&lt;p data-empty-search hidden role=&quot;status&quot;&gt;Ничего не найдено. Попробуйте другое название.&lt;/p&gt;&#x27;);
   }
   function startSplit(p) {
     if(!p.left||!p.right||p.left===p.right)return;
@@ -2941,7 +3004,9 @@ html&gt;body{padding:0}&lt;/style&gt;
     if(input.matches(&#x27;[data-draft-name]&#x27;)){draft.name=input.value;draft.autoName=!input.value.trim();}
     if(input.matches(&#x27;[data-search]&#x27;)){
       const query=input.value.trim().toLowerCase();
-      modal.querySelectorAll(&#x27;[data-option]&#x27;).forEach(option=&gt;{option.hidden=!option.dataset.option.includes(query);});
+      const options=[...modal.querySelectorAll(&#x27;[data-option]&#x27;)];
+      options.forEach(option=&gt;{option.hidden=!option.dataset.option.includes(query);});
+      const empty=modal.querySelector(&#x27;[data-empty-search]&#x27;);if(empty)empty.hidden=options.some(option=&gt;!option.hidden);
     }
     if(input.matches(&#x27;[data-divider-color]&#x27;)){
       settings.dividerColor=input.value;updateDiagram(&#x27;dividerColor&#x27;);
@@ -3019,6 +3084,7 @@ html&gt;body{padding:0}&lt;/style&gt;
          draft=null;}
         break;
       case &#x27;launch&#x27;: startSplit(preset());return;
+      case &#x27;saveLast&#x27;: if(lastSnapshot)editPreset({...clone(lastSnapshot),id:0,once:false},false);return;
       case &#x27;launchLast&#x27;: {
         const last=lastSnapshot||presets.find(item=&gt;item.id===lastId);
         if(last)startSplit({...clone(last),id:0,once:true});
@@ -3033,12 +3099,13 @@ html&gt;body{padding:0}&lt;/style&gt;
       case &#x27;island&#x27;:
         if(view!==&#x27;split&#x27;){
           if(id===&#x27;collapse&#x27;){settings.collapsed=!settings.collapsed;render();}
+          if(id===&#x27;boundary&#x27;){islandPreviewBoundary=1-islandPreviewBoundary;updateDiagram(&#x27;position&#x27;);}
           return;
         }
         if(id===&#x27;close&#x27;){finishSplit(false);return;}
         if(id===&#x27;collapse&#x27;)game.collapsed=!game.collapsed;
         if(id===&#x27;swap&#x27;){if(game.third)[game.left,game.right,game.third]=[game.right,game.third,game.left];else{[game.left,game.right]=[game.right,game.left];game.ratio=100-game.ratio;}}
-        if(id===&#x27;boundary&#x27;)game.boundary=1-game.boundary;
+        if(id===&#x27;boundary&#x27;){game.boundary=1-game.boundary;boundaryFlashUntil=Date.now()+1400;clearTimeout(boundaryFlashTimer);boundaryFlashTimer=setTimeout(()=&gt;{if(view===&#x27;split&#x27;)renderSplit();},1450);}
         if(id===&#x27;reduce&#x27;||id===&#x27;enlarge&#x27;){
           const key=game.third&amp;&amp;game.boundary?&#x27;second&#x27;:&#x27;ratio&#x27;,delta=id===&#x27;reduce&#x27;?-5:5;
           const max=game.third&amp;&amp;game.layout===2?80-game[key===&#x27;ratio&#x27;?&#x27;second&#x27;:&#x27;ratio&#x27;]:80;
@@ -3047,8 +3114,9 @@ html&gt;body{padding:0}&lt;/style&gt;
         render();return;
       case &#x27;player&#x27;: playing=!playing;render();return;
       case &#x27;set&#x27;:
-        if(id===&#x27;windowCount&#x27;){draft.count=Number(extra)+2;if(draft.count===3&amp;&amp;!draft.left&amp;&amp;draft.right!==&#x27;nav&#x27;&amp;&amp;draft.third!==&#x27;nav&#x27;)draft.left=&#x27;nav&#x27;;if(draft.autoName)suggestName();}
-        else if(id===&#x27;threeLayout&#x27;){draft.layout=Number(extra);if(draft.layout===2){draft.ratio=35;draft.second=30;}normalizeThree(draft);}
+        if(id===&#x27;windowCount&#x27;){if(draft.count===Number(extra)+2)return;draft.count=Number(extra)+2;if(draft.count===3&amp;&amp;!draft.left&amp;&amp;draft.right!==&#x27;nav&#x27;&amp;&amp;draft.third!==&#x27;nav&#x27;)draft.left=&#x27;nav&#x27;;if(draft.autoName)suggestName();}
+        else if(id===&#x27;previewWindows&#x27;){islandPreviewCount=Number(extra)+2;islandPreviewBoundary=0;}
+        else if(id===&#x27;threeLayout&#x27;){if(draft.layout===Number(extra))return;draft.layout=Number(extra);if(draft.layout===2){draft.ratio=35;draft.second=30;}normalizeThree(draft);}
         else if(id===&#x27;ratio&#x27;)draft.ratio=20+Number(extra)*10;
         else if(id===&#x27;compact&#x27;)settings.compact=Number(extra)===1;
         else settings[id]=Number(extra);
@@ -3056,7 +3124,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       case &#x27;dividerColor&#x27;: settings.dividerColor=id;break;
       case &#x27;help&#x27;: showDialog(id===&#x27;chrome&#x27;?&#x27;Прозрачная верхняя панель&#x27;:&#x27;При сворачивании сплита&#x27;,&#x27;&lt;p&gt;&#x27;+explanations[id]+&#x27;&lt;/p&gt;&#x27;);return;
       case &#x27;chooseStartup&#x27;:
-        showDialog(&#x27;Пресет для автозапуска&#x27;,tile(&#x27;Последний использованный пресет&#x27;,&#x27;startup:0&#x27;)+
+        showDialog(&#x27;Пресет для автозапуска&#x27;,tile(&#x27;Последнее разделение&#x27;,&#x27;startup:0&#x27;)+
           presets.map(p=&gt;tile(p.name,&#x27;startup:&#x27;+p.id)).join(&#x27;&#x27;));return;
       case &#x27;startup&#x27;: settings.startup=Number(id);modal.close();break;
       case &#x27;time&#x27;: {
