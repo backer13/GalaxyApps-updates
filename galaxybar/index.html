@@ -2903,7 +2903,7 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
     engine:&#x27;Сначала отображается штатный запас хода. По мере накопления статистики растёт вклад расчёта GalaxyBar. После 60 км учтённого пробега прогноз полностью опирается на фактический расход. Для расчёта GalaxyBar берёт уровень топлива в литрах или в процентах, если литры недоступны. Для расчёта нужно накопить от 15 км. Короткие гибридные участки от 3 км суммируются между поездками, если на каждом из них изменился уровень топлива, а заряд в начале и конце отличается максимум на 1 п. п. Остановки и паузы ДВС до 3 км учитываются после его запуска. Учитывается до 300 км. Вес каждого километра: последние 20 км — ×9, предыдущие 80 км — ×3, остальные — ×1. После заправки история сохраняется.&#x27;
   };
   const widgetTapHelp = {
-    lightMode:&quot;«Выкл» доступен только на стоянке в P. Если разрешить управление на малой скорости, «Габариты» можно выбрать также в D, R и N до 20 км/ч включительно. Выше 20 км/ч GalaxyBar переключит «Выкл» или «Габариты» в «Авто». В R и D GalaxyBar вернёт выключенный свет в «Авто», в том числе после сна ГУ. Если габариты на малой скорости не разрешены, они также перейдут в «Авто». При неизвестной скорости вне P GalaxyBar также вернёт эти режимы в «Авто».&quot;,
+    lightMode:&quot;«Выкл» доступен только в P при полной остановке. После сна GalaxyBar ждёт подтверждения передачи и скорости от ГУ. В D, R или при начале движения выключенный свет переключается в «Авто». Если разрешить габариты, в D, R и N они сохраняются до 20 км/ч включительно. При неизвестной передаче в движении, превышении порога или потере скорости вне P GalaxyBar запросит «Авто».&quot;,
     night:&#x27;При работающем ДВС правый индикатор показывает обороты. При заглушённом ДВС — мощность тяговой батареи в кВт: положительное значение — потребление, отрицательное — возврат энергии. Полная шкала — 36 кВт в каждом направлении. При отсутствии свежих данных отображается прочерк. В макете показания тестовые. Яркость и состав экрана меняются через карандаш. Короткое нажатие показывает панели на 5 секунд. Для выхода удерживайте экран 1 секунду.&#x27;,
     cabin:&#x27;Нажмите на виджет, чтобы посмотреть температуру и влажность салона. Заливка зависит от температуры от −30 до +30 °C.&#x27;,
     battery:&#x27;Нажмите на виджет батареи в верхней панели, чтобы открыть данные о заряде, температуре, мощности в кВт и напряжении обеих батарей. Если включён прогноз EV, там же виден запас хода.&#x27;,
@@ -2993,9 +2993,12 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
   }
   function syncDemoLights(){
     const movingGear=demo.gear===&#x27;R&#x27;||demo.gear===&#x27;D&#x27;;
-    const requireDrivingLights=Math.abs(demo.speed)&gt;20||(!Number.isFinite(demo.speed)&amp;&amp;[&#x27;D&#x27;,&#x27;R&#x27;,&#x27;N&#x27;].includes(demo.gear));
-    if(controlsLights() &amp;&amp; ((movingGear&amp;&amp;(demo.lightMode===0||(demo.lightMode===1&amp;&amp;!state.lowSpeedLights))) ||
-        (requireDrivingLights&amp;&amp;(demo.lightMode===0||demo.lightMode===1)))){
+    const moving=Number.isFinite(demo.speed)&amp;&amp;Math.abs(demo.speed)&gt;0;
+    const slowPosition=state.lowSpeedLights&amp;&amp;[&#x27;D&#x27;,&#x27;R&#x27;,&#x27;N&#x27;].includes(demo.gear)&amp;&amp;Math.abs(demo.speed)&lt;=20;
+    const missingSpeed=!Number.isFinite(demo.speed)&amp;&amp;[&#x27;D&#x27;,&#x27;R&#x27;,&#x27;N&#x27;].includes(demo.gear);
+    const needsAuto=demo.lightMode===0&amp;&amp;(movingGear||moving||missingSpeed)
+      ||demo.lightMode===1&amp;&amp;(movingGear&amp;&amp;!state.lowSpeedLights||moving&amp;&amp;!slowPosition||missingSpeed);
+    if(controlsLights()&amp;&amp;needsAuto){
       demo.lightMode=3;
       updateNativeFunction(&#x27;lightMode&#x27;);
     }
@@ -4257,8 +4260,8 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
     }
     if(input.matches(&#x27;[data-demo-speed]&#x27;)){
       demo.speed=input.valueAsNumber;
-      syncDemoLights();
       if(demo.speed&gt;0&amp;&amp;demo.parked)setDemoGear(&quot;D&quot;);
+      else syncDemoLights();
       root.querySelector(&#x27;[data-demo-speed-label]&#x27;).textContent=demo.speed+&#x27; км/ч&#x27;;
       applyTurnSpeed();updateServices();checkWiperOffer();return;
     }
@@ -4746,8 +4749,8 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
     demo.batteryPower=Number.isFinite(event.detail?.power)?event.detail.power:null;
     if(Number.isFinite(event.detail?.speed)){
       demo.speed=event.detail.speed;
-      syncDemoLights();
       if(demo.speed&gt;0&amp;&amp;demo.parked)setDemoGear(&#x27;D&#x27;);
+      else syncDemoLights();
       root.querySelector(&#x27;[data-demo-speed]&#x27;).value=Math.round(demo.speed);
       root.querySelector(&#x27;[data-demo-speed-label]&#x27;).textContent=Math.round(demo.speed)+&#x27; км/ч&#x27;;
       applyTurnSpeed();checkWiperOffer();
