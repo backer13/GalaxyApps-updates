@@ -2709,7 +2709,7 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
   if(typeof savedSettings?.lightControl===&#x27;boolean&#x27;)state.lightControl=savedSettings.lightControl;
   state.lowSpeedLights=savedSettings?.lowSpeedLights===true;
   state.artworkLights=savedSettings?.artworkLights===true;
-  state.beigeInterior=savedSettings?.beigeInterior===true;
+  state.cabinInterior=[0,1,2].includes(savedSettings?.cabinInterior) ? savedSettings.cabinInterior : (savedSettings?.beigeInterior ? 2 : 0);
   if([1,2].includes(savedSettings?.parkLights))state.parkLights=savedSettings.parkLights;
   if(validProfile(savedSettings?.vehicleProfile))state.vehicleProfile=savedSettings.vehicleProfile;
   restoreWidgetFields(savedSettings?.widgetFields);
@@ -3237,7 +3237,7 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
       &#x27;&lt;p&gt;&#x27;+(state.lowSpeedLights?&#x27;В D, R и N габариты доступны до 20 км/ч включительно. Выше — переход в «Авто».&#x27;:&#x27;Габариты доступны только на стоянке в P.&#x27;)+&#x27;&lt;/p&gt;&#x27; : &#x27;&#x27;)+&#x27;&lt;/section&gt;&#x27; : &#x27;&#x27;;
     const ambient = starship ? group(&#x27;Декоративная подсветка&#x27;,toggle(&#x27;Цвет подсветки по обложке трека&#x27;,&#x27;artworkLights&#x27;)+
       &#x27;&lt;p&gt;При смене обложки подсветка за секунду гаснет и разгорается новым цветом до прежней яркости. Для треков без обложки сохраняется текущий цвет.&lt;/p&gt;&#x27; +
-      (state.artworkLights ? toggle(&#x27;Поправка для бежевого салона&#x27;,&#x27;beigeInterior&#x27;) : &#x27;&#x27;)) : &#x27;&#x27;;
+      (state.artworkLights ? &#x27;&lt;h3&gt;Цвет салона&lt;/h3&gt;&#x27;+segments(&#x27;cabinInterior&#x27;,[&#x27;Белый&#x27;,&#x27;Чёрный&#x27;,&#x27;Бежевый&#x27;]) : &#x27;&#x27;)) : &#x27;&#x27;;
     const wipers = state.vehicleProfile===&#x27;atlas&#x27; ? &#x27;&#x27; : group(&#x27;Сервис дворников&#x27;,
       toggle(&#x27;Предлагать сервисное положение дворников&#x27;,&#x27;wiperReminder&#x27;)+
       &#x27;&lt;p&gt;При полной остановке в P и температуре снаружи ниже 0 °C.&lt;/p&gt;&#x27;+
@@ -4352,9 +4352,9 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
       else state.hidden.push(item);
     }
     else state[key]=event.target.checked;
-    if(key===&#x27;lightControl&#x27;||key===&#x27;lowSpeedLights&#x27;||key===&#x27;artworkLights&#x27;||key===&#x27;beigeInterior&#x27;){
+    if(key===&#x27;lightControl&#x27;||key===&#x27;lowSpeedLights&#x27;||key===&#x27;artworkLights&#x27;){
       const snapshot=globalThis.openai?.widgetState;
-      globalThis.openai?.setWidgetState?.({...snapshot,privateContent:{...snapshot?.privateContent,lightControl:state.lightControl,lowSpeedLights:state.lowSpeedLights,artworkLights:state.artworkLights,beigeInterior:state.beigeInterior}})?.catch(()=&gt;{});
+      globalThis.openai?.setWidgetState?.({...snapshot,privateContent:{...snapshot?.privateContent,lightControl:state.lightControl,lowSpeedLights:state.lowSpeedLights,artworkLights:state.artworkLights}})?.catch(()=&gt;{});
       if(key===&#x27;lightControl&#x27;||key===&#x27;lowSpeedLights&#x27;)syncDemoLights();
     }
     closePopup();
@@ -4539,9 +4539,9 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
         if(id===&#x27;folderTileSize&#x27;) {draft.tileSize=Number(extra);editFolder();return;}
         if(id===&#x27;folderColumns&#x27;) {draft.columns=Number(extra)+2;editFolder();return;}
         state[id]=Number(extra);
-        if(id===&#x27;parkLights&#x27;){
+        if(id===&#x27;parkLights&#x27;||id===&#x27;cabinInterior&#x27;){
           const snapshot=globalThis.openai?.widgetState;
-          globalThis.openai?.setWidgetState?.({...snapshot,privateContent:{...snapshot?.privateContent,parkLights:state.parkLights}})?.catch(()=&gt;{});
+          globalThis.openai?.setWidgetState?.({...snapshot,privateContent:{...snapshot?.privateContent,[id]:state[id]}})?.catch(()=&gt;{});
         }
         break;
       case &#x27;step&#x27;: state[id]=Math.max(ranges[id][0],Math.min(ranges[id][1],state[id]+Number(extra)));break;
