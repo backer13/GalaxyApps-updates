@@ -29,8 +29,6 @@
 .mobile-connection{display:none}
 .connection-error{overflow-wrap:anywhere}
 @media(max-width:900px){
-  html{scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom))}
-  .app-main{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
   .mobile-connection{
     position:fixed;z-index:2;inset:auto 0 0;
     display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -81,9 +79,20 @@ html[data-theme=light] a{color:#0059bd}
 #installResult section p{margin:4px 0}
 #installResult form{gap:8px;flex-wrap:wrap}
 @media(max-width:900px){
-  html{scroll-padding-bottom:calc(140px + env(safe-area-inset-bottom))}
-  .app-main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+  html{scroll-padding-bottom:calc(var(--connection-bar-height,100px) + 12px)}
+  .app-main{padding-bottom:calc(var(--connection-bar-height,100px) + 20px)}
   .mobile-connection{flex-wrap:wrap}
   #mobileInstallLink{min-height:44px;display:inline-flex;align-items:center;font-size:14px;font-weight:600}
   .mobile-connection:not([data-state=connected]) #mobileInstallLink{width:100%;border-top:1px solid var(--line)}
+}
+
+.install-option{margin:8px 0 12px}
+#cancelCatalogDownload{margin-inline-start:8px;margin-top:8px}
+#mobileInstallProgress{margin-top:4px}
+#mobileInstallPosition,#mobileInstallStage{display:block}
+#mobileInstallStage{color:var(--muted)}
+@media(max-width:900px){
+  .mobile-connection:has(#mobileInstallProgress:not([hidden])){column-gap:8px}
+  .mobile-connection:has(#mobileInstallProgress:not([hidden])) .mobile-connection-info{flex:1 1 10rem}
+  #cancelMobileDownload{padding:8px 10px;min-height:44px;font-size:14px}
 }
