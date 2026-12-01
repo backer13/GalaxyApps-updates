@@ -54,3 +54,19 @@
 html[data-theme=light] a{color:#0059bd}
 @media(prefers-color-scheme:light){html[data-theme=auto] a{color:#0059bd}}
 @media(min-width:901px){.app-description summary{display:none}}
+
+#installSelection{scroll-margin-top:16px}
+#installSelectionList li+li{margin-top:5px}
+.remove-selection{min-height:44px;padding:6px 10px;margin-inline-start:6px;background:var(--button);color:var(--text);font-size:14px}
+.selection-block{margin:0 0 4px;font-size:14px}
+#installResult section h3{margin:12px 0 4px;font-size:16px}
+#installResult section ul{margin:4px 0;padding-inline-start:22px}
+#installResult section p{margin:4px 0}
+#installResult form{gap:8px;flex-wrap:wrap}
+@media(max-width:900px){
+  html{scroll-padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+  .app-main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+  .mobile-connection{flex-wrap:wrap}
+  #mobileInstallLink{min-height:44px;display:inline-flex;align-items:center;font-size:14px;font-weight:600}
+  .mobile-connection:not([data-state=connected]) #mobileInstallLink{width:100%;border-top:1px solid var(--line)}
+}
