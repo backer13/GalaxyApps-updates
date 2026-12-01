@@ -25,3 +25,24 @@
 #installResult::backdrop{background:#000a}
 #installedApps{padding-inline-start:22px}
 #installResult form{display:flex;justify-content:flex-end;margin-top:20px}
+
+.mobile-connection{display:none}
+.connection-error{overflow-wrap:anywhere}
+@media(max-width:900px){
+  html{scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+  .app-main{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
+  .mobile-connection{
+    position:fixed;z-index:2;inset:auto 0 0;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:8px max(16px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+    background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -4px 16px #0003;
+  }
+  .mobile-connection-info{min-width:0;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+  #mobileDevice{font-weight:600}
+  #mobileConnectionHelp{display:block;width:fit-content;margin-top:3px;text-decoration:underline}
+  #mobileUsb{flex:none;padding-inline:12px;font-size:14px}
+  .mobile-connection[data-state=connected] #mobileDevice::before{
+    content:'';display:inline-block;width:8px;height:8px;margin-inline-end:8px;
+    vertical-align:1px;border-radius:50%;background:#32b77d
+  }
+}
