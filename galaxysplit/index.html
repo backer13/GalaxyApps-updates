@@ -2027,6 +2027,10 @@ html&gt;body{padding:0}&lt;/style&gt;
 #galaxysplit-full-mockup .gs-shell:has(.gs-editor) main{padding-right:26px}
 #galaxysplit-full-mockup .gs-card{background:var(--card);border-radius:11px;padding:12px 14px;margin:10px 0}
 #galaxysplit-full-mockup .gs-card&gt;h2{margin-bottom:8px}
+#galaxysplit-full-mockup .gs-battery-state{color:var(--muted);margin:0 0 12px}
+#galaxysplit-full-mockup .gs-battery-state[data-warning]{color:#ff8791}
+#galaxysplit-full-mockup[data-theme=light] .gs-battery-state[data-warning]{color:#b42335}
+#galaxysplit-full-mockup .gs-battery-action{margin-bottom:12px}
 #galaxysplit-full-mockup .gs-heading{color:var(--muted);margin:17px 0 8px}
 #galaxysplit-full-mockup .gs-actions{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
 #galaxysplit-full-mockup .gs-btn,#galaxysplit-full-mockup .gs-tile{min-height:43px;padding:7px 13px;border-radius:8px;background:var(--tile);color:var(--text)}
@@ -2794,6 +2798,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     const start=presets.find(p=&gt;p.id===settings.startup);
     const collapseTitle=&#x27;При сворачивании сплита&#x27;;
     const sizeTitle=&#x27;Размер кнопки «К сплиту»&#x27;;
+    const optimized=!settings.batteryExempt;
     return card(&#x27;Автозапуск&#x27;,toggle(&#x27;Запускать пресет при старте&#x27;,&#x27;autoStart&#x27;)+heading(&#x27;Пресет для автозапуска&#x27;)+
       tile(start?start.name:&#x27;Последнее разделение&#x27;,&#x27;chooseStartup&#x27;,glyph(&#x27;app-window&#x27;),!presets.length))+
       card(collapseTitle,segments(&#x27;backgroundMode&#x27;,collapseTitle,[&#x27;Оставить в фоне&#x27;,&#x27;Освободить окна&#x27;,&#x27;Закрыть окна&#x27;],settings.backgroundMode),
@@ -2802,9 +2807,10 @@ html&gt;body{padding:0}&lt;/style&gt;
         (settings.floatingReturn?heading(sizeTitle)+segments(&#x27;floatingReturnSize&#x27;,sizeTitle,
           [&#x27;Малый&#x27;,&#x27;Средний&#x27;,&#x27;Большой&#x27;],settings.floatingReturnSize):&#x27;&#x27;))+
       card(&#x27;Свайп «Назад»&#x27;,toggle(&#x27;Закрывать разделение и выходить из GalaxySplit&#x27;,&#x27;backCloses&#x27;))+
-      card(&#x27;Фоновая работа&#x27;,heading(&#x27;Оптимизация батареи&#x27;)+
-        &#x27;&lt;p&gt;&#x27;+esc(settings.batteryExempt?&#x27;GalaxySplit добавлен в исключения Android&#x27;:&#x27;Оптимизация для GalaxySplit включена&#x27;)+&#x27;&lt;/p&gt;&#x27;+
-        tile(settings.batteryExempt?&#x27;Настройки Android&#x27;:&#x27;Отключить оптимизацию&#x27;,&#x27;battery&#x27;,glyph(&#x27;power&#x27;))+
+      card(&#x27;Фоновая работа&#x27;,&#x27;&lt;div class=&quot;gs-row&quot;&gt;&lt;h3&gt;Оптимизация батареи&lt;/h3&gt;&#x27;+help(&#x27;Оптимизация батареи&#x27;,&#x27;battery&#x27;)+&#x27;&lt;/div&gt;&#x27;+
+        &#x27;&lt;p class=&quot;gs-battery-state&quot;&#x27;+(optimized?&#x27; data-warning&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+
+        (optimized?&#x27;Оптимизация для GalaxySplit включена&#x27;:&#x27;GalaxySplit добавлен в исключения Android&#x27;)+&#x27;&lt;/p&gt;&#x27;+
+        &#x27;&lt;div class=&quot;gs-battery-action&quot;&gt;&#x27;+button(optimized?&#x27;Отключить оптимизацию&#x27;:&#x27;Настройки Android&#x27;,&#x27;battery&#x27;,optimized)+&#x27;&lt;/div&gt;&#x27;+
         toggle(&#x27;Постоянное уведомление&#x27;,&#x27;notification&#x27;)+
         &#x27;&lt;small&gt;Помогает GalaxySplit оставаться в памяти, пока сплит свёрнут.&lt;/small&gt;&#x27;);
   }
@@ -2827,7 +2833,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   ];
   const nextRelease=publicHistory[0];
   const previousRelease=publicHistory[1];
-  const betaEntries=/* @beta-history */[[&quot;1.64&quot;,&quot;return&quot;,&quot;Кнопка «К сплиту» возвращает открытые окна из фона. Её можно перетащить долгим нажатием, а переключатель находится в настройках запуска.&quot;],[&quot;1.65&quot;,&quot;appearance&quot;,&quot;Кнопка «К сплиту» использует иконку GalaxySplit и плавно появляется при сворачивании.&quot;],[&quot;1.66&quot;,&quot;appearance&quot;,&quot;У кнопки «К сплиту» три размера. Средний выбран по умолчанию. При смене размера кнопка показывается на три секунды. Она плавно появляется и слегка меняется в размере, пока видна.&quot;],[&quot;1.67&quot;,&quot;settings&quot;,&quot;Настройки запуска и фоновой работы собраны на одной странице и разделены на отдельные карточки.&quot;],[&quot;1.68&quot;,&quot;notification&quot;,&quot;Пояснение к постоянному уведомлению объясняет, как оно помогает GalaxySplit оставаться в памяти при свёрнутом сплите.&quot;],[&quot;1.69&quot;,&quot;settings&quot;,&quot;Настройки запуска и фоновой работы собраны на одной странице. Оптимизация батареи и постоянное уведомление находятся в одной карточке. Настройки островка разделены на четыре карточки.&quot;],[&quot;1.70&quot;,&quot;history&quot;,&quot;При первом запуске каждой беты окно «Что нового» показывает изменения после публичного релиза. Эти изменения также доступны в истории версий.&quot;]];
+  const betaEntries=/* @beta-history */[[&quot;1.64&quot;,&quot;return&quot;,&quot;Кнопка «К сплиту» возвращает открытые окна из фона. Её можно перетащить долгим нажатием, а переключатель находится в настройках запуска.&quot;],[&quot;1.65&quot;,&quot;appearance&quot;,&quot;Кнопка «К сплиту» использует иконку GalaxySplit и плавно появляется при сворачивании.&quot;],[&quot;1.66&quot;,&quot;appearance&quot;,&quot;У кнопки «К сплиту» три размера. Средний выбран по умолчанию. При смене размера кнопка показывается на три секунды. Она плавно появляется и слегка меняется в размере, пока видна.&quot;],[&quot;1.67&quot;,&quot;settings&quot;,&quot;Настройки запуска и фоновой работы собраны на одной странице и разделены на отдельные карточки.&quot;],[&quot;1.68&quot;,&quot;notification&quot;,&quot;Пояснение к постоянному уведомлению объясняет, как оно помогает GalaxySplit оставаться в памяти при свёрнутом сплите.&quot;],[&quot;1.69&quot;,&quot;settings&quot;,&quot;Настройки запуска и фоновой работы собраны на одной странице. Оптимизация батареи и постоянное уведомление находятся в одной карточке. Настройки островка разделены на четыре карточки.&quot;],[&quot;1.70&quot;,&quot;history&quot;,&quot;При первом запуске каждой беты окно «Что нового» показывает изменения после публичного релиза. Эти изменения также доступны в истории версий.&quot;],[&quot;1.71&quot;,&quot;battery&quot;,&quot;В настройках фоновой работы включённая оптимизация батареи подсвечивается красным. Рядом с заголовком есть подсказка, а кнопка настроек Android стала компактнее.&quot;]];
   const compareVersions=(a,b)=&gt;a.localeCompare(b,&#x27;en&#x27;,{numeric:true});
   const changesByRelease=new Map();
   const betaHistory=betaEntries.flatMap(([version,topic,note])=&gt;{
@@ -3269,8 +3275,9 @@ html&gt;body{padding:0}&lt;/style&gt;
     root.querySelector(&#x27;[data-toggle=&quot;&#x27;+refocus+&#x27;&quot;]&#x27;)?.focus({preventScroll:true});
   });
   const explanations={
-    chrome:&#x27;Прозрачная панель может перекрывать кнопки управления внутри приложений в сплите.&#x27;,
-    background:&#x27;Оставить в фоне — сплит остаётся открытым. Освободить окна — при возврате раскладка открывается снова. Закрыть окна — при возврате приложения запускаются заново.&#x27;
+    chrome:[&#x27;Прозрачная верхняя панель&#x27;,&#x27;Прозрачная панель может перекрывать кнопки управления внутри приложений в сплите.&#x27;],
+    background:[&#x27;При сворачивании сплита&#x27;,&#x27;Оставить в фоне — сплит остаётся открытым. Освободить окна — при возврате раскладка открывается снова. Закрыть окна — при возврате приложения запускаются заново.&#x27;],
+    battery:[&#x27;Оптимизация батареи&#x27;,&#x27;Исключение из оптимизации батареи помогает GalaxySplit работать в фоне.&#x27;]
   };
   root.addEventListener(&#x27;click&#x27;,event=&gt;{
     const target=event.target.closest(&#x27;button[data-action]&#x27;);
@@ -3368,7 +3375,7 @@ html&gt;body{padding:0}&lt;/style&gt;
         else settings[id]=Number(extra);
         break;
       case &#x27;dividerColor&#x27;: settings.dividerColor=id;break;
-      case &#x27;help&#x27;: showDialog(id===&#x27;chrome&#x27;?&#x27;Прозрачная верхняя панель&#x27;:&#x27;При сворачивании сплита&#x27;,&#x27;&lt;p&gt;&#x27;+explanations[id]+&#x27;&lt;/p&gt;&#x27;);return;
+      case &#x27;help&#x27;: {const [title,message]=explanations[id];showDialog(title,&#x27;&lt;p&gt;&#x27;+message+&#x27;&lt;/p&gt;&#x27;);return;}
       case &#x27;chooseStartup&#x27;:
         showDialog(&#x27;Пресет для автозапуска&#x27;,tile(&#x27;Последнее разделение&#x27;,&#x27;startup:0&#x27;)+
           presets.map(p=&gt;tile(p.name,&#x27;startup:&#x27;+p.id)).join(&#x27;&#x27;));return;
