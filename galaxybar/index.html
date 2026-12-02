@@ -2379,6 +2379,8 @@ html&gt;body{padding:0}&lt;/style&gt;
 #galaxybar-app-demo .gb-meter-line,#galaxybar-app-demo .gb-meter-part {display:inline-flex;align-items:center;gap:3px}
 #galaxybar-app-demo .gb-charging-arrow {color:#79e8a7;font-weight:700}
 #galaxybar-app-demo[data-theme=&quot;light&quot;] .gb-charging-arrow {color:#005b32}
+#galaxybar-app-demo .gb-charging-arrow[data-discharge],#galaxybar-night-concept .nc-rpm strong .nc-charge-arrow[data-discharge] {color:#ff858a}
+#galaxybar-app-demo[data-theme=&quot;light&quot;] .gb-charging-arrow[data-discharge] {color:#a51c30}
 #galaxybar-app-demo .gb-meter .gb-charging-arrow {font-size:14px}
 #galaxybar-app-demo [data-rpm] {font-variant-numeric:tabular-nums}
 #galaxybar-app-demo .gb-choice {display:flex;align-items:center;gap:10px;min-width:0;min-height:44px}
@@ -2836,7 +2838,8 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
   const decimal = new Intl.NumberFormat(&#x27;ru-RU&#x27;, {minimumFractionDigits:1, maximumFractionDigits:1});
   const powerNumber=value=&gt;value==null||!Number.isFinite(value)?&#x27;—&#x27;:decimal.format(Math.sign(value)*Math.round(Math.abs(value)*10)/10||0);
   const powerMagnitude=value=&gt;powerNumber(value==null?null:Math.abs(value));
-  const chargeArrow=value=&gt;&#x27;&lt;span class=&quot;gb-charging-arrow&quot; data-charge-arrow aria-label=&quot;Заряд батареи&quot;&#x27;+(value&lt;0?&#x27;&#x27;:&#x27; hidden&#x27;)+&#x27;&gt;↑&lt;/span&gt;&#x27;;
+  const powerDirection=value=&gt;!Number.isFinite(value)||value===0?&#x27;&#x27;:value&gt;0?&#x27;↓&#x27;:&#x27;↑&#x27;;
+  const chargeArrow=value=&gt;&#x27;&lt;span class=&quot;gb-charging-arrow&quot; data-charge-arrow aria-label=&quot;&#x27;+(value&gt;0?&#x27;Разряд батареи&#x27;:&#x27;Заряд батареи&#x27;)+&#x27;&quot;&#x27;+(value&gt;0?&#x27; data-discharge&#x27;:&#x27;&#x27;)+(powerDirection(value)?&#x27;&#x27;:&#x27; hidden&#x27;)+&#x27;&gt;&#x27;+powerDirection(value)+&#x27;&lt;/span&gt;&#x27;;
   const powerReading=value=&gt;chargeArrow(value)+&#x27; &lt;span data-battery-power&gt;&#x27;+powerMagnitude(value)+
     &#x27;&lt;/span&gt; &lt;span data-power-unit&#x27;+(value==null?&#x27; hidden&#x27;:&#x27;&#x27;)+&#x27;&gt;кВт&lt;/span&gt;&#x27;;
   const demo = {charge:53, batteryTemp:&#x27;9,0 °C&#x27;, voltage:&#x27;327,8 В&#x27;, auxiliaryVoltage:&#x27;14,50 В&#x27;, batteryPower:3.8,cabinTemp:15.1, humidity:41, evRange:34,factoryEvRange:41,
@@ -2925,7 +2928,12 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
   let draft = null;
   let timer;
   let dialogAction, wiperTimer;
-  let popupTrigger;
+  let popupTrigger, popupTimeout, panelPopupOpen=false;
+  function resetPanelPopupTimeout() {
+    clearTimeout(popupTimeout);
+    if(panelPopupOpen)popupTimeout=setTimeout(closePopup,10000);
+  }
+  for(const event of [&#x27;pointerdown&#x27;,&#x27;pointerup&#x27;,&#x27;wheel&#x27;,&#x27;keydown&#x27;])pop.addEventListener(event,resetPanelPopupTimeout);
   let renderedSection;
   const sectionScroll = new Map();
   const escape = value =&gt; String(value).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g, c =&gt; ({&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;,&quot;&#x27;&quot;:&#x27;&amp;#39;&#x27;}[c]));
@@ -3085,8 +3093,10 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
     globalThis.lucide?.createIcons({attrs:{width:18,height:18}});
   }
   function closePopup() {
+    clearTimeout(popupTimeout);
     if (popupTrigger) popupTrigger.setAttribute(&#x27;aria-expanded&#x27;,&#x27;false&#x27;);
     popupTrigger = null;
+    panelPopupOpen=false;
     pop.hidden=true;
   }
   const folderFor = key =&gt; state.folders.find(f=&gt;&#x27;folder-&#x27;+f.id===key);
@@ -3739,6 +3749,8 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
     closePopup();
     if(same) return;
     popupTrigger=trigger;
+    panelPopupOpen=bar.contains(trigger);
+    resetPanelPopupTimeout();
     trigger.setAttribute(&#x27;aria-expanded&#x27;,&#x27;true&#x27;);
     pop.classList.toggle(&#x27;gb-light-modes&#x27;,(body.includes(&#x27;data-action=&quot;chooseLight:&#x27;) || body.includes(&#x27;data-action=&quot;chooseSeatPosition:&#x27;)));
     pop.classList.toggle(&#x27;gb-grid&#x27;,grid);
@@ -4806,7 +4818,12 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
       root.querySelectorAll(&#x27;[data-rpm-number]&#x27;).forEach(value=&gt;{value.textContent=demo.rpm;});
     }
     for(const value of root.querySelectorAll(&#x27;[data-battery-power]&#x27;))value.textContent=powerMagnitude(demo.batteryPower);
-    for(const arrow of root.querySelectorAll(&#x27;[data-charge-arrow]&#x27;))arrow.hidden=!(demo.batteryPower&lt;0);
+    for(const arrow of root.querySelectorAll(&#x27;[data-charge-arrow]&#x27;)) {
+      const direction=powerDirection(demo.batteryPower);
+      arrow.hidden=!direction;arrow.textContent=direction;
+      arrow.toggleAttribute(&#x27;data-discharge&#x27;,direction===&#x27;↓&#x27;);
+      arrow.setAttribute(&#x27;aria-label&#x27;,direction===&#x27;↓&#x27;?&#x27;Разряд батареи&#x27;:&#x27;Заряд батареи&#x27;);
+    }
     for(const unit of root.querySelectorAll(&#x27;[data-power-unit]&#x27;))unit.hidden=demo.batteryPower==null;
     updateServices();
   });
@@ -4992,7 +5009,10 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
   root.querySelector(&#x27;[data-speed]&#x27;).textContent=speed;root.querySelector(&#x27;[data-nc-reading]&#x27;).textContent=value;
   root.querySelector(&#x27;[data-right-label]&#x27;).textContent=right.label;root.querySelector(&#x27;[data-right-unit]&#x27;).textContent=right.unit;
   root.querySelector(&#x27;.nc-power-notice&#x27;).hidden=!options.engine||right.mode!==&#x27;power&#x27;||right.value!==null;
-  root.querySelector(&#x27;.nc-charge-arrow&#x27;).hidden=!charging;
+  const arrow=root.querySelector(&#x27;.nc-charge-arrow&#x27;);
+  const consuming=right.mode===&#x27;power&#x27; &amp;&amp; Number.isFinite(right.value) &amp;&amp; right.value&gt;0;
+  arrow.hidden=!charging&amp;&amp;!consuming;arrow.textContent=consuming?&#x27;↓&#x27;:&#x27;↑&#x27;;
+  arrow.toggleAttribute(&#x27;data-discharge&#x27;,consuming);
   root.dataset.mode=right.mode;root.dataset.regeneration=String(charging);
   canvas.setAttribute(&#x27;aria-label&#x27;,[(options.speed?`Скорость ${speed} километров в час.`:&#x27;&#x27;),
     (options.engine?`${right.label}: ${value} ${right.unit}.`:&#x27;&#x27;),&#x27;Ночной режим. Тестовые показания.&#x27;].filter(Boolean).join(&#x27; &#x27;));
