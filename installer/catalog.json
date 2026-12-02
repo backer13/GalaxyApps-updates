@@ -55,6 +55,22 @@
       "telegramUrl": "https://t.me/GalaxyAppsRU"
     },
     {
+      "id": "galaxywalls",
+      "name": "GalaxyWalls",
+      "author": "Den Topchiev",
+      "description": "Онлайн-каталоги обоев, предпросмотр под экран ГУ и раздел «Скачанное».",
+      "file": "assets/apps/GalaxyWalls-0.3.4-Beta.apk",
+      "icon": "assets/icons/galaxywalls.png",
+      "package": "ru.galaxywallpapers",
+      "version": "0.3.4",
+      "versionCode": 7,
+      "minSdk": 28,
+      "bytes": 154776,
+      "sha256": "3b30d9601ed8b6a5202c7e90cf627dcb2147a36ea9534dc1421ec4f13242b81d",
+      "releaseChannel": "beta",
+      "authorUrl": "https://t.me/Den_Topchiev"
+    },
+    {
       "id": "geelysound",
       "name": "GeelySound",
       "author": "Aowa048",
@@ -92,21 +108,6 @@
       "github": "KorenskoyR/YandexMusicLite",
       "githubAssetId": 820311640,
       "telegramUrl": "https://t.me/YandexMusicLite"
-    },
-    {
-      "id": "galaxywalls",
-      "name": "GalaxyWalls",
-      "author": "Den Topchiev",
-      "description": "Онлайн-каталоги обоев, предпросмотр под экран ГУ и раздел «Скачанное».",
-      "file": "assets/apps/GalaxyWalls-0.3.4-Beta.apk",
-      "icon": "assets/icons/galaxywalls.png",
-      "package": "ru.galaxywallpapers",
-      "version": "0.3.4",
-      "versionCode": 7,
-      "minSdk": 28,
-      "bytes": 154776,
-      "sha256": "3b30d9601ed8b6a5202c7e90cf627dcb2147a36ea9534dc1421ec4f13242b81d",
-      "releaseChannel": "beta"
     }
   ]
 }
