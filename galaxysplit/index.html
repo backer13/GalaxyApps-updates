@@ -2835,7 +2835,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   ];
   const nextRelease=publicHistory[0];
   const previousRelease=publicHistory[1];
-  const betaEntries=/* @beta-history */[[&quot;1.64&quot;,&quot;return&quot;,&quot;Кнопка «К сплиту» возвращает открытые окна из фона. Её можно перетащить долгим нажатием, а переключатель находится в настройках запуска.&quot;],[&quot;1.65&quot;,&quot;appearance&quot;,&quot;Кнопка «К сплиту» использует иконку GalaxySplit и плавно появляется при сворачивании.&quot;],[&quot;1.66&quot;,&quot;appearance&quot;,&quot;У кнопки «К сплиту» три размера. Средний выбран по умолчанию. При смене размера кнопка показывается на три секунды. Она плавно появляется и слегка меняется в размере, пока видна.&quot;],[&quot;1.67&quot;,&quot;settings&quot;,&quot;Настройки запуска и фоновой работы собраны на одной странице и разделены на отдельные карточки.&quot;],[&quot;1.68&quot;,&quot;notification&quot;,&quot;Пояснение к постоянному уведомлению объясняет, как оно помогает GalaxySplit оставаться в памяти при свёрнутом сплите.&quot;],[&quot;1.69&quot;,&quot;settings&quot;,&quot;Настройки запуска и фоновой работы собраны на одной странице. Оптимизация батареи и постоянное уведомление находятся в одной карточке. Настройки островка разделены на четыре карточки.&quot;],[&quot;1.70&quot;,&quot;history&quot;,&quot;При первом запуске каждой беты окно «Что нового» показывает изменения после публичного релиза. Эти изменения также доступны в истории версий.&quot;],[&quot;1.71&quot;,&quot;battery&quot;,&quot;В настройках фоновой работы включённая оптимизация батареи подсвечивается красным. Рядом с заголовком есть подсказка, а кнопка настроек Android стала компактнее.&quot;],[&quot;1.72&quot;,&quot;appearance&quot;,&quot;У кнопки «К сплиту» три размера с трёхсекундным предпросмотром. Кнопка плавно появляется. Пока она видна, пульсирует только подложка, а размер текста и значка остаётся постоянным.&quot;]];
+  const betaEntries=/* @beta-history */[[&quot;1.64&quot;,&quot;return&quot;,&quot;Кнопка «К сплиту» возвращает открытые окна из фона. Её можно перетащить долгим нажатием, а переключатель находится в настройках запуска.&quot;],[&quot;1.65&quot;,&quot;appearance&quot;,&quot;Кнопка «К сплиту» использует иконку GalaxySplit и плавно появляется при сворачивании.&quot;],[&quot;1.66&quot;,&quot;appearance&quot;,&quot;У кнопки «К сплиту» три размера. Средний выбран по умолчанию. При смене размера кнопка показывается на три секунды. Она плавно появляется и слегка меняется в размере, пока видна.&quot;],[&quot;1.67&quot;,&quot;settings&quot;,&quot;Настройки запуска и фоновой работы собраны на одной странице и разделены на отдельные карточки.&quot;],[&quot;1.68&quot;,&quot;notification&quot;,&quot;Пояснение к постоянному уведомлению объясняет, как оно помогает GalaxySplit оставаться в памяти при свёрнутом сплите.&quot;],[&quot;1.69&quot;,&quot;settings&quot;,&quot;Настройки запуска и фоновой работы собраны на одной странице. Оптимизация батареи и постоянное уведомление находятся в одной карточке. Настройки островка разделены на четыре карточки.&quot;],[&quot;1.70&quot;,&quot;history&quot;,&quot;При первом запуске каждой беты окно «Что нового» показывает изменения после публичного релиза. Эти изменения также доступны в истории версий.&quot;],[&quot;1.71&quot;,&quot;battery&quot;,&quot;В настройках фоновой работы включённая оптимизация батареи подсвечивается красным. Рядом с заголовком есть подсказка, а кнопка настроек Android стала компактнее.&quot;],[&quot;1.72&quot;,&quot;summary&quot;,&quot;Мелкие графические правки.&quot;],[&quot;1.73&quot;,&quot;summary&quot;,&quot;Мелкие графические правки.&quot;]];
   const compareVersions=(a,b)=&gt;a.localeCompare(b,&#x27;en&#x27;,{numeric:true});
   const changesByRelease=new Map();
   const betaHistory=betaEntries.flatMap(([version,topic,note])=&gt;{
@@ -2843,6 +2843,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     const since=publicHistory.find(release=&gt;compareVersions(release.version,version)&lt;0)?.version;
     if(!changesByRelease.has(since))changesByRelease.set(since,new Map());
     const changes=changesByRelease.get(since);
+    if(topic===&#x27;summary&#x27;)for(const key of changes.keys())if(key!==&#x27;return&#x27;)changes.delete(key);
     changes.set(topic,note);
     return [{version,since,changes:[...changes.values()],beta:true}];
   }).reverse();
@@ -3036,7 +3037,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     if(returnPreview&amp;&amp;(!settings.floatingReturn||view!==&#x27;settings&#x27;||section!==&#x27;start&#x27;)){
       clearTimeout(returnPreview);returnPreview=0;
     }
-    returnButton.style.setProperty(&#x27;--return-size&#x27;,settings.floatingReturnSize);
+    returnButton.style.setProperty(&#x27;--return-size&#x27;,settings.floatingReturnSize===0?0:settings.floatingReturnSize+1);
     returnButton.toggleAttribute(&#x27;data-preview&#x27;,Boolean(returnPreview));
     returnButton.tabIndex=returnPreview?-1:0;
     returnButton.hidden=!settings.floatingReturn||(!returnPreview&amp;&amp;(desktop.hidden||suspended?.backgroundMode!==0));
