@@ -2521,7 +2521,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     return &#x27;&lt;div class=&quot;ap-screen ap-&#x27;+app+&#x27;&quot; data-layout=&quot;&#x27;+layout+&#x27;&quot; aria-label=&quot;&#x27;+esc(label(app))+&#x27; · демонстрационное превью &#x27;+layout+&#x27;%&quot;&gt;&#x27;+body+&#x27;&lt;/div&gt;&#x27;;
   }
 
-  const sections=[[&#x27;presets&#x27;,&#x27;Пресеты&#x27;,&#x27;app-window&#x27;],[&#x27;screen&#x27;,&#x27;Экран&#x27;,&#x27;panels-top-left&#x27;],[&#x27;island&#x27;,&#x27;Островок&#x27;,&#x27;panel-top&#x27;],[&#x27;start&#x27;,&#x27;Запуск&#x27;,&#x27;play&#x27;],[&#x27;background&#x27;,&#x27;Фоновая работа&#x27;,&#x27;power&#x27;],[&#x27;backup&#x27;,&#x27;Резервная копия&#x27;,&#x27;download&#x27;],[&#x27;about&#x27;,&#x27;О программе&#x27;,&#x27;message-square&#x27;],[&#x27;diag&#x27;,&#x27;Диагностика&#x27;,&#x27;activity&#x27;]];
+  const sections=[[&#x27;presets&#x27;,&#x27;Пресеты&#x27;,&#x27;app-window&#x27;],[&#x27;screen&#x27;,&#x27;Экран&#x27;,&#x27;panels-top-left&#x27;],[&#x27;island&#x27;,&#x27;Островок&#x27;,&#x27;panel-top&#x27;],[&#x27;start&#x27;,&#x27;Запуск и фоновая работа&#x27;,&#x27;power&#x27;],[&#x27;backup&#x27;,&#x27;Резервная копия&#x27;,&#x27;download&#x27;],[&#x27;about&#x27;,&#x27;О программе&#x27;,&#x27;message-square&#x27;],[&#x27;diag&#x27;,&#x27;Диагностика&#x27;,&#x27;activity&#x27;]];
   const marks={&#x27;external-link&#x27;:&#x27;↗&#x27;,&#x27;shield&#x27;:&#x27;♧&#x27;,&#x27;wifi&#x27;:&#x27;◔&#x27;,&#x27;bluetooth&#x27;:&#x27;ᛒ&#x27;,&#x27;signal&#x27;:&#x27;▮&#x27;,&#x27;volume-2&#x27;:&#x27;◖&#x27;,&#x27;grid-2x2&#x27;:&#x27;⊞&#x27;,&#x27;car-front&#x27;:&#x27;▱&#x27;,&#x27;fan&#x27;:&#x27;✣&#x27;,&#x27;armchair&#x27;:&#x27;♨&#x27;,&#x27;app-window&#x27;:&#x27;▣&#x27;,&#x27;panels-top-left&#x27;:&#x27;▥&#x27;,&#x27;panel-top&#x27;:&#x27;▤&#x27;,&#x27;sun&#x27;:&#x27;☼&#x27;,&#x27;play&#x27;:&#x27;▶&#x27;,&#x27;power&#x27;:&#x27;⏻&#x27;,&#x27;download&#x27;:&#x27;⇩&#x27;,&#x27;message-square&#x27;:&#x27;▢&#x27;,&#x27;activity&#x27;:&#x27;∿&#x27;,&#x27;plus&#x27;:&#x27;＋&#x27;,&#x27;settings&#x27;:&#x27;⚙&#x27;,&#x27;folder&#x27;:&#x27;▱&#x27;,&#x27;refresh-cw&#x27;:&#x27;↻&#x27;,&#x27;arrow-left-right&#x27;:&#x27;↔&#x27;,&#x27;upload&#x27;:&#x27;⇧&#x27;,&#x27;archive&#x27;:&#x27;▤&#x27;};
   const islandControls=[[&#x27;reduce&#x27;,&#x27;‹&#x27;,&#x27;Уменьшить левую область&#x27;],[&#x27;enlarge&#x27;,&#x27;›&#x27;,&#x27;Увеличить левую область&#x27;],[&#x27;swap&#x27;,&#x27;⟳&#x27;,&#x27;Поменять приложения местами&#x27;],[&#x27;close&#x27;,&#x27;×&#x27;,&#x27;Закрыть пресет&#x27;],[&#x27;collapse&#x27;,&#x27;◉&#x27;,&#x27;Свернуть островок&#x27;]];
   const extraIslandControls=[[&#x27;replace&#x27;,&#x27;&#x27;,&#x27;Быстрая замена приложений&#x27;],[&#x27;attach&#x27;,&#x27;&#x27;,&#x27;Прикрепление островка к другой границе (3 окна)&#x27;]];
@@ -2554,7 +2554,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   const iconButton=(caption,title,action,primary=false)=&gt;&#x27;&lt;button type=&quot;button&quot; class=&quot;gs-icon-btn&#x27;+(primary?&#x27; gs-primary&#x27;:&#x27;&#x27;)+&#x27;&quot; aria-label=&quot;&#x27;+esc(title)+&#x27;&quot; data-action=&quot;&#x27;+action+&#x27;&quot;&gt;&#x27;+caption+&#x27;&lt;/button&gt;&#x27;;
   const tile=(title,action,leading=&#x27;&#x27;,disabled=false,accessibleName=&#x27;&#x27;)=&gt;&#x27;&lt;button type=&quot;button&quot; class=&quot;gs-tile&quot; data-action=&quot;&#x27;+action+&#x27;&quot;&#x27;+
     (disabled?&#x27; disabled&#x27;:&#x27;&#x27;)+(accessibleName?&#x27; aria-label=&quot;&#x27;+esc(accessibleName)+&#x27;&quot;&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+leading+esc(title)+&#x27;&lt;span aria-hidden=&quot;true&quot;&gt;›&lt;/span&gt;&lt;/button&gt;&#x27;;
-  const card=(title,body)=&gt;&#x27;&lt;section class=&quot;gs-card&quot;&gt;&lt;h2&gt;&#x27;+esc(title)+&#x27;&lt;/h2&gt;&#x27;+body+&#x27;&lt;/section&gt;&#x27;;
+  const card=(title,body,info=&#x27;&#x27;)=&gt;&#x27;&lt;section class=&quot;gs-card&quot;&gt;&lt;h2&#x27;+(info?&#x27; class=&quot;gs-row&quot;&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+esc(title)+info+&#x27;&lt;/h2&gt;&#x27;+body+&#x27;&lt;/section&gt;&#x27;;
   const heading=title=&gt;&#x27;&lt;h3 class=&quot;gs-heading&quot;&gt;&#x27;+esc(title)+&#x27;&lt;/h3&gt;&#x27;;
   const help=(title,key)=&gt;iconButton(&#x27;ⓘ&#x27;,&#x27;Справка: &#x27;+title,&#x27;help:&#x27;+key);
   const toggle=(title,key,checked=settings[key])=&gt;&#x27;&lt;label class=&quot;gs-switch&quot;&gt;&lt;input type=&quot;checkbox&quot; data-toggle=&quot;&#x27;+key+&#x27;&quot;&#x27;+(checked?&#x27; checked&#x27;:&#x27;&#x27;)+&#x27;&gt;&lt;span&gt;&#x27;+esc(title)+&#x27;&lt;/span&gt;&lt;/label&gt;&#x27;;
@@ -2798,14 +2798,19 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
   function startupPage() {
     const start=presets.find(p=&gt;p.id===settings.startup);
-    return toggle(&#x27;Запускать пресет при старте&#x27;,&#x27;autoStart&#x27;)+heading(&#x27;Пресет для автозапуска&#x27;)+
-      tile(start?start.name:&#x27;Последнее разделение&#x27;,&#x27;chooseStartup&#x27;,glyph(&#x27;app-window&#x27;),!presets.length)+
-      &#x27;&lt;div class=&quot;gs-row gs-heading&quot;&gt;&lt;h3&gt;При сворачивании сплита&lt;/h3&gt;&#x27;+help(&#x27;При сворачивании сплита&#x27;,&#x27;background&#x27;)+&#x27;&lt;/div&gt;&#x27;+
-      segments(&#x27;backgroundMode&#x27;,&#x27;При сворачивании сплита&#x27;,[&#x27;Оставить в фоне&#x27;,&#x27;Освободить окна&#x27;,&#x27;Закрыть окна&#x27;],settings.backgroundMode)+
-      toggle(&#x27;Плавающая кнопка «К сплиту»&#x27;,&#x27;floatingReturn&#x27;)+
-      (settings.floatingReturn?heading(&#x27;Размер кнопки «К сплиту»&#x27;)+
-        segments(&#x27;floatingReturnSize&#x27;,&#x27;Размер кнопки «К сплиту»&#x27;,[&#x27;Малый&#x27;,&#x27;Средний&#x27;,&#x27;Большой&#x27;],settings.floatingReturnSize):&#x27;&#x27;)+
-      card(&#x27;Свайп «Назад»&#x27;,toggle(&#x27;Закрывать разделение и выходить из GalaxySplit&#x27;,&#x27;backCloses&#x27;));
+    const collapseTitle=&#x27;При сворачивании сплита&#x27;;
+    const sizeTitle=&#x27;Размер кнопки «К сплиту»&#x27;;
+    return card(&#x27;Автозапуск&#x27;,toggle(&#x27;Запускать пресет при старте&#x27;,&#x27;autoStart&#x27;)+heading(&#x27;Пресет для автозапуска&#x27;)+
+      tile(start?start.name:&#x27;Последнее разделение&#x27;,&#x27;chooseStartup&#x27;,glyph(&#x27;app-window&#x27;),!presets.length))+
+      card(collapseTitle,segments(&#x27;backgroundMode&#x27;,collapseTitle,[&#x27;Оставить в фоне&#x27;,&#x27;Освободить окна&#x27;,&#x27;Закрыть окна&#x27;],settings.backgroundMode),
+        help(collapseTitle,&#x27;background&#x27;))+
+      card(&#x27;Быстрый возврат в сплит&#x27;,toggle(&#x27;Плавающая кнопка «К сплиту»&#x27;,&#x27;floatingReturn&#x27;)+
+        (settings.floatingReturn?heading(sizeTitle)+segments(&#x27;floatingReturnSize&#x27;,sizeTitle,
+          [&#x27;Малый&#x27;,&#x27;Средний&#x27;,&#x27;Большой&#x27;],settings.floatingReturnSize):&#x27;&#x27;))+
+      card(&#x27;Свайп «Назад»&#x27;,toggle(&#x27;Закрывать разделение и выходить из GalaxySplit&#x27;,&#x27;backCloses&#x27;))+
+      card(&#x27;Оптимизация батареи&#x27;,&#x27;&lt;p&gt;&#x27;+esc(settings.batteryExempt?&#x27;GalaxySplit добавлен в исключения Android&#x27;:&#x27;Оптимизация для GalaxySplit включена&#x27;)+&#x27;&lt;/p&gt;&#x27;+
+        tile(settings.batteryExempt?&#x27;Настройки Android&#x27;:&#x27;Отключить оптимизацию&#x27;,&#x27;battery&#x27;,glyph(&#x27;power&#x27;)))+
+      card(&#x27;Уведомления&#x27;,toggle(&#x27;Постоянное уведомление&#x27;,&#x27;notification&#x27;));
   }
   const publicHistory=[
     {&quot;version&quot;: &quot;1.63&quot;, &quot;since&quot;: &quot;1.54&quot;, &quot;changes&quot;: [&quot;Возврат в сплит. В режиме «Оставить в фоне» окна сохраняются при выходе на рабочий стол. При возврате GalaxySplit восстанавливает раскладку с теми же окнами и пропорциями.&quot;, &quot;Последний запуск. «Повторить» открывает приложения в последнем порядке, с изменёнными пропорциями и временными заменами. Эту раскладку можно сохранить отдельным пресетом или выбрать для запуска при старте.&quot;, &quot;Пресеты. Компактные карточки показывают схему двух или трёх окон. Из карточки можно заменить недоступное приложение. В редакторе появилось подтверждение выхода при несохранённых изменениях.&quot;, &quot;Островок. Выбранная граница между окнами подсвечивается при переключении. В настройках можно посмотреть островок для двух и трёх окон.&quot;, &quot;Диагностика. Отчёт можно просмотреть на ГУ, сохранить в TXT или отправить разработчику. Номер для обращения выглядит как GS‑123.&quot;]},
@@ -2962,8 +2967,6 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
   const pages={
     presets:presetPage,screen:screenPage,island:islandPage,theme:themePage,start:startupPage,
-    background:()=&gt;card(&#x27;Оптимизация батареи&#x27;,&#x27;&lt;p&gt;&#x27;+esc(settings.batteryExempt?&#x27;GalaxySplit добавлен в исключения Android&#x27;:&#x27;Оптимизация для GalaxySplit включена&#x27;)+&#x27;&lt;/p&gt;&#x27;+
-      tile(settings.batteryExempt?&#x27;Настройки Android&#x27;:&#x27;Отключить оптимизацию&#x27;,&#x27;battery&#x27;,glyph(&#x27;power&#x27;)))+card(&#x27;Уведомления&#x27;,toggle(&#x27;Постоянное уведомление&#x27;,&#x27;notification&#x27;)),
     backup:()=&gt;&#x27;&lt;p class=&quot;gs-heading&quot;&gt;Сохраняет пресеты и настройки GalaxySplit в файл JSON.&lt;/p&gt;&#x27;+
       tile(&#x27;Сохранить резервную копию&#x27;,&#x27;saveBackup&#x27;,glyph(&#x27;download&#x27;))+tile(&#x27;Восстановить из копии&#x27;,&#x27;backups:restore&#x27;,glyph(&#x27;upload&#x27;))+
       tile(&#x27;Управление копиями&#x27;,&#x27;backups:manage&#x27;,glyph(&#x27;archive&#x27;)),
