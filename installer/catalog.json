@@ -45,12 +45,12 @@
       "sha256": "4a439bcb1e426651bd1cf26f98e3276a827811131c52315c911d52410e27d4fc",
       "authorUrl": "https://t.me/Den_Topchiev",
       "beta": {
-        "file": "assets/apps/GalaxyBar-1.73.15-beta.apk",
-        "version": "1.73.15",
-        "versionCode": 113,
+        "file": "assets/apps/GalaxyBar-1.73.16-beta.apk",
+        "version": "1.73.16",
+        "versionCode": 114,
         "minSdk": 28,
-        "bytes": 1587110,
-        "sha256": "7ee4c87e4dbbf682fb274f868456cd67af48dd3d69c363e482970a08c7f4a7a0"
+        "bytes": 1525670,
+        "sha256": "1c794b145e71a48f89a240bf259636dba5b8e4d8d3bcd27a976eb56a4d5eecbe"
       },
       "telegramUrl": "https://t.me/GalaxyAppsRU"
     },
