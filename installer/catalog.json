@@ -18,7 +18,15 @@
       "bytes": 637752,
       "sha256": "43d961d76f9918070416243fc33f31ecd6aaa8dd6f25d6d0b75024cdfd16860b",
       "authorUrl": "https://t.me/Den_Topchiev",
-      "telegramUrl": "https://t.me/GalaxyAppsRU"
+      "telegramUrl": "https://t.me/GalaxyAppsRU",
+      "beta": {
+        "file": "assets/apps/GalaxySplit-1.64-beta.apk",
+        "version": "1.64",
+        "versionCode": 1065,
+        "minSdk": 28,
+        "bytes": 641848,
+        "sha256": "90aec97443a4403c4d52295f1f72c2bc5f063f9eec7b774b5236092a661bd3ed"
+      }
     },
     {
       "id": "galaxybar",
