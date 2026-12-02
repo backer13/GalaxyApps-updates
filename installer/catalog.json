@@ -20,12 +20,12 @@
       "authorUrl": "https://t.me/Den_Topchiev",
       "telegramUrl": "https://t.me/GalaxyAppsRU",
       "beta": {
-        "file": "assets/apps/GalaxySplit-1.68-beta.apk",
-        "version": "1.68",
-        "versionCode": 1069,
+        "file": "assets/apps/GalaxySplit-1.69-beta.apk",
+        "version": "1.69",
+        "versionCode": 1070,
         "minSdk": 28,
         "bytes": 645944,
-        "sha256": "fdedbbac15b6110104aac4a80d72829838daf83e1f4aad96ae4b4751dde15a6f"
+        "sha256": "261baec6c9f3fa8f98575dece0f376fa2ccdc7711548a3a26094199c880f9a81"
       }
     },
     {

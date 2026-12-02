@@ -2770,13 +2770,14 @@ html&gt;body{padding:0}&lt;/style&gt;
   const DIVIDER_ENABLED=false; // Keep the implementation, temporarily hide the feature.
   function islandPage() {
     const labels=settings.compact?[&#x27;Сверху&#x27;,&#x27;Посередине&#x27;,&#x27;Снизу&#x27;]:[&#x27;Сверху по центру&#x27;,&#x27;Снизу по центру&#x27;,&#x27;Сверху на границе&#x27;,&#x27;Снизу на границе&#x27;,&#x27;Свободно&#x27;];
-    return segments(&#x27;compact&#x27;,&#x27;Расположение островка&#x27;,[&#x27;Плавающий&#x27;,&#x27;На разделителе&#x27;],Number(settings.compact))+toggle(&#x27;По умолчанию свёрнут&#x27;,&#x27;collapsed&#x27;)+
+    return card(&#x27;Расположение&#x27;,segments(&#x27;compact&#x27;,&#x27;Расположение островка&#x27;,[&#x27;Плавающий&#x27;,&#x27;На разделителе&#x27;],Number(settings.compact))+
       segments(settings.compact?&#x27;compactPosition&#x27;:&#x27;position&#x27;,&#x27;Положение островка&#x27;,labels,settings.compact?settings.compactPosition:settings.position)+
-      &#x27;&lt;small&gt;&#x27;+esc(settings.compact?&#x27;Островок следует за стыком приложений.&#x27;:&#x27;В режиме «Свободно» перемещай островок внутри схемы.&#x27;)+&#x27;&lt;/small&gt;&#x27;+
-      segments(&#x27;previewWindows&#x27;,&#x27;Окна в превью&#x27;,[&#x27;2 окна&#x27;,&#x27;3 окна&#x27;],islandPreviewPreset().third?1:0)+&#x27;&lt;div data-island-diagram&gt;&#x27;+islandDiagram()+&#x27;&lt;/div&gt;&#x27;+
-      range(&#x27;opacity&#x27;,&#x27;Прозрачность фона островка&#x27;,0,100,10,settings.opacity,&#x27;%&#x27;)+
-      range(&#x27;size&#x27;,&#x27;Размер кнопок&#x27;,36,56,1,settings.size,&#x27; dp&#x27;)+
-      range(&#x27;gap&#x27;,&#x27;Расстояние между кнопками&#x27;,0,16,1,settings.gap,&#x27; dp&#x27;)+
+      &#x27;&lt;small&gt;&#x27;+esc(settings.compact?&#x27;Островок следует за стыком приложений.&#x27;:&#x27;В режиме «Свободно» перемещай островок внутри схемы.&#x27;)+&#x27;&lt;/small&gt;&#x27;)+
+      card(&#x27;Предпросмотр&#x27;,segments(&#x27;previewWindows&#x27;,&#x27;Окна в превью&#x27;,[&#x27;2 окна&#x27;,&#x27;3 окна&#x27;],islandPreviewPreset().third?1:0)+&#x27;&lt;div data-island-diagram&gt;&#x27;+islandDiagram()+&#x27;&lt;/div&gt;&#x27;)+
+      card(&#x27;Внешний вид&#x27;,toggle(&#x27;По умолчанию свёрнут&#x27;,&#x27;collapsed&#x27;)+
+        range(&#x27;opacity&#x27;,&#x27;Прозрачность фона островка&#x27;,0,100,10,settings.opacity,&#x27;%&#x27;)+
+        range(&#x27;size&#x27;,&#x27;Размер кнопок&#x27;,36,56,1,settings.size,&#x27; dp&#x27;)+
+        range(&#x27;gap&#x27;,&#x27;Расстояние между кнопками&#x27;,0,16,1,settings.gap,&#x27; dp&#x27;))+
       card(&#x27;Отображать кнопки&#x27;,[...extraIslandControls,...islandControls].map(([id,mark,title])=&gt;toggle((mark?mark+&#x27;  &#x27;:&#x27;&#x27;)+title,&#x27;control:&#x27;+id,settings.controls[id]!==false)).join(&#x27;&#x27;))+
       (DIVIDER_ENABLED?card(&#x27;Разделитель&#x27;,toggle(&#x27;Скрыть разделитель&#x27;,&#x27;dividerHidden&#x27;)+range(&#x27;dividerWidth&#x27;,&#x27;Ширина разделителя&#x27;,8,96,1,settings.dividerWidth,&#x27; dp&#x27;)+
         &#x27;&lt;div class=&quot;gs-actions&quot; role=&quot;group&quot; aria-label=&quot;Цвет разделителя&quot;&gt;&#x27;+colorOptions.map(([color,name])=&gt;
@@ -2801,9 +2802,10 @@ html&gt;body{padding:0}&lt;/style&gt;
         (settings.floatingReturn?heading(sizeTitle)+segments(&#x27;floatingReturnSize&#x27;,sizeTitle,
           [&#x27;Малый&#x27;,&#x27;Средний&#x27;,&#x27;Большой&#x27;],settings.floatingReturnSize):&#x27;&#x27;))+
       card(&#x27;Свайп «Назад»&#x27;,toggle(&#x27;Закрывать разделение и выходить из GalaxySplit&#x27;,&#x27;backCloses&#x27;))+
-      card(&#x27;Оптимизация батареи&#x27;,&#x27;&lt;p&gt;&#x27;+esc(settings.batteryExempt?&#x27;GalaxySplit добавлен в исключения Android&#x27;:&#x27;Оптимизация для GalaxySplit включена&#x27;)+&#x27;&lt;/p&gt;&#x27;+
-        tile(settings.batteryExempt?&#x27;Настройки Android&#x27;:&#x27;Отключить оптимизацию&#x27;,&#x27;battery&#x27;,glyph(&#x27;power&#x27;)))+
-      card(&#x27;Уведомления&#x27;,toggle(&#x27;Постоянное уведомление&#x27;,&#x27;notification&#x27;)+
+      card(&#x27;Фоновая работа&#x27;,heading(&#x27;Оптимизация батареи&#x27;)+
+        &#x27;&lt;p&gt;&#x27;+esc(settings.batteryExempt?&#x27;GalaxySplit добавлен в исключения Android&#x27;:&#x27;Оптимизация для GalaxySplit включена&#x27;)+&#x27;&lt;/p&gt;&#x27;+
+        tile(settings.batteryExempt?&#x27;Настройки Android&#x27;:&#x27;Отключить оптимизацию&#x27;,&#x27;battery&#x27;,glyph(&#x27;power&#x27;))+
+        toggle(&#x27;Постоянное уведомление&#x27;,&#x27;notification&#x27;)+
         &#x27;&lt;small&gt;Помогает GalaxySplit оставаться в памяти, пока сплит свёрнут.&lt;/small&gt;&#x27;);
   }
   const publicHistory=[
