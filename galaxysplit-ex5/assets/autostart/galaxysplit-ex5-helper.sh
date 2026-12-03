@@ -5,7 +5,7 @@ PATH=/system/bin
 export PATH
 package=ru.galaxysplit.ex5test
 tag=GalaxySplitEx5Init
-trusted_apks='059651fc501cafdfd0678358a497826cee21c77016702fd69c566e64bf707893 aa499de596a0deab1f2d04cf5727e05586e4a2f2a6404ffbf6ed8a7c4da24340 af38ff2aaf29705b6012b7b034daca171b58d00dcb8de6128443020846dde4c1'
+trusted_apks='ec3ba20f41dc04f341bb44860fd6658fd45de05576864a4b782fad9de2d5e17f 059651fc501cafdfd0678358a497826cee21c77016702fd69c566e64bf707893 aa499de596a0deab1f2d04cf5727e05586e4a2f2a6404ffbf6ed8a7c4da24340 af38ff2aaf29705b6012b7b034daca171b58d00dcb8de6128443020846dde4c1'
 if [ "$(id -u)" != 0 ] || [ "$(getprop ro.build.version.sdk)" != 30 ] ||
    [ "$(getprop ro.build.product)" != antora1000_p145_eu ]; then exit 1; fi
 

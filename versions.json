@@ -31,6 +31,20 @@
       ],
       "telegramUrl": "https://t.me/GalaxyAppsRU",
       "storeUrl": null
+    },
+    "ru.galaxysplit.ex5test": {
+      "name": "GalaxySplit EX5 EM-i",
+      "published": true,
+      "versionCode": 1074,
+      "versionName": "1.73",
+      "changes": [
+        "«К сплиту» возвращает сохранённые окна из фона, поддерживает три размера и перетаскивание.",
+        "«Последний запуск» повторяет фактическую раскладку.",
+        "Обновлены карточки пресетов, настройки запуска и островка.",
+        "В «О программе» появилась история релизов, а при первом запуске открывается «Что нового»."
+      ],
+      "telegramUrl": "https://t.me/GalaxyAppsRU",
+      "storeUrl": "https://backer13.github.io/GalaxyApps-updates/galaxysplit-ex5/"
     }
   }
 }
