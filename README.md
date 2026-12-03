@@ -39,7 +39,7 @@
 
 - **[Открыть GalaxyBar](https://backer13.github.io/GalaxyApps-updates/galaxybar/)**
 - **[Открыть GalaxySplit](https://backer13.github.io/GalaxyApps-updates/galaxysplit/)**
-- **[Открыть GalaxyWalls](https://backer13.github.io/GalaxyApps-updates/galaxywalls/)**
+- **[Открыть GalaxyWalls](https://backer13.github.io/GalaxyApps-updates/galaxywalls/)** · [Релиз 0.5](https://github.com/backer13/GalaxyApps-updates/releases/tag/galaxywalls-v0.5)
 
 Макеты могут показывать функции, которые ещё готовятся к выпуску.
 
@@ -49,7 +49,7 @@
 
 ## APK и новые версии
 
-Публичные релизы, APK и основные изменения публикуются в **[Telegram — @GalaxyAppsRU](https://t.me/GalaxyAppsRU)**. Приложения также можно найти в SnickPro Store.
+APK и описания версий доступны в [GitHub Releases](https://github.com/backer13/GalaxyApps-updates/releases) и в [онлайн-установщике](https://backer13.github.io/GalaxyApps-updates/installer/). Обсуждение приложений ведётся в **[Telegram — @GalaxyAppsRU](https://t.me/GalaxyAppsRU)**. Приложения также можно найти в SnickPro Store.
 
 Приложения бесплатные. Пожертвования добровольные и не влияют на доступ к функциям. Идеи и обратная связь приветствуются.
 

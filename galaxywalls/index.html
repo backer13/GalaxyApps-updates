@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>GalaxyWalls 0.4.0</title>
+<title>GalaxyWalls 0.5</title>
 <style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
 
 <style>
@@ -18,14 +18,14 @@ body{padding:0}
 </script>
 </head>
 <body>
-<iframe id="codex-visualization" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" title="GalaxyWalls 0.4.0" data-srcdoc="&lt;!doctype html&gt;
+<iframe id="codex-visualization" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" title="GalaxyWalls 0.5" data-srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
 &lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
 &lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
-&lt;title&gt;GalaxyWalls 0.4.0&lt;/title&gt;
+&lt;title&gt;GalaxyWalls 0.5&lt;/title&gt;
 &lt;style&gt;:root {
   color-scheme: light dark;
   background-color: var(
@@ -1904,7 +1904,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     &lt;header class=&quot;gw-top&quot;&gt;
       &lt;div class=&quot;gw-brand&quot;&gt;
         &lt;span class=&quot;gw-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;img src=&quot;data:image/png;base64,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&quot; alt=&quot;&quot;&gt;&lt;/span&gt;
-        &lt;div&gt;&lt;h1&gt;GalaxyWalls&lt;/h1&gt;&lt;p class=&quot;gw-muted&quot; id=&quot;gw-context&quot;&gt;v0.4.0 · Онлайн-каталоги обоев&lt;/p&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;h1&gt;GalaxyWalls&lt;/h1&gt;&lt;p class=&quot;gw-muted&quot; id=&quot;gw-context&quot;&gt;v0.5 · Онлайн-каталоги обоев&lt;/p&gt;&lt;/div&gt;
       &lt;/div&gt;
       &lt;div class=&quot;gw-top-actions&quot;&gt;
         &lt;nav class=&quot;gw-library-nav&quot; aria-label=&quot;Разделы&quot;&gt;
@@ -1962,7 +1962,7 @@ html&gt;body{padding:0}&lt;/style&gt;
             &lt;section class=&quot;gw-panel&quot; aria-label=&quot;Версия и совместимость&quot;&gt;
               &lt;div class=&quot;gw-brand&quot;&gt;
                 &lt;span class=&quot;gw-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;img id=&quot;gw-about-icon&quot; alt=&quot;&quot;&gt;&lt;/span&gt;
-                &lt;div&gt;&lt;h2&gt;GalaxyWalls&lt;/h2&gt;&lt;p class=&quot;gw-muted&quot;&gt;Версия 0.4.0&lt;/p&gt;&lt;/div&gt;
+                &lt;div&gt;&lt;h2&gt;GalaxyWalls&lt;/h2&gt;&lt;p class=&quot;gw-muted&quot;&gt;Версия 0.5&lt;/p&gt;&lt;/div&gt;
               &lt;/div&gt;
               &lt;p&gt;Каталоги обоев, предпросмотр и установка фона на рабочий стол ГУ.&lt;/p&gt;
               &lt;p class=&quot;gw-muted&quot;&gt;Android 9 и новее. Основная модель для проверки — Geely Galaxy Starship 7 до рестайлинга (P145 / IHU039G).&lt;/p&gt;
@@ -1971,6 +1971,15 @@ html&gt;body{padding:0}&lt;/style&gt;
             &lt;section class=&quot;gw-panel&quot; aria-labelledby=&quot;gw-history-title&quot;&gt;
               &lt;h2 id=&quot;gw-history-title&quot;&gt;История версий&lt;/h2&gt;
               &lt;details open&gt;
+                &lt;summary class=&quot;cursor-interaction&quot;&gt;0.5 · Что нового&lt;/summary&gt;
+                &lt;ul&gt;
+                  &lt;li&gt;При возврате из карточки сохраняется прокрутка. В конце списка следующая страница загружается автоматически.&lt;/li&gt;
+                  &lt;li&gt;Предпросмотр, JPEG и фон GalaxyWalls используют общий способ кадрирования.&lt;/li&gt;
+                  &lt;li&gt;В окне штатных обоев можно открыть распознанный сервис прошивки и скопировать диагностику.&lt;/li&gt;
+                  &lt;li&gt;Кнопки предпросмотра выровнены по центру. Меню удаления оформлено в стиле приложения.&lt;/li&gt;
+                &lt;/ul&gt;
+              &lt;/details&gt;
+              &lt;details&gt;
                 &lt;summary class=&quot;cursor-interaction&quot;&gt;0.4.0 · Первый стабильный выпуск&lt;/summary&gt;
                 &lt;ul&gt;
                   &lt;li&gt;Раздел «О программе» со ссылками на автора, установщик и макет.&lt;/li&gt;
@@ -2148,6 +2157,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
   #galaxy-walls-prototype .gw-app-window {
     overflow: auto;
+    overflow-anchor: none;
     overscroll-behavior-y: contain;
     scrollbar-width: thin;
     scrollbar-color: var(--gw-border) transparent;
@@ -2423,6 +2433,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   let swipeStart = null;
   const pageSize = 12;
   let visibleLimit = pageSize;
+  let catalogScrollTop = 0;
   let lastSavedState = &#x27;&#x27;;
   let catalogPull = null;
   let refreshing = false;
@@ -2430,11 +2441,12 @@ html&gt;body{padding:0}&lt;/style&gt;
   const refreshDistance = 70;
 
   function setScreen(name) {
+    if (screen === &#x27;catalog&#x27; &amp;&amp; name !== &#x27;catalog&#x27;) catalogScrollTop = appWindow.scrollTop;
     screen = name;
     root.dataset.screen = name;
     for (const section of screens) section.hidden = section.dataset.screen !== screen;
     qs(&#x27;.gw-library-nav&#x27;).hidden = screen !== &#x27;catalog&#x27;;
-    appWindow.scrollTop = 0;
+    appWindow.scrollTop = name === &#x27;catalog&#x27; ? catalogScrollTop : 0;
   }
 
   function setStage(name, text) {
@@ -2509,8 +2521,8 @@ html&gt;body{padding:0}&lt;/style&gt;
     for (const navigation of collections) navigation.setAttribute(&#x27;aria-pressed&#x27;, String(navigation.dataset.collection === collection));
     for (const button of sourceButtons) button.setAttribute(&#x27;aria-pressed&#x27;, String(button.dataset.provider === provider));
     qs(&#x27;#gw-context&#x27;).textContent = showDownloads
-      ? &#x27;v0.4.0 · Downloads/GalaxyWalls · без интернета&#x27;
-      : &#x27;v0.4.0 · Онлайн-каталоги обоев&#x27;;
+      ? &#x27;v0.5 · Downloads/GalaxyWalls · без интернета&#x27;
+      : &#x27;v0.5 · Онлайн-каталоги обоев&#x27;;
     qs(&#x27;#gw-back-label&#x27;).textContent = showDownloads ? &#x27;Скачанное&#x27; : &#x27;Каталог&#x27;;
     qs(&#x27;#gw-about-back&#x27;).textContent = showDownloads ? &#x27;Скачанное&#x27; : &#x27;Каталог&#x27;;
     const group = option(provider);
@@ -2765,11 +2777,13 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
 
   const actions = {
-    more: () =&gt; {
+    more: (focusNew = true) =&gt; {
       const previousCount = grid.children.length;
+      const previousScroll = appWindow.scrollTop;
       visibleLimit += pageSize;
       renderCatalog();
-      grid.children[previousCount]?.focus();
+      appWindow.scrollTop = previousScroll;
+      if (focusNew) grid.children[previousCount]?.focus();
     },
     catalog: () =&gt; {
       renderCatalog();
@@ -2815,6 +2829,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     const control = event.target.closest(&#x27;button&#x27;);
     if (!control || !root.contains(control)) return;
     if (control.dataset.collection) {
+      if (collection !== control.dataset.collection) catalogScrollTop = 0;
       collection = control.dataset.collection;
       renderCatalog();
       setScreen(&#x27;catalog&#x27;);
@@ -2822,6 +2837,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       provider = control.dataset.provider;
       visibleLimit = pageSize;
       renderCatalog();
+      appWindow.scrollTop = 0;
     } else if (control.dataset.photo) {
       const photo = photosByKey.get(control.dataset.photo);
       if (photo) selectPhoto(photo);
@@ -2832,7 +2848,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       if (screen === &#x27;catalog&#x27;) {
         const selectedKey = selected ? photoKey(selected) : null;
         const tile = Array.from(grid.children).find(item =&gt; item.dataset.photo === selectedKey);
-        (tile ?? qs(&#x27;[data-collection][aria-pressed=&quot;true&quot;]&#x27;)).focus();
+        (tile ?? qs(&#x27;[data-collection][aria-pressed=&quot;true&quot;]&#x27;)).focus({preventScroll: true});
       } else if (screen === &#x27;home&#x27;) {
         qs(&#x27;[data-screen=&quot;home&quot;] [data-action=&quot;back&quot;]&#x27;).focus();
       } else if (screen === &#x27;gallery&#x27;) {
@@ -2852,6 +2868,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     selections[provider] = picker.value;
     visibleLimit = pageSize;
     renderCatalog();
+    appWindow.scrollTop = 0;
     saveState();
   });
   themePicker.addEventListener(&#x27;change&#x27;, () =&gt; {
@@ -2877,6 +2894,13 @@ html&gt;body{padding:0}&lt;/style&gt;
     saveState();
   });
   search.addEventListener(&#x27;input&#x27;, renderCatalog);
+  appWindow.addEventListener(&#x27;scroll&#x27;, () =&gt; {
+    if (screen === &#x27;catalog&#x27; &amp;&amp; collection === &#x27;catalog&#x27; &amp;&amp; !qs(&#x27;[data-action=&quot;more&quot;]&#x27;).hidden
+        &amp;&amp; appWindow.scrollTop &gt; 0 &amp;&amp; appWindow.scrollTop + appWindow.clientHeight &gt;= appWindow.scrollHeight - 2) {
+      actions.more(false);
+      saveState();
+    }
+  }, {passive: true});
   appWindow.addEventListener(&#x27;touchstart&#x27;, event =&gt; {
     if (event.touches.length !== 1) {
       finishCatalogPull(true);

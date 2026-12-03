@@ -59,24 +59,16 @@
       "name": "GalaxyWalls",
       "author": "Den Topchiev",
       "description": "Онлайн-каталоги обоев, предпросмотр под экран ГУ и раздел «Скачанное».",
-      "file": "assets/apps/GalaxyWalls-0.4.0-About-Refresh.apk",
+      "file": "assets/apps/GalaxyWalls-0.5-Catalog-Scroll.apk",
       "icon": "assets/icons/galaxywalls.png",
       "package": "ru.galaxywallpapers",
-      "version": "0.4.0",
-      "versionCode": 13,
+      "version": "0.5",
+      "versionCode": 18,
       "minSdk": 28,
-      "bytes": 345719,
-      "sha256": "34e78c0ae9d56972a0b41b25150df57d9f3384aaba09a44a9234b4fc52383ebd",
+      "bytes": 362159,
+      "sha256": "f9f41e8af8125726d520c5b13171e62d31b5a564f9ed676bcb80ce29800b5eb5",
       "demoUrl": "https://backer13.github.io/GalaxyApps-updates/galaxywalls/",
-      "authorUrl": "https://t.me/Den_Topchiev",
-      "beta": {
-        "file": "assets/apps/GalaxyWalls-0.4.4-Beta.apk",
-        "version": "0.4.4",
-        "versionCode": 17,
-        "minSdk": 28,
-        "bytes": 362159,
-        "sha256": "719f9da91c5ebf2d712aa855a23f1ff5faba2e3443525917e0eee59018b84684"
-      }
+      "authorUrl": "https://t.me/Den_Topchiev"
     },
     {
       "id": "geelysound",
