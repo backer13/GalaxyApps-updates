@@ -5,19 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>GalaxyWalls 0.3.9 beta — интерактивный макет</title>
+<title>GalaxyWalls 0.3.9 beta</title>
 <style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
 
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#11171d}
+body{padding:0}
+#codex-visualization{position:absolute;top:50%;left:50%;margin:0;border:0;width:1280px;height:720px!important;transform-origin:center;transform:translate(-50%,-50%) scale(var(--gu-scale,1))}
+</style>
+<script>
+(()=>{const fit=()=>{document.documentElement.style.setProperty('--gu-scale',Math.min(document.documentElement.clientWidth/1280,document.documentElement.clientHeight/720))};addEventListener('resize',fit);fit()})();
+</script>
 </head>
 <body>
-<iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Galaxy Walls 039" data-srcdoc="&lt;!doctype html&gt;
+<iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="GalaxyWalls 0.3.9 beta" data-srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
 &lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
 &lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
-&lt;title&gt;Galaxy Walls 039&lt;/title&gt;
+&lt;title&gt;GalaxyWalls 0.3.9 beta&lt;/title&gt;
 &lt;style&gt;:root {
   color-scheme: light dark;
   background-color: var(
@@ -1891,6 +1899,8 @@ html&gt;body{padding:0}&lt;/style&gt;
 &lt;/script&gt;
 &lt;div id=&quot;galaxy-walls-prototype&quot; aria-label=&quot;Интерактивный макет GalaxyWalls&quot;&gt;
   &lt;div class=&quot;gw-shell&quot;&gt;
+    &lt;div class=&quot;gw-gu-strip gw-gu-top&quot; aria-hidden=&quot;true&quot;&gt;&lt;img alt=&quot;&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;gw-app-window&quot;&gt;
     &lt;header class=&quot;gw-top&quot;&gt;
       &lt;div class=&quot;gw-brand&quot;&gt;
         &lt;span class=&quot;gw-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;img src=&quot;data:image/png;base64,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&quot; alt=&quot;&quot;&gt;&lt;/span&gt;
@@ -2021,12 +2031,16 @@ html&gt;body{padding:0}&lt;/style&gt;
         &lt;/figure&gt;
       &lt;/section&gt;
     &lt;/main&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;gw-gu-strip gw-gu-dock&quot; aria-hidden=&quot;true&quot;&gt;&lt;img alt=&quot;&quot;&gt;&lt;/div&gt;
   &lt;/div&gt;
   &lt;dialog id=&quot;gw-fullscreen&quot; aria-label=&quot;Полноэкранный предпросмотр&quot;&gt;
     &lt;button class=&quot;gw-frame gw-preview-trigger cursor-interaction&quot; type=&quot;button&quot; data-action=&quot;close-fullscreen&quot; aria-label=&quot;Закрыть касанием изображения&quot;&gt;
       &lt;img id=&quot;gw-full-image&quot; alt=&quot;&quot;&gt;
       &lt;img class=&quot;gw-desktop-overlay&quot; id=&quot;gw-full-overlay&quot; alt=&quot;&quot;&gt;
     &lt;/button&gt;
+    &lt;div class=&quot;gw-gu-strip gw-gu-top&quot; aria-hidden=&quot;true&quot;&gt;&lt;img alt=&quot;&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;gw-gu-strip gw-gu-dock&quot; aria-hidden=&quot;true&quot;&gt;&lt;img alt=&quot;&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;gw-full-controls&quot;&gt;
       &lt;label class=&quot;gw-desktop-toggle cursor-interaction&quot;&gt;&lt;input id=&quot;gw-full-toggle&quot; type=&quot;checkbox&quot; checked aria-controls=&quot;gw-full-overlay&quot;&gt;Интерфейс ГУ&lt;/label&gt;
       &lt;button class=&quot;gw-button cursor-interaction&quot; type=&quot;button&quot; data-action=&quot;close-fullscreen&quot;&gt;Закрыть&lt;/button&gt;
@@ -2072,13 +2086,46 @@ html&gt;body{padding:0}&lt;/style&gt;
   #galaxy-walls-prototype .gw-shell {
     container-type: inline-size;
     background: var(--gw-bg);
-    border: 1px solid var(--gw-border);
-    border-radius: 18px;
+    height: 720px;
+    display: grid;
+    grid-template-rows: 46px minmax(0, 1fr) 75px;
+    overflow: hidden;
+  }
+  #galaxy-walls-prototype .gw-app-window {
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gw-border) transparent;
+  }
+  #galaxy-walls-prototype .gw-gu-strip {
+    position: relative; overflow: hidden; width: 100%; pointer-events: none;
+  }
+  #galaxy-walls-prototype .gw-gu-strip img {
+    position: absolute; left: 0; width: 100%; max-width: none; height: auto; display: block;
+  }
+  #galaxy-walls-prototype .gw-gu-top img { top: 0; }
+  #galaxy-walls-prototype .gw-gu-dock { background: #22272d; }
+  #galaxy-walls-prototype .gw-gu-dock img { bottom: 0; }
+  #galaxy-walls-prototype[data-screen=&quot;home&quot;] .gw-shell { position: relative; }
+  #galaxy-walls-prototype[data-screen=&quot;home&quot;] .gw-app-window { overflow: visible; }
+  #galaxy-walls-prototype[data-screen=&quot;home&quot;] .gw-gu-strip { z-index: 1; }
+  #galaxy-walls-prototype [data-screen=&quot;home&quot;] .gw-desktop {
+    position: absolute; inset: 0; border-radius: 0;
+  }
+  #galaxy-walls-prototype [data-screen=&quot;home&quot;] .gw-view-toolbar {
+    position: absolute; z-index: 2; right: 24px; bottom: 185px; margin: 0;
+  }
+  #galaxy-walls-prototype [data-screen=&quot;home&quot;] .gw-view-toolbar .gw-view-title h2 {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  #galaxy-walls-prototype #gw-home-credit {
+    position: absolute; z-index: 1; left: 24px; bottom: 80px; color: white; text-shadow: 0 1px 3px black;
+  }
+  #galaxy-walls-prototype :is(#gw-home-overlay, #gw-full-overlay) {
+    clip-path: inset(6.39% 0 10.42%);
   }
   #galaxy-walls-prototype .gw-top {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-    min-height: 64px; padding: 10px clamp(13px, 2.4cqw, 25px);
-    padding-right: max(96px, 2.4cqw); border-bottom: 1px solid var(--gw-border);
+    min-height: 58px; padding: 8px 14px 0;
   }
   #galaxy-walls-prototype .gw-brand {
     display: inline-flex; gap: 9px; align-items: center;
@@ -2091,7 +2138,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   #galaxy-walls-prototype .gw-mark img { width: 100%; height: 100%; border-radius: inherit; }
   #galaxy-walls-prototype .gw-brand p { font-size: 12px; font-weight: 400; letter-spacing: 0; }
   #galaxy-walls-prototype .gw-top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
-  #galaxy-walls-prototype main { padding: clamp(13px, 2.4cqw, 25px); }
+  #galaxy-walls-prototype main { padding: 10px 14px 18px; }
   #galaxy-walls-prototype .gw-toolbar {
     display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 20px; flex-wrap: wrap;
     margin-bottom: 17px;
@@ -2186,10 +2233,20 @@ html&gt;body{padding:0}&lt;/style&gt;
   #galaxy-walls-prototype dialog { padding: 0; border: 0; color: var(--gw-text); background: transparent; }
   #galaxy-walls-prototype dialog::backdrop { background: #030609eb; }
   #galaxy-walls-prototype #gw-fullscreen {
-    width: min(96vw, 155dvh); max-width: none; max-height: 96dvh; overflow: auto;
+    width: 100vw; height: 100dvh; max-width: none; max-height: none; overflow: hidden;
+    background: #030609;
   }
+  #galaxy-walls-prototype #gw-fullscreen .gw-frame {
+    height: 100%; border-radius: 0; aspect-ratio: auto;
+  }
+  #galaxy-walls-prototype #gw-fullscreen .gw-gu-strip {
+    position: absolute; left: 0;
+  }
+  #galaxy-walls-prototype #gw-fullscreen .gw-gu-top { top: 0; height: 6.39%; }
+  #galaxy-walls-prototype #gw-fullscreen .gw-gu-dock { bottom: 0; height: 10.42%; }
   #galaxy-walls-prototype .gw-full-controls {
-    display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 8px;
+    position: absolute; right: 16px; bottom: calc(10.42% + 16px);
+    display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px;
   }
   #galaxy-walls-prototype .gw-full-controls :is(.gw-button, .gw-desktop-toggle) {
     min-height: 56px; padding: 8px 16px; border-radius: 8px; font-size: 16px;
@@ -2295,6 +2352,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     root.dataset.screen = name;
     for (const section of screens) section.hidden = section.dataset.screen !== screen;
     qs(&#x27;.gw-library-nav&#x27;).hidden = screen !== &#x27;catalog&#x27;;
+    qs(&#x27;.gw-app-window&#x27;).scrollTop = 0;
   }
 
   function setStage(name, text) {
@@ -2688,6 +2746,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   });
   qs(&#x27;#gw-home-overlay&#x27;).src = desktopOverlay.src;
   fullOverlay.src = desktopOverlay.src;
+  for (const strip of root.querySelectorAll(&#x27;.gw-gu-strip img&#x27;)) strip.src = desktopOverlay.src;
   setTheme(&#x27;dark&#x27;);
   let initialState = globalThis.openai?.widgetState;
   if (!initialState) {
