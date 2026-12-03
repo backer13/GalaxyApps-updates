@@ -1,6 +1,6 @@
 # GalaxySplit EX5 EM-i 1.73
 
-[Онлайн-установщик](https://backer13.github.io/GalaxyApps-updates/galaxysplit-ex5/) · [Интерактивный макет](https://backer13.github.io/GalaxyApps-updates/galaxysplit-ex5/mockup.html) · [Скачать APK](https://backer13.github.io/GalaxyApps-updates/galaxysplit-ex5/assets/GalaxySplit-EX5-1.73-Autostart.apk) · [Комплект для Windows](https://backer13.github.io/GalaxyApps-updates/galaxysplit-ex5/downloads/GalaxySplit-EX5-1.73-Autostart-Kit.zip)
+[Онлайн-установщик](https://backer13.github.io/GalaxyApps-updates/galaxysplit-ex5/) · [Интерактивный макет](https://backer13.github.io/GalaxyApps-updates/galaxysplit-ex5/mockup.html) · [Скачать APK](https://backer13.github.io/GalaxyApps-updates/galaxysplit-ex5/assets/GalaxySplit-EX5-1.73-Autostart.apk) · [Комплект для Windows](https://backer13.github.io/GalaxyApps-updates/galaxysplit-ex5/downloads/GalaxySplit-EX5-1.73-Autostart-Kit.zip?v=1.73-2)
 
 Версия для Android 11 обновляется поверх наших 0.05, 0.04 и 0.03 с сохранением пресетов. Для перехода со сторонней 0.0.4 сначала экспортируйте пресеты и удалите её вручную. Установщик сохраняет установленные приложения.
 
@@ -19,7 +19,9 @@
 проверенной прошивке продукта antora1000_p145_eu / Android 11. Добавляются только
 два проверяемых файла службы; неизвестные файлы по этим путям не заменяются.
 Root и overlay не создаются, SELinux и проверка подписей не отключаются.
-После первой настройки перезагрузите ГУ. Если постоянный режим недоступен,
+Помощник запускается сразу. Перезагружать ГУ после установки не нужно.
+При следующей перезагрузке помощник запустится автоматически без ПК.
+Если постоянный режим недоступен,
 снимите флажок на сайте либо используйте start-temporary.cmd из комплекта.
 
 Для обновлений используйте соответствующий новый установщик: он обновляет
