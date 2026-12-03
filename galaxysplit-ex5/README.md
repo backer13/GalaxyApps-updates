@@ -1,6 +1,6 @@
 # GalaxySplit EX5 EM-i 1.73
 
-[Онлайн-установщик](https://backer13.github.io/GalaxyApps-updates/galaxysplit-ex5/) · [Интерактивный макет](https://backer13.github.io/GalaxyApps-updates/galaxysplit-ex5/mockup.html) · [Скачать APK](https://backer13.github.io/GalaxyApps-updates/galaxysplit-ex5/assets/GalaxySplit-EX5-1.73-Autostart.apk) · [Комплект для Windows](https://backer13.github.io/GalaxyApps-updates/galaxysplit-ex5/downloads/GalaxySplit-EX5-1.73-Autostart-Kit.zip?v=1.73-2)
+[Онлайн-установщик](https://backer13.github.io/GalaxyApps-updates/galaxysplit-ex5/) · [Интерактивный макет](https://backer13.github.io/GalaxyApps-updates/galaxysplit/) · [Скачать APK](https://backer13.github.io/GalaxyApps-updates/galaxysplit-ex5/assets/GalaxySplit-EX5-1.73-Autostart.apk) · [Комплект для Windows](https://backer13.github.io/GalaxyApps-updates/galaxysplit-ex5/downloads/GalaxySplit-EX5-1.73-Autostart-Kit.zip?v=1.73-2)
 
 Версия для Android 11 обновляется поверх наших 0.05, 0.04 и 0.03 с сохранением пресетов. Для перехода со сторонней 0.0.4 сначала экспортируйте пресеты и удалите её вручную. Установщик сохраняет установленные приложения.
 
