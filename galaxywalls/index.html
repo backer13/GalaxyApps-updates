@@ -2032,6 +2032,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       &lt;/section&gt;
     &lt;/main&gt;
     &lt;/div&gt;
+    &lt;div class=&quot;gw-refresh-indicator&quot; role=&quot;status&quot; aria-atomic=&quot;true&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;gw-gu-strip gw-gu-dock&quot; aria-hidden=&quot;true&quot;&gt;&lt;img alt=&quot;&quot;&gt;&lt;/div&gt;
   &lt;/div&gt;
   &lt;dialog id=&quot;gw-fullscreen&quot; aria-label=&quot;Полноэкранный предпросмотр&quot;&gt;
@@ -2050,7 +2051,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     &lt;div class=&quot;gw-panel&quot;&gt;
       &lt;h2 id=&quot;gw-remove-title&quot;&gt;Удалить из скачанного?&lt;/h2&gt;
       &lt;button class=&quot;gw-button gw-primary cursor-interaction&quot; type=&quot;button&quot; data-action=&quot;remove-confirm&quot;&gt;Удалить&lt;/button&gt;
-      &lt;form method=&quot;dialog&quot;&gt;&lt;button class=&quot;gw-button cursor-interaction&quot;&gt;Отмена&lt;/button&gt;&lt;/form&gt;
+      &lt;button class=&quot;gw-button cursor-interaction&quot; type=&quot;button&quot; data-action=&quot;remove-cancel&quot; autofocus&gt;Отмена&lt;/button&gt;
     &lt;/div&gt;
   &lt;/dialog&gt;
 &lt;/div&gt;
@@ -2084,6 +2085,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   #galaxy-walls-prototype button, #galaxy-walls-prototype select { color: inherit; font: inherit; }
   #galaxy-walls-prototype :is(button, a, select):focus-visible { outline: 2px solid var(--gw-accent); outline-offset: 3px; }
   #galaxy-walls-prototype .gw-shell {
+    position: relative;
     container-type: inline-size;
     background: var(--gw-bg);
     height: 720px;
@@ -2093,6 +2095,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
   #galaxy-walls-prototype .gw-app-window {
     overflow: auto;
+    overscroll-behavior-y: contain;
     scrollbar-width: thin;
     scrollbar-color: var(--gw-border) transparent;
   }
@@ -2105,7 +2108,6 @@ html&gt;body{padding:0}&lt;/style&gt;
   #galaxy-walls-prototype .gw-gu-top img { top: 0; }
   #galaxy-walls-prototype .gw-gu-dock { background: #22272d; }
   #galaxy-walls-prototype .gw-gu-dock img { bottom: 0; }
-  #galaxy-walls-prototype[data-screen=&quot;home&quot;] .gw-shell { position: relative; }
   #galaxy-walls-prototype[data-screen=&quot;home&quot;] .gw-app-window { overflow: visible; }
   #galaxy-walls-prototype[data-screen=&quot;home&quot;] .gw-gu-strip { z-index: 1; }
   #galaxy-walls-prototype [data-screen=&quot;home&quot;] .gw-desktop {
@@ -2231,7 +2233,15 @@ html&gt;body{padding:0}&lt;/style&gt;
     border: 1px solid var(--gw-border); border-radius: 8px; padding: 8px 12px;
   }
   #galaxy-walls-prototype dialog { padding: 0; border: 0; color: var(--gw-text); background: transparent; }
+  #galaxy-walls-prototype #gw-remove-dialog button { min-height: 48px; }
   #galaxy-walls-prototype dialog::backdrop { background: #030609eb; }
+  #galaxy-walls-prototype .gw-refresh-indicator {
+    position: absolute; z-index: 3; top: 54px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 12px;
+    border: 1px solid var(--gw-border); border-radius: 20px; background: var(--gw-panel);
+    pointer-events: none;
+  }
+  #galaxy-walls-prototype .gw-refresh-indicator:empty { opacity: 0; }
   #galaxy-walls-prototype #gw-fullscreen {
     width: 100vw; height: 100dvh; max-width: none; max-height: none; overflow: hidden;
     background: #030609;
@@ -2313,6 +2323,9 @@ html&gt;body{padding:0}&lt;/style&gt;
     galaxy: { name: &#x27;GalaxyWalls&#x27;, options: {} }
   };
   const picker = qs(&#x27;#gw-selection&#x27;);
+  const appWindow = qs(&#x27;.gw-app-window&#x27;);
+  const refreshIndicator = qs(&#x27;.gw-refresh-indicator&#x27;);
+  const removeDialog = qs(&#x27;#gw-remove-dialog&#x27;);
   const numbers = new Intl.NumberFormat(&#x27;ru-RU&#x27;);
   const russianPlural = new Intl.PluralRules(&#x27;ru-RU&#x27;);
   const downloadLabels = { one: &#x27;скачивание&#x27;, few: &#x27;скачивания&#x27;, many: &#x27;скачиваний&#x27;, other: &#x27;скачивания&#x27; };
@@ -2346,13 +2359,17 @@ html&gt;body{padding:0}&lt;/style&gt;
   const pageSize = 12;
   let visibleLimit = pageSize;
   let lastSavedState = &#x27;&#x27;;
+  let catalogPull = null;
+  let refreshing = false;
+  let refreshNotice;
+  const refreshDistance = 70;
 
   function setScreen(name) {
     screen = name;
     root.dataset.screen = name;
     for (const section of screens) section.hidden = section.dataset.screen !== screen;
     qs(&#x27;.gw-library-nav&#x27;).hidden = screen !== &#x27;catalog&#x27;;
-    qs(&#x27;.gw-app-window&#x27;).scrollTop = 0;
+    appWindow.scrollTop = 0;
   }
 
   function setStage(name, text) {
@@ -2404,6 +2421,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     const image = document.createElement(&#x27;img&#x27;);
     image.alt = &#x27;&#x27;;
     image.src = photo.image;
+    image.draggable = false;
     tile.append(image);
     if (downloaded.has(photoKey(photo)) &amp;&amp; collection === &#x27;catalog&#x27;) {
       captionLine(tile, &#x27;gw-download-badge&#x27;, &#x27;Скачано&#x27;);
@@ -2453,6 +2471,59 @@ html&gt;body{padding:0}&lt;/style&gt;
     qs(&#x27;.gw-catalog-footer&#x27;).hidden = showDownloads || displayed.length === 0;
     qs(&#x27;#gw-catalog-status&#x27;).textContent = displayed.length + &#x27; из &#x27; + visiblePhotos.length;
     qs(&#x27;[data-action=&quot;more&quot;]&#x27;).hidden = displayed.length === visiblePhotos.length;
+  }
+
+  function showRefreshStatus(message) {
+    if (refreshIndicator.textContent !== message) refreshIndicator.textContent = message;
+  }
+
+  function startCatalogPull(x, y) {
+    if (screen !== &#x27;catalog&#x27; || collection !== &#x27;catalog&#x27; || appWindow.scrollTop &gt; 1 || refreshing) return;
+    clearTimeout(refreshNotice);
+    showRefreshStatus(&#x27;&#x27;);
+    catalogPull = { x, y, distance: 0, active: false, rejected: false };
+  }
+
+  function moveCatalogPull(x, y, event) {
+    if (!catalogPull || catalogPull.rejected) return;
+    const distance = y - catalogPull.y;
+    const horizontal = Math.abs(x - catalogPull.x);
+    if (!catalogPull.active) {
+      if (Math.max(Math.abs(distance), horizontal) &lt; 10) return;
+      if (distance &lt; horizontal || appWindow.scrollTop &gt; 1) {
+        catalogPull.rejected = true;
+        return;
+      }
+      catalogPull.active = true;
+    }
+    if (event.cancelable) event.preventDefault();
+    catalogPull.distance = distance;
+    showRefreshStatus(distance &gt;= refreshDistance ? &#x27;Отпустите для обновления&#x27; : &#x27;Потяните вниз для обновления&#x27;);
+  }
+
+  function finishCatalogPull(cancelled) {
+    const pull = catalogPull;
+    catalogPull = null;
+    if (!pull?.active) return pull?.rejected === true;
+    if (cancelled || pull.distance &lt; refreshDistance || screen !== &#x27;catalog&#x27; || collection !== &#x27;catalog&#x27;) {
+      showRefreshStatus(&#x27;&#x27;);
+      return true;
+    }
+    const openedProvider = provider;
+    const openedOption = option(provider);
+    refreshing = true;
+    showRefreshStatus(&#x27;Обновляем каталог…&#x27;);
+    window.setTimeout(() =&gt; {
+      refreshing = false;
+      if (screen !== &#x27;catalog&#x27; || collection !== &#x27;catalog&#x27; || provider !== openedProvider || option(provider) !== openedOption) {
+        showRefreshStatus(&#x27;&#x27;);
+        return;
+      }
+      renderCatalog();
+      showRefreshStatus(&#x27;Каталог обновлён&#x27;);
+      refreshNotice = window.setTimeout(() =&gt; showRefreshStatus(&#x27;&#x27;), 1100);
+    }, 320);
+    return true;
   }
 
   function selectPhoto(photo) {
@@ -2653,11 +2724,12 @@ html&gt;body{padding:0}&lt;/style&gt;
       setStage(&#x27;download&#x27;, &#x27;Сдвиньте кадр и сохраните обои.&#x27;);
       cropInput.focus();
     },
-    remove: () =&gt; qs(&#x27;#gw-remove-dialog&#x27;).showModal(),
+    remove: () =&gt; removeDialog.showModal(),
+    &#x27;remove-cancel&#x27;: () =&gt; removeDialog.close(),
     &#x27;remove-confirm&#x27;: () =&gt; {
       downloaded.delete(photoKey(selected));
       delete savedCrops[photoKey(selected)];
-      qs(&#x27;#gw-remove-dialog&#x27;).close();
+      removeDialog.close();
       if (collection === &#x27;downloads&#x27;) actions.catalog();
       else selectPhoto(selected);
     },
@@ -2736,6 +2808,44 @@ html&gt;body{padding:0}&lt;/style&gt;
     saveState();
   });
   search.addEventListener(&#x27;input&#x27;, renderCatalog);
+  appWindow.addEventListener(&#x27;touchstart&#x27;, event =&gt; {
+    if (event.touches.length !== 1) {
+      finishCatalogPull(true);
+      return;
+    }
+    const touch = event.touches[0];
+    startCatalogPull(touch.clientX, touch.clientY);
+  }, { passive: true });
+  appWindow.addEventListener(&#x27;touchmove&#x27;, event =&gt; {
+    if (event.touches.length !== 1) return;
+    const touch = event.touches[0];
+    moveCatalogPull(touch.clientX, touch.clientY, event);
+  }, { passive: false });
+  appWindow.addEventListener(&#x27;touchend&#x27;, event =&gt; {
+    const touch = event.changedTouches[0];
+    if (touch) moveCatalogPull(touch.clientX, touch.clientY, event);
+    if (finishCatalogPull(false) &amp;&amp; event.cancelable) event.preventDefault();
+  }, { passive: false });
+  appWindow.addEventListener(&#x27;touchcancel&#x27;, () =&gt; finishCatalogPull(true), { passive: true });
+  appWindow.addEventListener(&#x27;pointerdown&#x27;, event =&gt; {
+    if (event.pointerType === &#x27;touch&#x27; || event.button !== 0 || event.target.closest(&#x27;input, select, a&#x27;)) return;
+    startCatalogPull(event.clientX, event.clientY);
+  });
+  appWindow.addEventListener(&#x27;pointermove&#x27;, event =&gt; {
+    if (event.pointerType !== &#x27;touch&#x27;) moveCatalogPull(event.clientX, event.clientY, event);
+  });
+  appWindow.addEventListener(&#x27;pointerup&#x27;, event =&gt; {
+    if (event.pointerType === &#x27;touch&#x27; || !finishCatalogPull(false)) return;
+    const skipClick = click =&gt; {
+      click.preventDefault();
+      click.stopPropagation();
+    };
+    appWindow.addEventListener(&#x27;click&#x27;, skipClick, { capture: true, once: true });
+    window.setTimeout(() =&gt; appWindow.removeEventListener(&#x27;click&#x27;, skipClick, true), 0);
+  });
+  appWindow.addEventListener(&#x27;pointerleave&#x27;, event =&gt; {
+    if (event.pointerType !== &#x27;touch&#x27;) finishCatalogPull(true);
+  });
   desktop.parentElement.addEventListener(&#x27;pointerdown&#x27;, event =&gt; { swipeStart = event.clientX; });
   desktop.parentElement.addEventListener(&#x27;pointercancel&#x27;, () =&gt; { swipeStart = null; });
   desktop.parentElement.addEventListener(&#x27;pointerup&#x27;, event =&gt; {
