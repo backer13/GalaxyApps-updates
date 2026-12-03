@@ -2,11 +2,11 @@
 
 # GalaxyApps
 
-### GalaxyBar · GalaxySplit
+### GalaxyBar · GalaxySplit · GalaxyWalls
 
 [Установщик для Starship 7 / Android 9](https://backer13.github.io/GalaxyApps-updates/installer/) · [Как пополнить каталог](installer/README.md)
 
-Каталог: GalaxySplit, GalaxyBar, GeelySound, YandexMusicLite. Подключение по USB в браузере; установка собственного APK с компьютера или телефона.
+Каталог: GalaxySplit, GalaxyBar, GalaxyWalls, GeelySound, YandexMusicLite. Подключение по USB в браузере; установка собственного APK с компьютера или телефона.
 
 Приложения для ГУ **Geely Galaxy Starship 7 (дорестайлинг)**.
 
@@ -39,6 +39,7 @@
 
 - **[Открыть GalaxyBar](https://backer13.github.io/GalaxyApps-updates/galaxybar/)**
 - **[Открыть GalaxySplit](https://backer13.github.io/GalaxyApps-updates/galaxysplit/)**
+- **[Открыть GalaxyWalls](https://backer13.github.io/GalaxyApps-updates/galaxywalls/)**
 
 Макеты могут показывать функции, которые ещё готовятся к выпуску.
 
@@ -50,7 +51,7 @@
 
 Публичные релизы, APK и основные изменения публикуются в **[Telegram — @GalaxyAppsRU](https://t.me/GalaxyAppsRU)**. Приложения также можно найти в SnickPro Store.
 
-Оба приложения бесплатные. Пожертвования добровольные и не влияют на доступ к функциям. Идеи и обратная связь приветствуются.
+Приложения бесплатные. Пожертвования добровольные и не влияют на доступ к функциям. Идеи и обратная связь приветствуются.
 
 <details>
 <summary>Поддержать автора — QR-код</summary>
