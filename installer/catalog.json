@@ -60,7 +60,15 @@
       "bytes": 345719,
       "sha256": "34e78c0ae9d56972a0b41b25150df57d9f3384aaba09a44a9234b4fc52383ebd",
       "demoUrl": "https://backer13.github.io/GalaxyApps-updates/galaxywalls/",
-      "authorUrl": "https://t.me/Den_Topchiev"
+      "authorUrl": "https://t.me/Den_Topchiev",
+      "beta": {
+        "file": "assets/apps/GalaxyWalls-0.4.1-Beta.apk",
+        "version": "0.4.1",
+        "versionCode": 14,
+        "minSdk": 28,
+        "bytes": 353967,
+        "sha256": "bcc4d8b7bab389deed2f0fbb39ae998c8357f0305e1e44313f4cefbb8c5a93d9"
+      }
     },
     {
       "id": "geelysound",
