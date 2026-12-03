@@ -70,12 +70,12 @@
       "demoUrl": "https://backer13.github.io/GalaxyApps-updates/galaxywalls/",
       "authorUrl": "https://t.me/Den_Topchiev",
       "beta": {
-        "file": "assets/apps/GalaxyWalls-0.4.2-Beta.apk",
-        "version": "0.4.2",
-        "versionCode": 15,
+        "file": "assets/apps/GalaxyWalls-0.4.3-Beta.apk",
+        "version": "0.4.3",
+        "versionCode": 16,
         "minSdk": 28,
         "bytes": 358063,
-        "sha256": "d18bce73f579468018709b08d789a4e6334d6e04a1024cc5df61e48f4ebe0162"
+        "sha256": "7fcc8462f21b86d2d00ab8dae78472ad82aa6c9ecd92d1928cc5872932594a32"
       }
     },
     {
