@@ -2983,11 +2983,23 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
     canvas.height=key===&#x27;glass&#x27;?96:key===&#x27;wipers&#x27;?104:152;
     const ctx=canvas.getContext(&#x27;2d&#x27;);
     ctx.lineCap=&#x27;round&#x27;;ctx.lineJoin=&#x27;round&#x27;;
-    if(key===&#x27;wheelHeat&#x27;||key===&#x27;frontHeat&#x27;) {
+    if(key===&#x27;wheelHeat&#x27;) {
       ctx.scale(canvas.width/24,canvas.height/24);
-      ctx.strokeStyle=level?&#x27;#ff9800&#x27;:foreground;
-      ctx.lineWidth=key===&#x27;wheelHeat&#x27;?1.8:1.7;
-      ctx.stroke(new Path2D(key===&#x27;wheelHeat&#x27;?&#x27;M12,4a8.5,8.5 0,1 0,0.01 0M4,11l6,2l2,7l2,-7l6,-2M10,13h4&#x27;:&#x27;M2,7Q12,2 22,7L19,18Q12,16 5,18ZM8,14q2,-2 0,-4M12,14q2,-2 0,-4M16,14q2,-2 0,-4&#x27;));
+      ctx.strokeStyle=ctx.fillStyle=foreground;
+      ctx.lineWidth=1.65;ctx.stroke(new Path2D(&#x27;M4.6,7.2C2.4,10.6 1.6,14.6 3.2,18.1Q4.8,22 8.5,22H15.5Q19.2,22 20.8,18.1C22.4,14.6 21.6,10.6 19.4,7.2&#x27;));
+      ctx.fill(new Path2D(&#x27;M5.5,13Q12,11.3 18.5,13Q19.3,13.4 18.8,14.7L13.8,15.2L13,18.8Q12,20 11,18.8L10.2,15.2L5.2,14.7Q4.7,13.4 5.5,13Z&#x27;));
+      ctx.lineWidth=1.6;
+      [&#x27;M7.8,9.5C9.1,7.2 7.3,4.7 8.6,2.4&#x27;, &#x27;M11.8,9.5C13.1,7.2 11.3,4.7 12.6,2.4&#x27;, &#x27;M15.8,9.5C17.1,7.2 15.3,4.7 16.6,2.4&#x27;].forEach((path,index)=&gt;{
+        ctx.globalAlpha=index&lt;level?1:0.38;
+        ctx.strokeStyle=index&lt;level?(root.dataset.theme===&#x27;light&#x27;?&#x27;#bf5100&#x27;:&#x27;#ff9800&#x27;):foreground;
+        ctx.stroke(new Path2D(path));
+      });
+      ctx.globalAlpha=1;
+    } else if(key===&#x27;frontHeat&#x27;) {
+      ctx.scale(canvas.width/24,canvas.height/24);
+      ctx.strokeStyle=level?(root.dataset.theme===&#x27;light&#x27;?&#x27;#bf5100&#x27;:&#x27;#ff9800&#x27;):foreground;
+      ctx.lineWidth=1.7;ctx.stroke(new Path2D(&#x27;M1.8,7.8Q12,1 22.2,7.8L19.2,16.9Q12,14.5 4.8,16.9Z&#x27;));
+      ctx.lineWidth=1.5;ctx.stroke(new Path2D(&#x27;M7.6,20V11.1M6.4,12.7L7.6,10.8L8.8,12.7M12,20.2V9.6M10.8,11.2L12,9.3L13.2,11.2M16.4,20V11.1M15.2,12.7L16.4,10.8L17.6,12.7&#x27;));
     } else if(key===&#x27;glass&#x27;) {
       // ic_rear_heat.xml, kept at its original 40:24 aspect ratio.
       ctx.scale(4,4);ctx.translate(0,-8);ctx.lineWidth=1.8;
