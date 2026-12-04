@@ -122,7 +122,9 @@
       "bytes": 497232,
       "sha256": "aee340ecc09110656a971056b456a9c27e9c848097c2dbf31b994a28848f4d1c",
       "authorUrl": "https://t.me/n1aremilxoxo",
-      "telegramUrl": "https://t.me/geelyex5emidev/50"
+      "telegramUrl": "https://t.me/geelyex5emidev/50",
+      "icon": "assets/icons/carlyx.svg",
+      "websiteUrl": "https://carlyx.ru/"
     }
   ]
 }
