@@ -46,12 +46,12 @@
       "authorUrl": "https://t.me/Den_Topchiev",
       "telegramUrl": "https://t.me/GalaxyAppsRU",
       "beta": {
-        "file": "assets/apps/GalaxyBar-1.74.13-beta.apk",
-        "version": "1.74.13",
-        "versionCode": 129,
+        "file": "assets/apps/GalaxyBar-1.74.14-beta.apk",
+        "version": "1.74.14",
+        "versionCode": 130,
         "minSdk": 28,
-        "bytes": 1570838,
-        "sha256": "145cb9655a218f5d44973a6f21e4dc70a1587d4065858f9465ab21b9e2e40917"
+        "bytes": 1574990,
+        "sha256": "7de2824b49a9402846f52da528f2f1d2b3b3fd33b01e1848588f9da12770daae"
       }
     },
     {
