@@ -3445,7 +3445,7 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
 
   const serviceGroups=[
     [&#x27;Тяговая батарея&#x27;,[
-      [&#x27;charge&#x27;,&#x27;Заряд&#x27;],[&#x27;soh&#x27;,&#x27;Состояние батареи (SOH)&#x27;],[&#x27;batteryTemp&#x27;,&#x27;Температура&#x27;],[&#x27;voltage&#x27;,&#x27;Напряжение&#x27;],[&#x27;current&#x27;,&#x27;Ток&#x27;],[&#x27;power&#x27;,&#x27;Мощность&#x27;],[&#x27;insulation&#x27;,&#x27;Изоляция&#x27;],
+      [&#x27;charge&#x27;,&#x27;Заряд&#x27;],[&#x27;soh&#x27;,&#x27;Здоровье батареи (SOH)&#x27;],[&#x27;batteryTemp&#x27;,&#x27;Температура&#x27;],[&#x27;voltage&#x27;,&#x27;Напряжение&#x27;],[&#x27;current&#x27;,&#x27;Ток&#x27;],[&#x27;power&#x27;,&#x27;Мощность&#x27;],[&#x27;insulation&#x27;,&#x27;Изоляция&#x27;],
       [&#x27;factoryEvRange&#x27;,&#x27;Штатный запас хода EV&#x27;]],&#x27;battery-charging&#x27;],
     [&#x27;АКБ 12 В&#x27;,[
       [&#x27;auxiliaryVoltage&#x27;,&#x27;Напряжение&#x27;]],&#x27;battery&#x27;],
@@ -4506,7 +4506,7 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
           row(&#x27;Уровень топлива&#x27;,level)+row(&#x27;Свободное место в баке&#x27;,free)
         : row(&#x27;Напряжение тяговой батареи&#x27;,demo.voltage)+row(&#x27;Мощность батареи&#x27;,powerReading(demo.batteryPower))+
           row(&#x27;Напряжение АКБ 12 В&#x27;,demo.auxiliaryVoltage)+row(&#x27;Заряд&#x27;,level)+
-          row(&#x27;Свободная ёмкость&#x27;,free)+row(&#x27;Температура&#x27;,demo.batteryTemp)+(state.vehicleProfile===&#x27;starship&#x27;?row(&#x27;Состояние батареи (SOH)&#x27;,&#x27;98,0 %&#x27;):&#x27;&#x27;);
+          row(&#x27;Свободная ёмкость&#x27;,free)+row(&#x27;Температура&#x27;,demo.batteryTemp)+(state.vehicleProfile===&#x27;starship&#x27;?row(&#x27;Здоровье батареи (SOH)&#x27;,&#x27;98,0 %&#x27;):&#x27;&#x27;);
       const forecastTitle=engine?&#x27;Прогноз на бензине&#x27;:&#x27;Прогноз EV&#x27;;
       const comparison=forecastComparison(engine?fuelRange():demo.evRange,engine?demo.factoryFuelRange:demo.factoryEvRange);
       const forecastNotes=engine
