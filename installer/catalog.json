@@ -7,26 +7,18 @@
       "name": "GalaxySplit",
       "author": "Den Topchiev",
       "description": "Два или три приложения на экране, пресеты, быстрая замена и боковые камеры.",
-      "file": "assets/apps/GalaxySplit-1.63-Keep-Split-Windows.apk",
+      "file": "assets/apps/GalaxySplit-1.73-Stable.apk",
       "icon": "assets/icons/galaxysplit.png",
       "sourceUrl": "https://github.com/backer13/GalaxyApps-updates/blob/main/galaxysplit/README.md",
       "requiresPlatform": true,
       "package": "ru.galaxysplit",
-      "version": "1.63",
-      "versionCode": 1064,
+      "version": "1.73",
+      "versionCode": 1075,
       "minSdk": 28,
-      "bytes": 637752,
-      "sha256": "43d961d76f9918070416243fc33f31ecd6aaa8dd6f25d6d0b75024cdfd16860b",
+      "bytes": 658232,
+      "sha256": "1bef6a6f994abddc7fbd394270954d70be7e523f8793a0c0decc95d755f56ff1",
       "authorUrl": "https://t.me/Den_Topchiev",
-      "telegramUrl": "https://t.me/GalaxyAppsRU",
-      "beta": {
-        "file": "assets/apps/GalaxySplit-1.73-beta.apk",
-        "version": "1.73",
-        "versionCode": 1074,
-        "minSdk": 28,
-        "bytes": 654136,
-        "sha256": "0e83448c59c2b6fd47c944f8310d71d5934178bde8fcc04462153b223dcb79e8"
-      }
+      "telegramUrl": "https://t.me/GalaxyAppsRU"
     },
     {
       "id": "galaxybar",

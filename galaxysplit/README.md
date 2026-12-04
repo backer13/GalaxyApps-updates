@@ -8,9 +8,14 @@
 
 Навигация и музыка, карта и камера — удобные сочетания с запуском из пресета.
 
-**[Попробовать интерактивный макет](https://backer13.github.io/GalaxyApps-updates/galaxysplit/)** · **[Скачать GalaxySplit 1.63 для Starship 7 / Android 9](https://backer13.github.io/GalaxyApps-updates/installer/assets/apps/GalaxySplit-1.63-Keep-Split-Windows.apk)**
+**[Попробовать интерактивный макет](https://backer13.github.io/GalaxyApps-updates/galaxysplit/)** · **[Скачать GalaxySplit 1.73 для Starship 7 / Android 9](https://backer13.github.io/GalaxyApps-updates/installer/assets/apps/GalaxySplit-1.73-Stable.apk)**
 
 </div>
+
+## Что нового с 1.63
+
+- Кнопка «К сплиту» возвращает открытые окна из фона. Её можно перетащить долгим нажатием, а переключатель находится в разделе «Запуск и фоновая работа».
+- Мелкие графические правки.
 
 ## Что нового с 1.54
 
