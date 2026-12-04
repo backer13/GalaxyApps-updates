@@ -25,26 +25,18 @@
       "name": "GalaxyBar",
       "author": "Den Topchiev",
       "description": "Панель ярлыков, виджеты автомобиля, статистика поездок и боковые камеры.",
-      "file": "assets/apps/GalaxyBar-1.74-Seat-Memory.apk",
+      "file": "assets/apps/GalaxyBar-1.75-System-Theme.apk",
       "icon": "assets/icons/galaxybar.png",
       "sourceUrl": "https://github.com/backer13/GalaxyApps-updates/blob/main/galaxybar/README.md",
       "requiresPlatform": true,
       "package": "ru.galaxybar",
-      "version": "1.74",
-      "versionCode": 116,
+      "version": "1.75",
+      "versionCode": 132,
       "minSdk": 28,
-      "bytes": 1533862,
-      "sha256": "de343d0468dd8fcafe59b9321551b127570a05e8129f6d3fb902e7ff8d0b2455",
+      "bytes": 1628294,
+      "sha256": "e4886b275dc8a17260ac98d89f3b12c4fb209e5538a05ba8a4b854df8380aeaa",
       "authorUrl": "https://t.me/Den_Topchiev",
-      "telegramUrl": "https://t.me/GalaxyAppsRU",
-      "beta": {
-        "file": "assets/apps/GalaxyBar-1.74.15-beta.apk",
-        "version": "1.74.15",
-        "versionCode": 131,
-        "minSdk": 28,
-        "bytes": 1583182,
-        "sha256": "d91471b1f42d48d302a3b8e6d0775e66327c25bac2eb2a1937b7c14baed690f5"
-      }
+      "telegramUrl": "https://t.me/GalaxyAppsRU"
     },
     {
       "id": "galaxywalls",
