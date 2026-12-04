@@ -36,7 +36,15 @@
       "bytes": 1628294,
       "sha256": "e4886b275dc8a17260ac98d89f3b12c4fb209e5538a05ba8a4b854df8380aeaa",
       "authorUrl": "https://t.me/Den_Topchiev",
-      "telegramUrl": "https://t.me/GalaxyAppsRU"
+      "telegramUrl": "https://t.me/GalaxyAppsRU",
+      "beta": {
+        "file": "assets/apps/GalaxyBar-1.75.1-beta.apk",
+        "version": "1.75.1",
+        "versionCode": 133,
+        "minSdk": 28,
+        "bytes": 1628294,
+        "sha256": "e762b2441f94a72412a1645718d62a9b16357eacf432cea3045cc6c375608f8c"
+      }
     },
     {
       "id": "galaxywalls",
