@@ -5,6 +5,8 @@
  "firmware":{"command":"getprop ro.build.fingerprint"},
  "user":{"command":"am get-current-user"},
  "barServices":{"command":"dumpsys activity services ru.galaxybar"},
+ "barStartTrace":{"command":"cat /storage/emulated/{user}/Android/data/ru.galaxybar/files/service-start.txt","parameters":{"user":"^[0-9]{1,4}$"}},
+ "bootCount":{"command":"settings get global boot_count"},
  "idleList":{"command":"dumpsys deviceidle whitelist"},
  "allowBarIdle":{"command":"dumpsys deviceidle whitelist +ru.galaxybar"},
  "barOp":{"command":"cmd appops get --user {user} ru.galaxybar {op}","parameters":{"user":"^[0-9]{1,4}$","op":"^(RUN_IN_BACKGROUND|RUN_ANY_IN_BACKGROUND)$"}},
