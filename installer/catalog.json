@@ -47,6 +47,20 @@
       }
     },
     {
+      "id": "galaxybar-q05",
+      "name": "GalaxyBar Q05 (диагностика)",
+      "description": "Диагностическая сборка для Changan Q05. Читает параметры автомобиля для отчёта.",
+      "file": "assets/apps/GalaxyBar-Q05-1.75.2-diagnostics-beta.apk",
+      "icon": "assets/icons/galaxybar.png",
+      "package": "ru.galaxybar.q05",
+      "version": "1.75.2",
+      "versionCode": 134,
+      "minSdk": 28,
+      "bytes": 163108,
+      "sha256": "21744771528e02e54e4efe4c26c51d60e396552dea3f69fd3a4f4c19678e95af",
+      "releaseChannel": "beta"
+    },
+    {
       "id": "galaxywalls",
       "name": "GalaxyWalls",
       "author": "Den Topchiev",
