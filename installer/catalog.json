@@ -61,6 +61,20 @@
       "releaseChannel": "beta"
     },
     {
+      "id": "galaxybar-l7",
+      "name": "GalaxyBar L7 (диагностика)",
+      "description": "Диагностическая сборка для Geely Galaxy L7. Читает данные автомобиля для отчёта.",
+      "file": "assets/apps/GalaxyBar-L7-1.75.12-diagnostics-beta.apk",
+      "icon": "assets/icons/galaxybar.png",
+      "package": "ru.galaxybar.l7",
+      "version": "1.75.12",
+      "versionCode": 166,
+      "minSdk": 28,
+      "bytes": 89100,
+      "sha256": "7ba572e4b480a3ce623d28c33980db29c5f7089957f793ad52660e1d482cff7b",
+      "releaseChannel": "beta"
+    },
+    {
       "id": "galaxywalls",
       "name": "GalaxyWalls",
       "author": "Den Topchiev",
