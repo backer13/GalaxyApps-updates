@@ -38,12 +38,12 @@
       "authorUrl": "https://t.me/Den_Topchiev",
       "telegramUrl": "https://t.me/GalaxyAppsRU",
       "beta": {
-        "file": "assets/apps/GalaxyBar-1.75.11-beta.apk",
-        "version": "1.75.11",
-        "versionCode": 165,
+        "file": "assets/apps/GalaxyBar-1.75.15-Atlas-Controls.apk",
+        "version": "1.75.15",
+        "versionCode": 178,
         "minSdk": 28,
-        "bytes": 1722448,
-        "sha256": "76528aa040788b7c46a49946dfa9cba330712cdf44490cdd4bb186de90cd2efc"
+        "bytes": 1771656,
+        "sha256": "5d091dc2da0802cb83a6ba3254d0cc2b8811149717cf50ff8f48f64256b3501e"
       }
     },
     {
