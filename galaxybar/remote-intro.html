@@ -48,16 +48,19 @@
     .plans{grid-template-columns:repeat(4,minmax(0,1fr))}
     .plans .price{color:var(--ink);font-weight:700}
     .price span{display:inline-block}
+    .plan-mode{display:block;color:var(--muted);font-size:.85rem;margin-bottom:5px}
+    .trial,.wake-requirements{margin-top:22px}
     .plan-table{width:100%;margin-top:20px;border-collapse:collapse;table-layout:fixed;font-size:.95rem}
     .plan-table thead{background:var(--panel)}
     .plan-table th,.plan-table td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:center;line-height:1.35}
-    .plan-table :is(th,td):first-child{width:46%;text-align:left;padding-left:12px}
+    .plan-table :is(.feature-heading,tbody th){text-align:left;padding-left:12px}
+    .plan-table .feature-heading{width:42%}
     .plan-table tbody th{font-weight:500}
     .plan-table .included{color:var(--accent);font-weight:700}
     .plan-table .excluded{color:var(--muted)}
     .legend{display:flex;flex-wrap:wrap;gap:4px 16px}
     .modes .tile{border:0;border-top:1px solid #6c93b0;border-radius:0;background:none;padding:15px 0 0}
-    .connect ol{padding-left:22px;margin:18px 0 0}
+    .connect ol,.wake-requirements ul{padding-left:22px;margin:12px 0 0}
     .connect li{padding-left:4px}
     .connect li::marker{color:var(--link);font-weight:700}
     .note{font-size:.9rem;margin-top:16px;max-width:650px}
@@ -65,7 +68,7 @@
     footer a{color:var(--accent)}
     @media(max-width:720px){.hero-layout{gap:28px;min-height:auto;padding-block:40px}.wrap{width:calc(100% - 36px)}.grid{gap:10px}.tile{padding:14px}}
     @media(max-width:900px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:560px){.hero-layout,.grid:not(.plans){grid-template-columns:1fr}.top{flex-wrap:wrap}.nav{gap:.65rem}.nav a{font-size:.83rem}section:not(.hero){padding-block:38px}.model{margin-bottom:10px}figure{width:min(100%,260px)}.screen-preview{aspect-ratio:1/1;max-height:390px}.plan-table{font-size:.72rem}.plan-table :is(th,td){padding-inline:0}.plan-table :is(th,td):first-child{width:33%;padding-inline:4px}.plan-table tbody th{overflow-wrap:anywhere}}
+    @media(max-width:560px){.hero-layout,.grid:not(.plans){grid-template-columns:1fr}.top{flex-wrap:wrap}.nav{gap:.65rem}.nav a{font-size:.83rem}section:not(.hero){padding-block:38px}.model{margin-bottom:10px}figure{width:min(100%,260px)}.screen-preview{aspect-ratio:1/1;max-height:390px}.plan-table{font-size:.72rem}.plan-table :is(th,td){padding-inline:0}.plan-table :is(.feature-heading,tbody th){padding-inline:4px}.plan-table .feature-heading{width:35%}.plan-table .local-heading{width:20%}.plan-table tbody th{overflow-wrap:anywhere}}
     @media(max-width:370px){.top{flex-wrap:wrap}.actions{gap:8px}.button{padding-inline:.85rem}}
   </style>
 </head>
@@ -133,26 +136,36 @@
     </section>
     <section id="plans">
       <div class="wrap">
-        <h2>Тарифы GalaxyBar+Remote</h2>
+        <h2>Тарифы облака и другие режимы</h2>
+        <p class="section-copy">Тарифы Free и Paid действуют при подключении через облако GalaxyBar.</p>
         <div class="grid plans">
-          <article class="tile"><h3>Free</h3><p>Бесплатный просмотр основных показаний автомобиля.</p></article>
-          <article class="tile"><h3>DEMO</h3><p>Полный доступ на 7 суток по коду приглашения. Затем действует Free.</p></article>
-          <article class="tile"><h3>Paid</h3><p class="price"><span>199 ₽/мес.</span> или <span>1 790 ₽/год</span></p><p>Полный доступ к облаку для одного автомобиля. После окончания срока действует Free.</p></article>
+          <article class="tile"><span class="plan-mode">Облако GalaxyBar</span><h3>Free</h3><p>Бесплатный просмотр основных показаний автомобиля.</p></article>
+          <article class="tile"><span class="plan-mode">Облако GalaxyBar</span><h3>Paid</h3><p class="price"><span>199 ₽/мес.</span> или <span>1 790 ₽/год</span></p><p>Полный доступ к облаку для одного автомобиля. После окончания срока действует Free.</p></article>
           <article class="tile"><h3>Self-hosted</h3><p class="price">2 000 ₽ разово</p><p>Полный доступ через свой сервер для одного автомобиля владельца.</p></article>
+          <article class="tile"><h3>Локально по Wi‑Fi</h3><p class="price">Бесплатно</p><p>Ограничения Free здесь не действуют. Телефон и ГУ должны быть в одной сети Wi‑Fi.</p></article>
         </div>
-        <table class="plan-table" aria-label="Сравнение возможностей тарифов" aria-describedby="plan-legend">
-          <thead><tr><th scope="col">Возможность</th><th scope="col">Free</th><th scope="col">DEMO</th><th scope="col">Paid</th><th scope="col">Self-<wbr>hosted</th></tr></thead>
+        <table class="plan-table" aria-label="Сравнение облачных тарифов и других режимов" aria-describedby="plan-legend">
+          <colgroup span="1"></colgroup><colgroup span="2"></colgroup><colgroup span="1"></colgroup><colgroup span="1"></colgroup>
+          <thead>
+            <tr><th class="feature-heading" scope="col" rowspan="2">Возможность</th><th scope="colgroup" colspan="2">Облако GalaxyBar</th><th scope="col" rowspan="2">Self-<wbr>hosted</th><th class="local-heading" scope="col" rowspan="2">Локально по Wi‑Fi</th></tr>
+            <tr><th scope="col">Free</th><th scope="col">Paid</th></tr>
+          </thead>
           <tbody>
             <tr><th scope="row">Запас хода, заряд, климатические показания и состояние кузова</th><td class="included" aria-label="Доступно">✓</td><td class="included" aria-label="Доступно">✓</td><td class="included" aria-label="Доступно">✓</td><td class="included" aria-label="Доступно">✓</td></tr>
             <tr><th scope="row">Управление климатом и кузовом</th><td class="excluded" aria-label="Недоступно">—</td><td class="included" aria-label="Доступно">✓</td><td class="included" aria-label="Доступно">✓</td><td class="included" aria-label="Доступно">✓</td></tr>
             <tr><th scope="row">Камеры и геопозиция</th><td class="excluded" aria-label="Недоступно">—</td><td class="included" aria-label="Доступно">✓</td><td class="included" aria-label="Доступно">✓</td><td class="included" aria-label="Доступно">✓</td></tr>
-            <tr><th scope="row">Архив кадров и геопозиции</th><td class="excluded" aria-label="Недоступно">—</td><td class="excluded" aria-label="Недоступно">—</td><td class="excluded" aria-label="Недоступно">—</td><td class="included" aria-label="Доступно">✓</td></tr>
+            <tr><th scope="row">Архив кадров и геопозиции</th><td class="excluded" aria-label="Недоступно">—</td><td class="excluded" aria-label="Недоступно">—</td><td class="included" aria-label="Доступно">✓</td><td class="excluded" aria-label="Недоступно">—</td></tr>
             <tr><th scope="row">Предупреждения на главном экране</th><td class="excluded" aria-label="Недоступно">—</td><td class="included" aria-label="Доступно">✓</td><td class="included" aria-label="Доступно">✓</td><td class="included" aria-label="Доступно">✓</td></tr>
-            <tr><th scope="row">Журнал, сервисные данные и графики</th><td class="excluded" aria-label="Недоступно">—</td><td class="included" aria-label="Доступно">✓</td><td class="included" aria-label="Доступно">✓</td><td class="included" aria-label="Доступно">✓</td></tr>
+            <tr><th scope="row">Журнал поездок и сервисные данные</th><td class="excluded" aria-label="Недоступно">—</td><td class="included" aria-label="Доступно">✓</td><td class="included" aria-label="Доступно">✓</td><td class="included" aria-label="Доступно">✓</td></tr>
+            <tr><th scope="row">Графики истории показаний</th><td class="excluded" aria-label="Недоступно">—</td><td class="included" aria-label="Доступно">✓</td><td class="included" aria-label="Доступно">✓</td><td class="excluded" aria-label="Недоступно">—</td></tr>
           </tbody>
         </table>
         <p class="note legend" id="plan-legend"><span>✓ Доступно</span><span>— Недоступно</span></p>
-        <p class="note">На Free история продолжает сохраняться на сервере и становится доступна после перехода на полный доступ. Локальный Wi‑Fi-пульт бесплатный.</p>
+        <p class="note">На облачном Free история продолжает сохраняться на сервере и становится доступна после перехода на полный доступ.</p>
+        <aside class="tile trial" aria-labelledby="trial-heading">
+          <h3 id="trial-heading">Пробный доступ DEMO</h3>
+          <p>По коду приглашения можно пользоваться всеми функциями облачного пульта 7 суток. Затем доступ переключается на Free.</p>
+        </aside>
       </div>
     </section>
     <section id="connection">
@@ -163,12 +176,22 @@
           <article class="tile"><h3>Через сервер GalaxyBar</h3><p>Доступ через интернет. Пока ГУ спит, видны последние сохранённые показания. Поддерживаемые команды можно поставить в очередь.</p></article>
           <article class="tile"><h3>На своём сервере</h3><p>Режим Self-hosted для владельцев собственного Relay. Адрес сервера задаётся на ГУ.</p></article>
         </div>
+        <aside class="tile wake-requirements" aria-labelledby="wake-heading">
+          <h3 id="wake-heading">Что нужно для управления через интернет</h3>
+          <p>Владелец автомобиля сам настраивает три вещи, чтобы пульт мог выполнить команду, когда машина спит.</p>
+          <ul>
+            <li>Способ разбудить автомобиль и включить ГУ.</li>
+            <li>Подключение ГУ к интернету после пробуждения.</li>
+            <li>Запуск GalaxyBar на ГУ, например через автозагрузку или скрипт.</li>
+          </ul>
+        </aside>
       </div>
     </section>
     <section class="connect">
       <div class="wrap">
         <h2>Как начать</h2>
         <ol>
+          <li>Установите подходящую для вашего ГУ версию GalaxyBar+Remote через ADB.</li>
           <li>Откройте «Удалённое управление» в GalaxyBar на ГУ и выберите режим.</li>
           <li>Для серверного режима войдите в кабинет и введите код привязки с экрана ГУ.</li>
           <li>Откройте пульт на телефоне. При желании добавьте его на главный экран.</li>
