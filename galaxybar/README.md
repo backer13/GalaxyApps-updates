@@ -8,7 +8,7 @@
 
 Ярлыки приложений, папки, автомобильные виджеты и быстрые действия.
 
-**[Попробовать интерактивный макет](https://backer13.github.io/GalaxyApps-updates/galaxybar/)** · **[Скачать GalaxyBar 1.75](https://github.com/backer13/GalaxyApps-updates/releases/tag/galaxybar-v1.75)** · **[Онлайн-установщик](https://backer13.github.io/GalaxyApps-updates/installer/)**
+**[Попробовать интерактивный макет](https://backer13.github.io/GalaxyApps-updates/galaxybar/)** · **[Скачать GalaxyBar 1.76](https://github.com/backer13/GalaxyApps-updates/releases/tag/galaxybar-v1.76)** · **[Онлайн-установщик](https://backer13.github.io/GalaxyApps-updates/installer/)**
 
 </div>
 
