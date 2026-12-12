@@ -39,6 +39,25 @@
       "telegramUrl": "https://t.me/GalaxyAppsRU"
     },
     {
+      "id": "galaxybar-remote",
+      "name": "GalaxyBar+Remote",
+      "author": "Den Topchiev",
+      "description": "GalaxyBar с веб-пультом для телефона или компьютера. Локально по Wi-Fi, через сервер GalaxyBar или через свой сервер.",
+      "file": "assets/apps/GalaxyBar+Remote-1.76.apk",
+      "icon": "assets/icons/galaxybar.png",
+      "sourceUrl": "https://github.com/backer13/GalaxyApps-updates/releases/tag/galaxybar-remote-v1.76",
+      "requiresPlatform": true,
+      "package": "ru.galaxybar",
+      "version": "1.76",
+      "versionCode": 180,
+      "minSdk": 28,
+      "bytes": 2232873,
+      "sha256": "2bc3fcb6561c987d51613d0ca11445b97462ee59a7672ecf93d0884af94cbc9b",
+      "authorUrl": "https://t.me/Den_Topchiev",
+      "telegramUrl": "https://t.me/GalaxyAppsRU",
+      "demoUrl": "https://backer13.github.io/GalaxyApps-updates/galaxybar/remote.html"
+    },
+    {
       "id": "galaxybar-q05",
       "name": "GalaxyBar Q05 (диагностика)",
       "description": "Диагностическая сборка для Changan Q05. Читает параметры автомобиля для отчёта.",

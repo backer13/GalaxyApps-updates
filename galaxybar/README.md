@@ -45,6 +45,8 @@
 
 ## Получить приложение
 
+**GalaxyBar+Remote 1.76** — GalaxyBar с веб-пультом. [Скачать APK](https://github.com/backer13/GalaxyApps-updates/releases/tag/galaxybar-remote-v1.76) · [Интерактивный макет](https://backer13.github.io/GalaxyApps-updates/galaxybar/remote.html).
+
 **[Релизы и обсуждение • Telegram • @GalaxyAppsRU](https://t.me/GalaxyAppsRU)**
 
 Приложение также доступно в SnickPro Store. GalaxyBar бесплатный, поддержка автора добровольная.
