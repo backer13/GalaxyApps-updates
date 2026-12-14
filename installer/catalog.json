@@ -36,7 +36,15 @@
       "bytes": 1771656,
       "sha256": "2a1976466514339999c48cf4733d02cc714a44dd8bff07293c16a89c2beb7c5d",
       "authorUrl": "https://t.me/Den_Topchiev",
-      "telegramUrl": "https://t.me/GalaxyAppsRU"
+      "telegramUrl": "https://t.me/GalaxyAppsRU",
+      "beta": {
+        "file": "assets/apps/GalaxyBar-1.76.7-beta.apk",
+        "version": "1.76.7",
+        "versionCode": 187,
+        "minSdk": 28,
+        "bytes": 1800328,
+        "sha256": "1cb7fe18c0ae02f29bb1fc9f0212e7814c20c652fa8bfa6b4701230f8d15bbdb"
+      }
     },
     {
       "id": "galaxybar-remote",
