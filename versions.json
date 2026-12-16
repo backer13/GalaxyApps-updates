@@ -62,6 +62,22 @@
       ],
       "telegramUrl": "https://t.me/GalaxyAppsRU",
       "storeUrl": "https://backer13.github.io/GalaxyApps-updates/galaxysplit-ex5/"
+    },
+    "ru.galaxyapps.recorder": {
+      "name": "Galaxy DVR",
+      "published": true,
+      "versionCode": 101,
+      "versionName": "1.00",
+      "changes": [
+        "Прямой эфир и просмотр записей штатного видеорегистратора Geely.",
+        "Скачивание, обрезка, сохранение кадров и отправка видео.",
+        "Настройки регистратора и проверка обновлений приложения."
+      ],
+      "telegramUrl": "https://t.me/GalaxyAppsRU",
+      "storeUrl": null,
+      "releaseUrl": "https://github.com/backer13/GalaxyApps-updates/releases/tag/galaxydvr-v1.00",
+      "downloadUrl": "https://github.com/backer13/GalaxyApps-updates/releases/download/galaxydvr-v1.00/Galaxy-DVR-1.00.apk",
+      "sha256": "ddfc980ad978145a68254901c8fbf4c912a9bac7ac1ded1a6476109a1989392f"
     }
   }
 }
