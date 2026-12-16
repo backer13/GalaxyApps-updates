@@ -2075,6 +2075,18 @@ background:radial-gradient(circle at var(--x) var(--y),color-mix(in srgb,var(--t
 .surface.native .buttons{top:148cqw}
 .surface.native .src{font-size:0;background:none;gap:0;position:absolute;left:3cqw;top:20cqw}
 .surface.native nav{justify-content:space-between}
+.surface.native nav::before{content:&quot;&quot;;position:absolute;top:6cqw;left:44cqw;width:12cqw;height:1.4cqw;background:currentColor;opacity:.13;border-radius:4cqw}
+.surface.native .widget{background:#30363d;color:#eef1f6}
+.surface.native.light .widget{background:#e8edf2;color:#20242a}
+.surface.native .src{top:19cqw;left:3cqw;gap:1cqw}
+.surface.native .src svg{color:inherit}
+.surface.native .logo{width:9cqw;height:9cqw;background:#11171e}
+.surface.native .logo svg{font-size:6cqw}
+.surface.native .art{width:67cqw;height:67cqw;top:42cqw;left:16.5cqw;background:radial-gradient(circle,transparent 15%,#868b9240 15.5%);box-shadow:none;pointer-events:none}
+.surface.native .connect{position:absolute;top:122cqw;width:100%;text-align:center;font-size:5.5cqw}
+.surface.native .connect button{display:block;margin:4cqw auto;padding:0 10cqw;height:13cqw;background:#1468ff;color:white;border-radius:8cqw;font-size:4.5cqw}
+.surface.native .stock-list{position:absolute;top:33cqw;left:5cqw;background:#20262d;color:#fff;padding:2cqw;border-radius:5cqw;z-index:3}
+.surface.native .stock-list button{display:flex;gap:3cqw;align-items:center;padding:3cqw;font-size:5cqw}
 &lt;/style&gt;&lt;div class=&quot;surface&quot;&gt;&lt;/div&gt;&lt;/template&gt;
   &lt;div class=&quot;gb-dock&quot;&gt;
     &lt;div class=&quot;gb-home&quot;&gt;
@@ -2802,7 +2814,7 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
   const nav = root.querySelector(&#x27;nav&#x27;);
   const bar = root.querySelector(&#x27;.gb-shortcuts&#x27;);
   const pop = root.querySelector(&#x27;.gb-pop&#x27;);
-  const dialog = root.querySelector(&#x27;dialog&#x27;);
+  const dialog = root.querySelector(&#x27;dialog.gb-dialog&#x27;);
   const toastBox = root.querySelector(&#x27;.gb-toast&#x27;);
   const sections = [
     [&#x27;Строка состояния&#x27;,&#x27;app-window&#x27;,&#x27;▣&#x27;], [&#x27;Вид панели&#x27;,&#x27;sliders-horizontal&#x27;,&#x27;☷&#x27;],
@@ -2886,7 +2898,7 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
     musicEq:&#x27;Анимация эквалайзера&#x27;
   };
   const musicPrefs = {...savedSettings?.musicWidget};
-  for (const key of Object.keys(musicOptions)) state[key]=musicPrefs[key]===true;
+  for (const key of Object.keys(musicOptions)) state[key]=musicPrefs[key]!==false;
   const musicHost = root.querySelector(&#x27;.gb-music-host&#x27;);
   const musicDock = root.querySelector(&#x27;.gb-now-playing&#x27;);
   let musicUpdate, previewMusic=false;
@@ -2898,7 +2910,7 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
   const musicPlay=root.querySelector(&#x27;.gb-music-play&#x27;);
   let dockToggle, nativeMusic=false;
   function musicSettings(){
-    return toggle(musicOptions.musicReplace,&#x27;musicReplace&#x27;)+control(&#x27;Настройки виджета&#x27;,&#x27;musicPreview&#x27;);
+    return toggle(musicOptions.musicReplace,&#x27;musicReplace&#x27;)+control(&#x27;Настройки виджета&#x27;,&#x27;musicPreview&#x27;,true);
   }
   function showMusicEditor(){
     previewMusic=false;
@@ -2945,7 +2957,7 @@ const el=document.createElement(&#x27;section&#x27;);grid.appendChild(el);el.inn
 const w=el.lastChild;let mini=i===2,src=Number(saved(i)??(i===2?3:1)),idx=0,sec=i===2?54:134,playing=true,mix=false,likes=new Set(),shown=true,menu=i===1;
 const playlist=()=&gt;src===2?[3,4]:src===3?[1,2]:mix?[0,2,1,8,7,5,9,10,6,12,11]:[0,1,2,5,6,7,8,9,10,11,12];
 const song=()=&gt;songs[playlist()[idx]];
-let tap,down;
+let tap,down,stockSource=2,stockMenu=false;
 w.addEventListener(&quot;pointerdown&quot;,e=&gt;{down=menu||e.target.closest(&quot;.menu,input&quot;)?null:[e.clientX,e.clientY]});
 w.addEventListener(&quot;pointerup&quot;,e=&gt;{if(down&amp;&amp;e.clientY-down[1]&gt;Math.max(46,Math.abs(e.clientX-down[0])*1.5)){clearTimeout(tap);shown=false;menu=false;draw();e.stopPropagation()}down=null},true);
 redraw.push(k=&gt;{
@@ -2985,6 +2997,24 @@ if(thumb.dataset.cover!==String(art)){
     thumb.dataset.cover=String(art);
   }
 }
+if(nativeMusic){
+  menu=false;mini=false;w.className=&#x27;widget&#x27;;
+  w.innerHTML=`&lt;nav&gt;&lt;button title=&quot;Свернуть&quot; data-do=&quot;hide&quot;&gt;${icon(&#x27;down&#x27;)}&lt;/button&gt;&lt;button class=&quot;src&quot; title=&quot;Источник музыки&quot; data-do=&quot;stockMenu&quot;&gt;${logo(stockSource)}${icon(&#x27;down&#x27;)}&lt;/button&gt;&lt;button data-do=&quot;stockOpen&quot; title=&quot;Открыть&quot;&gt;${icon(&#x27;expand&#x27;)}&lt;/button&gt;&lt;/nav&gt;
+    &lt;div class=&quot;art&quot;&gt;&lt;/div&gt;&lt;div class=&quot;connect&quot;&gt;${stockSource===2?&#x27;Подкл. устройство&#x27;:&#x27;Подключите USB&#x27;}&lt;button data-do=&quot;stockOpen&quot;&gt;Открыть&lt;/button&gt;&lt;/div&gt;
+    ${stockMenu?&#x27;&lt;div class=&quot;stock-list&quot;&gt;&#x27;+[2,3].map(j=&gt;&#x27;&lt;button data-stock=&quot;&#x27;+j+&#x27;&quot;&gt;&#x27;+logo(j)+sources[j][1]+&#x27;&lt;/button&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;:&#x27;&#x27;}`;
+  w.onclick=e=&gt;{
+    const button=e.target.closest(&#x27;button&#x27;);
+    if(!button)return;
+    const action=button.dataset.do;
+    if(action===&#x27;stockOpen&#x27;)return message(&#x27;Откроется &#x27;+sources[stockSource][1]);
+    if(button.dataset.stock)stockSource=Number(button.dataset.stock);
+    stockMenu=action===&#x27;stockMenu&#x27;&amp;&amp;!stockMenu;
+    if(action===&#x27;hide&#x27;)return dismissMusic();
+    draw();
+  };
+  return;
+}
+stockMenu=false;
 if(on(3)&amp;&amp;art&gt;=0){cover.classList.add(&#x27;spinning&#x27;);cover.style.animationPlayState=playing?&#x27;running&#x27;:&#x27;paused&#x27;}
 cover.onpointerdown=e=&gt;{x=e.clientX;y=e.clientY;cover.setPointerCapture(e.pointerId)};
 cover.onpointerup=e=&gt;{const dx=e.clientX-x;if(Math.abs(dx)&gt;32&amp;&amp;Math.abs(dx)&gt;1.4*Math.abs(e.clientY-y)){jump(dx&lt;0?1:-1)}};
@@ -4827,7 +4857,7 @@ draw()}
       else state.hidden.push(item);
     }
     else state[key]=event.target.checked;
-    if(Object.hasOwn(musicOptions,key)){musicPrefs[key]=state[key]; saveMusic(); if(key===&quot;musicReplace&quot;&amp;&amp;!state[key])previewMusic=false;}
+    if(Object.hasOwn(musicOptions,key)){musicPrefs[key]=state[key]; saveMusic();}
     if(key===&#x27;stockIconTint&#x27;){
       const snapshot=globalThis.openai?.widgetState;
       globalThis.openai?.setWidgetState?.({...snapshot,privateContent:{...snapshot?.privateContent,stockIconTint:state.stockIconTint}})?.catch(()=&gt;{});
