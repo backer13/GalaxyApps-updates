@@ -2142,7 +2142,7 @@ background:radial-gradient(circle at var(--x) var(--y),color-mix(in srgb,var(--t
 &lt;style&gt;
 #galaxybar-cabin-viewport {width:100%;aspect-ratio:16/9;overflow:hidden}
 #galaxybar-app-demo {
-  --gb-bg:#1c2329; --gb-text:#e8eff6; --gb-muted:#a9bac8; --gb-card:#2d353e; --gb-tile:#39434d;
+  --gb-bg:#1c2329; --gb-text:#e8eff6; --gb-muted:#a9bac8; --gb-card:#2d353e; --gb-tile:#39434d; --gb-control-bg:#424e5b;
   --gb-blue:#1666eb; --gb-accent:#77b1ff; --gb-line:#35414b; --gb-dock:#22272d;
   position:relative; isolation:isolate; container-type:inline-size; color-scheme:dark;width:1280px;height:720px;
   color:var(--gb-text); background:var(--gb-bg); border-radius:12px; overflow:hidden;
@@ -2256,13 +2256,13 @@ background:radial-gradient(circle at var(--x) var(--y),color-mix(in srgb,var(--t
 #galaxybar-app-demo nav .gb-installer-link:focus-visible {outline:2px solid var(--gb-text);outline-offset:2px}
 #galaxybar-app-demo nav button[aria-current=&quot;page&quot;] {border-color:var(--gb-accent);background:linear-gradient(90deg,var(--gb-tile),transparent);color:var(--gb-accent)}
 #galaxybar-app-demo main {padding:14px 12px 22px;min-width:0;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;touch-action:pan-y pinch-zoom;scrollbar-width:none;font-size:calc(14px * var(--gb-scale,1))}
-#galaxybar-app-demo .gb-control,#galaxybar-app-demo .gb-tile,#galaxybar-app-demo .gb-segments button {background:var(--gb-control-bg,var(--gb-card));border-radius:8px;min-height:38px;padding:7px 11px}
+#galaxybar-app-demo .gb-control,#galaxybar-app-demo .gb-tile,#galaxybar-app-demo .gb-segments button {background:var(--gb-control-bg);border-radius:8px;min-height:38px;padding:7px 11px}
 #galaxybar-app-demo .gb-control.gb-primary,#galaxybar-app-demo .gb-segments button[aria-pressed=&quot;true&quot;] {background:var(--gb-blue);color:#fff}
 #galaxybar-app-demo .gb-control[data-action=&quot;reset&quot;],#galaxybar-app-demo .gb-dialog[data-danger] .gb-primary {background:#c12b39;color:#fff}
 #galaxybar-app-demo .gb-tile {display:flex;align-items:center;gap:7px;min-width:0;text-align:left;width:100%;min-height:42px}
 #galaxybar-app-demo .gb-arrow {margin-left:auto;color:var(--gb-muted);flex:none}
 #galaxybar-app-demo .gb-actions,#galaxybar-app-demo .gb-segments {display:flex;gap:5px;flex-wrap:wrap;margin:7px 0}
-#galaxybar-app-demo .gb-segments {background:var(--gb-control-bg,var(--gb-card));border-radius:8px}
+#galaxybar-app-demo .gb-segments {background:var(--gb-control-bg);border-radius:8px}
 #galaxybar-app-demo .gb-segments button {flex:1;border-radius:7px;min-width:max-content;padding-inline:7px}
 #galaxybar-app-demo .gb-row,#galaxybar-app-demo .gb-switch {display:flex;align-items:center;gap:9px;min-height:37px}
 #galaxybar-app-demo .gb-row.gb-divider {border-bottom:1px solid var(--gb-line)}
