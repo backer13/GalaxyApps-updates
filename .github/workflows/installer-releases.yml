@@ -25,6 +25,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Select tested apksigner for CarLyx certificate verification
+        run: |
+          jar="$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar"
+          if [ ! -f "$jar" ]; then
+            sdkmanager --install "build-tools;35.0.0"
+          fi
+          test -f "$jar"
+          echo "APKSIGNER_JAR=$jar" >> "$GITHUB_ENV"
       - name: Fetch and verify latest APKs
         id: sync
         continue-on-error: true
