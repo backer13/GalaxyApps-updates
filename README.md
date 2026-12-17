@@ -2,13 +2,15 @@
 
 # GalaxyApps
 
-### GalaxyBar · GalaxySplit · GalaxyWalls
+### GalaxyBar · GalaxySplit · Galaxy DVR · GalaxyWalls
 
 [Установщик для Starship 7 / Android 9](https://backer13.github.io/GalaxyApps-updates/installer/) · [Как пополнить каталог](installer/README.md)
 
-Каталог: GalaxySplit, GalaxyBar, GalaxyWalls, GeelySound, YandexMusicLite. Подключение по USB в браузере; установка собственного APK с компьютера или телефона.
+Каталог: GalaxySplit, GalaxyBar, Galaxy DVR, GalaxyWalls, GeelySound, YandexMusicLite. Подключение по USB в браузере; установка собственного APK с компьютера или телефона.
 
 Приложения для ГУ **Geely Galaxy Starship 7 (дорестайлинг)**.
+
+[Galaxy DVR 1.10](https://github.com/backer13/GalaxyApps-updates/releases/tag/galaxydvr-v1.10) подходит для телефона и ГУ с Android 9 и новее. Поддерживаются в том числе регистраторы рестайлингового Starship 7.
 
 Разрабатывались и тестировались на дорестайлинговой версии автомобиля.
 
