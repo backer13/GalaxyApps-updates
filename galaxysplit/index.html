@@ -2543,7 +2543,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     theme:2,follow:true,day:&#x27;07:00&#x27;,night:&#x27;19:00&#x27;,scale:120,rounded:true,windowBg:0,perPreset:false,chrome:0,chromeFade:85,
     compact:true,collapsed:false,position:0,compactPosition:1,opacity:50,size:48,gap:0,dividerHidden:true,dividerWidth:64,
     dividerColor:&#x27;#242c35&#x27;,freeX:50,freeY:50,autoStart:false,startup:0,backgroundMode:0,backCloses:false,
-    batteryExempt:false,notification:false,floatingReturn:true,floatingReturnSize:1
+    batteryExempt:false,notification:false,floatingReturn:true,floatingReturnSize:1,hideFullscreen:true
   };
   let settings={...stock,controls:Object.fromEntries([...islandControls,...extraIslandControls].map(([id])=&gt;[id,true]))};
   let presets=[
@@ -2633,7 +2633,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
   function screenPage() {
     return card(&#x27;Масштаб интерфейса&#x27;,range(&#x27;scale&#x27;,&#x27;Размер текста и элементов&#x27;,100,150,10,settings.scale,&#x27;%&#x27;))+
-      card(&#x27;Окна приложений&#x27;,toggle(&#x27;Закруглённые углы&#x27;,&#x27;rounded&#x27;)+&#x27;&lt;small&gt;Скругление 20 dp и отступы 8 dp вокруг каждого окна. Применяется при запуске пресета.&lt;/small&gt;&#x27;+
+      card(&#x27;Окна приложений&#x27;,toggle(&#x27;Закруглённые углы&#x27;,&#x27;rounded&#x27;)+&#x27;&lt;small&gt;Скругляет углы и добавляет отступы вокруг каждого окна при запуске пресета.&lt;/small&gt;&#x27;+
         &#x27;&lt;small&gt;Подложка автоматически следует теме приложения.&lt;/small&gt;&#x27;)+
       card(&#x27;Системные панели&#x27;,toggle(&#x27;Настраивать верхнюю панель для каждого пресета&#x27;,&#x27;perPreset&#x27;)+
         (settings.perPreset?&#x27;&#x27;:chromeForm(&#x27;chrome&#x27;,settings.chrome))+
@@ -2821,7 +2821,7 @@ html&gt;body{padding:0}&lt;/style&gt;
         help(collapseTitle,&#x27;background&#x27;))+
       card(&#x27;Быстрый возврат в сплит&#x27;,toggle(&#x27;Плавающая кнопка «К сплиту»&#x27;,&#x27;floatingReturn&#x27;)+
         (settings.floatingReturn?heading(sizeTitle)+segments(&#x27;floatingReturnSize&#x27;,sizeTitle,
-          [&#x27;Малый&#x27;,&#x27;Средний&#x27;,&#x27;Большой&#x27;],settings.floatingReturnSize):&#x27;&#x27;))+
+          [&#x27;Малый&#x27;,&#x27;Средний&#x27;,&#x27;Большой&#x27;],settings.floatingReturnSize)+toggle(&#x27;Скрывать в полноэкранном режиме&#x27;,&#x27;hideFullscreen&#x27;):&#x27;&#x27;))+
       card(&#x27;Свайп «Назад»&#x27;,toggle(&#x27;Закрывать разделение и выходить из GalaxySplit&#x27;,&#x27;backCloses&#x27;))+
       card(&#x27;Фоновая работа&#x27;,&#x27;&lt;div class=&quot;gs-row&quot;&gt;&lt;h3&gt;Оптимизация батареи&lt;/h3&gt;&#x27;+help(&#x27;Оптимизация батареи&#x27;,&#x27;battery&#x27;)+&#x27;&lt;/div&gt;&#x27;+
         &#x27;&lt;p class=&quot;gs-battery-state&quot;&#x27;+(optimized?&#x27; data-warning&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+
@@ -2831,6 +2831,7 @@ html&gt;body{padding:0}&lt;/style&gt;
         &#x27;&lt;small&gt;Помогает GalaxySplit оставаться в памяти, пока сплит свёрнут.&lt;/small&gt;&#x27;);
   }
   const publicHistory=[
+    {&quot;version&quot;: &quot;1.82&quot;, &quot;since&quot;: &quot;1.76&quot;, &quot;changes&quot;: [&quot;Кнопка «К сплиту» теперь автоматически скрывается в полноэкранном режиме, например при просмотре видео. Функцию можно отключить в настройках.&quot;, &quot;Оптимизирована работа приложения, повышена стабильность, улучшен внешний вид и исправлен ряд ошибок.&quot;]},
     {&quot;version&quot;: &quot;1.76&quot;, &quot;since&quot;: &quot;1.73&quot;, &quot;changes&quot;: [&quot;Клавиатура снова открывается в других приложениях, пока GalaxySplit свёрнут.&quot;, &quot;Кнопка «К сплиту» возвращает сохранённые окна. Если прошивка успела закрыть одно из приложений в фоне, GalaxySplit заново открывает только его.&quot;]},
     {&quot;version&quot;: &quot;1.73&quot;, &quot;since&quot;: &quot;1.63&quot;, &quot;changes&quot;: [&quot;Кнопка «К сплиту» возвращает открытые окна из фона. Её можно перетащить долгим нажатием, а переключатель находится в разделе «Запуск и фоновая работа».&quot;, &quot;Мелкие графические правки.&quot;]},
     {&quot;version&quot;: &quot;1.63&quot;, &quot;since&quot;: &quot;1.54&quot;, &quot;changes&quot;: [&quot;Возврат в сплит. В режиме «Оставить в фоне» окна сохраняются при выходе на рабочий стол. При возврате GalaxySplit восстанавливает раскладку с теми же окнами и пропорциями.&quot;, &quot;Последний запуск. «Повторить» открывает приложения в последнем порядке, с изменёнными пропорциями и временными заменами. Эту раскладку можно сохранить отдельным пресетом или выбрать для запуска при старте.&quot;, &quot;Пресеты. Компактные карточки показывают схему двух или трёх окон. Из карточки можно заменить недоступное приложение. В редакторе появилось подтверждение выхода при несохранённых изменениях.&quot;, &quot;Островок. Выбранная граница между окнами подсвечивается при переключении. В настройках можно посмотреть островок для двух и трёх окон.&quot;, &quot;Диагностика. Отчёт можно просмотреть на ГУ, сохранить в TXT или отправить разработчику. Номер для обращения выглядит как GS‑123.&quot;]},
@@ -3056,7 +3057,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     returnButton.style.setProperty(&#x27;--return-size&#x27;,settings.floatingReturnSize===0?0:settings.floatingReturnSize+1);
     returnButton.toggleAttribute(&#x27;data-preview&#x27;,Boolean(returnPreview));
     returnButton.tabIndex=returnPreview?-1:0;
-    returnButton.hidden=!settings.floatingReturn||(!returnPreview&amp;&amp;(desktop.hidden||suspended?.backgroundMode!==0));
+    returnButton.hidden=!settings.floatingReturn||(!returnPreview&amp;&amp;(desktop.hidden||suspended?.backgroundMode!==0||(settings.hideFullscreen&amp;&amp;!!document.fullscreenElement)));
     if(!returnButton.hidden)placeReturnButton();
     if(view===&#x27;split&#x27;){
       renderSplit();
@@ -3109,7 +3110,17 @@ html&gt;body{padding:0}&lt;/style&gt;
     section=id;
     render();
   }
+  document.addEventListener(&#x27;fullscreenchange&#x27;,()=&gt;{if(view===&#x27;desktop&#x27;)render();});
+  let ratioDrafts;
+  function changeLayout(count,layout) {
+    const key=(n,l)=&gt;n===2?0:l===2?2:1;
+    ratioDrafts[key(draft.count,draft.layout)]=[draft.ratio,draft.second];
+    draft.count=count;draft.layout=layout;
+    [draft.ratio,draft.second]=ratioDrafts[key(count,layout)];
+    if(count===3)normalizeThree(draft);
+  }
   function editPreset(p,once=false) {
+    ratioDrafts=[[p?.ratio||50,50],[p?.third&amp;&amp;p?.layout===2?60:p?.ratio||50,50],[35,30]];
     draft=p?{count:p.third?3:2,layout:0,second:50,...p,autoName:false}:{id:0,once,left:&#x27;&#x27;,right:&#x27;&#x27;,third:&#x27;&#x27;,count:2,layout:0,second:50,name:&#x27;&#x27;,ratio:50,chrome:settings.chrome,autoName:true};
     section=&#x27;presets&#x27;;render(true);
   }
@@ -3379,9 +3390,9 @@ html&gt;body{padding:0}&lt;/style&gt;
         render();return;
       case &#x27;player&#x27;: playing=!playing;render();return;
       case &#x27;set&#x27;:
-        if(id===&#x27;windowCount&#x27;){if(draft.count===Number(extra)+2)return;draft.count=Number(extra)+2;if(draft.count===3&amp;&amp;!draft.left&amp;&amp;draft.right!==&#x27;nav&#x27;&amp;&amp;draft.third!==&#x27;nav&#x27;)draft.left=&#x27;nav&#x27;;if(draft.autoName)suggestName();}
+        if(id===&#x27;windowCount&#x27;){if(draft.count===Number(extra)+2)return;changeLayout(Number(extra)+2,draft.layout);if(draft.count===3&amp;&amp;!draft.left&amp;&amp;draft.right!==&#x27;nav&#x27;&amp;&amp;draft.third!==&#x27;nav&#x27;)draft.left=&#x27;nav&#x27;;if(draft.autoName)suggestName();}
         else if(id===&#x27;previewWindows&#x27;){islandPreviewCount=Number(extra)+2;islandPreviewBoundary=0;}
-        else if(id===&#x27;threeLayout&#x27;){if(draft.layout===Number(extra))return;draft.layout=Number(extra);if(draft.layout===2){draft.ratio=35;draft.second=30;}normalizeThree(draft);}
+        else if(id===&#x27;threeLayout&#x27;){if(draft.layout===Number(extra))return;changeLayout(draft.count,Number(extra));}
         else if(id===&#x27;ratio&#x27;)draft.ratio=20+Number(extra)*10;
         else if(id===&#x27;compact&#x27;)settings.compact=Number(extra)===1;
         else if(id===&#x27;floatingReturnSize&#x27;){

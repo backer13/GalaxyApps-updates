@@ -8,9 +8,14 @@
 
 Навигация и музыка, карта и камера — удобные сочетания с запуском из пресета.
 
-**[Попробовать интерактивный макет](https://backer13.github.io/GalaxyApps-updates/galaxysplit/)** · **[Скачать GalaxySplit 1.76 для Starship 7 / Android 9](https://backer13.github.io/GalaxyApps-updates/installer/assets/apps/GalaxySplit-1.76-Stable.apk)**
+**[Попробовать интерактивный макет](https://backer13.github.io/GalaxyApps-updates/galaxysplit/)** · **[Скачать GalaxySplit 1.82 для Starship 7 / Android 9](https://backer13.github.io/GalaxyApps-updates/installer/assets/apps/GalaxySplit-1.82-Stable.apk)**
 
 </div>
+
+## Что нового с 1.76
+
+- Кнопка «К сплиту» теперь автоматически скрывается в полноэкранном режиме, например при просмотре видео. Функцию можно отключить в настройках.
+- Оптимизирована работа приложения, повышена стабильность, улучшен внешний вид и исправлен ряд ошибок.
 
 ## Что нового с 1.73
 
