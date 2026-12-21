@@ -158,6 +158,43 @@
       "telegramUrl": "https://t.me/YandexMusicLite"
     },
     {
+      "id": "carlyx-music",
+      "name": "Carlyx Music",
+      "author": "@n1aremilxoxo",
+      "authorUrl": "https://t.me/n1aremilxoxo",
+      "description": "Музыкальный плеер для Starship 7 дорест. Адаптировали под Android 9, доработали воспроизведение с USB, автовоспроизведение и подбор цветов по обложке трека.",
+      "package": "music.carlyx",
+      "file": "assets/apps/Carlyx-Music-1.5.49-P145.apk",
+      "version": "1.5.49",
+      "versionCode": 59,
+      "minSdk": 28,
+      "bytes": 10103650,
+      "sha256": "65f7dbee80d6656b3818402dc6432c65ae18fdff4741600e6d0c87424242ac70",
+      "icon": "assets/icons/carlyx-music.svg",
+      "modifiedBy": "Den Topchiev",
+      "installNote": "У мода другая подпись. Установить поверх оригинального Carlyx Music нельзя."
+    },
+    {
+      "id": "galaxytube",
+      "name": "GalaxyTube",
+      "author": "hr-al",
+      "authorUrl": "https://github.com/hr-al",
+      "description": "Версия MonjaroTube 1.0.1 для Starship 7 дорест. Адаптировали подключение к YouTube под Android 9 и добавили профиль P145. Устанавливается отдельно от MonjaroTube.",
+      "package": "ru.galaxyapps.galaxytube",
+      "file": "assets/apps/GalaxyTube-0.1.0-P145-test.apk",
+      "version": "0.1.0",
+      "versionCode": 1,
+      "minSdk": 28,
+      "bytes": 918664,
+      "sha256": "a60d4a4ace6ebfb75a9a1dd701959513cc407338e2cecb4bae7f2911dad2f2f2",
+      "icon": "assets/icons/galaxytube.svg",
+      "modifiedBy": "Den Topchiev",
+      "sourceUrl": "https://github.com/hr-al/personal-monjarotube/tree/v1.0.1",
+      "licenseUrl": "https://backer13.github.io/GalaxyApps-updates/installer/licenses/GalaxyTube-MIT.txt"
+    }
+  ],
+  "pausedApps": [
+    {
       "id": "carlyx",
       "name": "CarLyx",
       "author": "@n1aremilxoxo",

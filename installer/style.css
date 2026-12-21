@@ -96,3 +96,5 @@ html[data-theme=light] a{color:#0059bd}
   .mobile-connection:has(#mobileInstallProgress:not([hidden])) .mobile-connection-info{flex:1 1 10rem}
   #cancelMobileDownload{padding:8px 10px;min-height:44px;font-size:14px}
 }
+
+.paused-title{display:flex;align-items:center;gap:12px}.paused-title img{filter:grayscale(1);opacity:.7}.app-card .install-note{border-left:3px solid #d59837;padding-left:10px}
