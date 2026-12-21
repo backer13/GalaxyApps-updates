@@ -175,22 +175,22 @@
       "installNote": "У мода другая подпись. Установить поверх оригинального Carlyx Music нельзя."
     },
     {
-      "id": "galaxytube",
-      "name": "GalaxyTube",
-      "author": "hr-al",
-      "authorUrl": "https://github.com/hr-al",
-      "description": "Версия MonjaroTube 1.0.1 для Starship 7 дорест. Адаптировали подключение к YouTube под Android 9 и добавили профиль P145. Устанавливается отдельно от MonjaroTube.",
-      "package": "ru.galaxyapps.galaxytube",
-      "file": "assets/apps/GalaxyTube-0.1.0-P145-test.apk",
-      "version": "0.1.0",
-      "versionCode": 1,
+      "id": "geelytube",
+      "name": "GeelyTube",
+      "author": "@n1aremilxoxo",
+      "authorUrl": "https://t.me/n1aremilxoxo",
+      "description": "Клиент YouTube для Starship 7 дорест. Адаптировали под Android 9, исправили вылет при выборе видео и отключили плавающий плеер и режим «Картинка в картинке».",
+      "package": "dev.geelytube",
+      "file": "assets/apps/GeelyTube-2.0.16-P145.apk",
+      "version": "2.0.16",
+      "versionCode": 21600,
       "minSdk": 28,
-      "bytes": 918664,
-      "sha256": "a60d4a4ace6ebfb75a9a1dd701959513cc407338e2cecb4bae7f2911dad2f2f2",
-      "icon": "assets/icons/galaxytube.svg",
+      "bytes": 58491552,
+      "sha256": "bcdaded34b45173ed6861db93b2925152c305b3dc591d17a9d51fa29718d5fe2",
+      "icon": "assets/icons/geelytube.png",
       "modifiedBy": "Den Topchiev",
-      "sourceUrl": "https://github.com/hr-al/personal-monjarotube/tree/v1.0.1",
-      "licenseUrl": "https://backer13.github.io/GalaxyApps-updates/installer/licenses/GalaxyTube-MIT.txt"
+      "sourceUrl": "https://ex5app.wingie.ru/apps/60",
+      "installNote": "У мода другая подпись. Установить поверх оригинального GeelyTube нельзя."
     }
   ],
   "pausedApps": [
