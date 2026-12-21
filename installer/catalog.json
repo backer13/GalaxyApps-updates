@@ -191,6 +191,40 @@
       "modifiedBy": "Den Topchiev",
       "sourceUrl": "https://ex5app.wingie.ru/apps/60",
       "installNote": "У мода другая подпись. Установить поверх оригинального GeelyTube нельзя."
+    },
+    {
+      "id": "yandex-auto-hud",
+      "name": "Яндекс Авто Нави · HUD",
+      "package": "ru.yandex.yandexnavi.auto",
+      "file": "assets/apps/Yandex-Auto-Navi-HUD-3.apk",
+      "parts": 3,
+      "icon": "assets/icons/yandex-auto-hud.svg",
+      "version": "2.4.stableyas.3.1140.24-geely.focusfix.1s.locfix.renderfix.hud.3",
+      "versionCode": 24170636,
+      "minSdk": 28,
+      "bytes": 136343535,
+      "sha256": "15223d271cae689829b8217cbc60b88266cf8e9e7347c07041e90f1e012f2939",
+      "releaseChannel": "beta",
+      "modifiedBy": "Den Topchiev",
+      "description": "Модифицированная сборка для Starship 7 2025. Передаёт стрелки, расстояние и доступное название улицы на приборку и HUD. В GalaxyBar+Remote 1.77 откройте «О программе», нажмите пять раз на «Установлена версия» и включите «Выводить подсказки навигации». Затем запустите маршрут. Устанавливается отдельно от обычного Яндекс Навигатора.",
+      "installNote": "Для стрелок нужны GalaxyBar+Remote 1.77 и совместимый GeelyMap от SnickPro. Поверх приложения с другой подписью установить нельзя. При удалении пропадут локальные данные."
+    },
+    {
+      "id": "yango-maps-hud",
+      "name": "Yango Maps · HUD",
+      "package": "com.yango.maps.android",
+      "file": "assets/apps/Yango-Maps-HUD-Street.apk",
+      "parts": 3,
+      "icon": "assets/icons/yango-maps-hud.svg",
+      "version": "99.9.9",
+      "versionCode": 999999999,
+      "minSdk": 26,
+      "bytes": 148679416,
+      "sha256": "f478b6e04f00654ed849a2fa4b810d00d5c9830b517c0d548a188614530658a5",
+      "releaseChannel": "beta",
+      "modifiedBy": "Den Topchiev",
+      "description": "Модифицированная сборка для Starship 7 2025. Передаёт стрелки, расстояние и доступное название улицы на приборку и HUD. В GalaxyBar+Remote 1.77 откройте «О программе», нажмите пять раз на «Установлена версия» и включите «Выводить подсказки навигации». Затем запустите маршрут. Версия 99.9.9 указана в самом APK. Для возврата к обычной версии может потребоваться удаление.",
+      "installNote": "Для стрелок нужны GalaxyBar+Remote 1.77 и совместимый GeelyMap от SnickPro. Поверх приложения с другой подписью установить нельзя. При удалении пропадут локальные данные."
     }
   ],
   "pausedApps": [
