@@ -12,6 +12,7 @@
  "barOp":{"command":"cmd appops get --user {user} ru.galaxybar {op}","parameters":{"user":"^[0-9]{1,4}$","op":"^(RUN_IN_BACKGROUND|RUN_ANY_IN_BACKGROUND)$"}},
  "allowBarOp":{"command":"cmd appops set --user {user} ru.galaxybar {op} allow","parameters":{"user":"^[0-9]{1,4}$","op":"^(RUN_IN_BACKGROUND|RUN_ANY_IN_BACKGROUND)$"}},
  "install":{"command":"pm install -r --user {user} /data/local/tmp/galaxyapps-install.apk","parameters":{"user":"^[0-9]{1,4}$"}},
+ "streamInstall":{"command":"pm install -r --user {user} -S {size}","parameters":{"user":"^[0-9]{1,4}$","size":"^[1-9][0-9]{0,8}$"}},
  "grantBarEngine":{"command":"pm grant --user {user} ru.galaxybar android.car.permission.CAR_ENGINE_DETAILED","parameters":{"user":"^[0-9]{1,4}$"}},
  "grantBarSecureSettings":{"command":"pm grant --user {user} ru.galaxybar android.permission.WRITE_SECURE_SETTINGS","parameters":{"user":"^[0-9]{1,4}$"}},
  "grantGalaxyPermission":{"command":"pm grant --user {user} {package} {permission}","parameters":{"user":"^[0-9]{1,4}$","package":"^ru[.](galaxysplit|galaxybar)$","permission":"^android[.]permission[.](CAMERA|READ_EXTERNAL_STORAGE|WRITE_EXTERNAL_STORAGE)$"}},
