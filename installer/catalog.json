@@ -89,18 +89,18 @@
       "id": "galaxydvr",
       "name": "Galaxy DVR",
       "author": "Den Topchiev",
-      "description": "Универсальное приложение для телефона и ГУ с Android 9 и новее. Прямой эфир, просмотр, скачивание и обрезка записей штатного регистратора Geely. Улучшена совместимость с Boyue L 2026. Русский и английский интерфейс.",
-      "file": "assets/apps/Galaxy-DVR-1.12.apk",
+      "description": "Для телефонов и ГУ с Android 9 и новее на ARM64 и ARMv7. Прямой эфир, просмотр, скачивание и обрезка записей штатного регистратора Geely. Улучшена совместимость с Boyue L 2026. Русский и английский интерфейс.",
+      "file": "assets/apps/Galaxy-DVR-1.12-ARM.apk",
       "icon": "assets/icons/galaxydvr.svg",
       "package": "ru.galaxyapps.recorder",
       "version": "1.12",
       "versionCode": 113,
       "minSdk": 28,
-      "bytes": 38421007,
-      "sha256": "65cfd33815816fcc199db0e8fabed8f0ff54b70d552214c00d42dab9434bf975",
+      "bytes": 23039256,
+      "sha256": "0487fa8e4f864cb478ddc4d32f73b792660e6ad38b8e849e58388c93bbcd88d7",
       "authorUrl": "https://t.me/Den_Topchiev",
       "telegramUrl": "https://t.me/GalaxyAppsRU/1710",
-      "sourceUrl": "https://github.com/backer13/GalaxyApps-updates/blob/main/installer/assets/apps/Galaxy-DVR-1.12.apk"
+      "sourceUrl": "https://github.com/backer13/GalaxyApps-updates/blob/main/installer/assets/apps/Galaxy-DVR-1.12-ARM.apk"
     },
     {
       "id": "galaxywalls",
