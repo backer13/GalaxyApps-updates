@@ -175,24 +175,6 @@
       "installNote": "У мода другая подпись. Установить поверх оригинального Carlyx Music нельзя."
     },
     {
-      "id": "geelytube",
-      "name": "CarlyxTube (GeelyTube)",
-      "author": "@n1aremilxoxo",
-      "authorUrl": "https://t.me/n1aremilxoxo",
-      "description": "Клиент YouTube для Starship 7 дорест. Адаптировали под Android 9, исправили вылет при выборе видео и отключили плавающий плеер и режим «Картинка в картинке».",
-      "package": "dev.geelytube",
-      "file": "assets/apps/CarlyxTube-2.0.18-P145.apk",
-      "version": "2.0.18",
-      "versionCode": 21800,
-      "minSdk": 28,
-      "bytes": 58424723,
-      "sha256": "83189271b72d9f81958c6d95049604fd55cef7ec9541c5c4d73de6c600af997d",
-      "icon": "assets/icons/geelytube.png",
-      "modifiedBy": "Den Topchiev",
-      "sourceUrl": "https://ex5app.wingie.ru/apps/60",
-      "installNote": "Обновляется поверх нашего мода GeelyTube 2.0.16. У оригинального приложения другая подпись, установить поверх него нельзя."
-    },
-    {
       "id": "yandex-auto-hud",
       "name": "Яндекс Авто Нави · HUD",
       "package": "ru.yandex.yandexnavi.auto",
@@ -244,6 +226,25 @@
       "telegramUrl": "https://t.me/geelyex5emidev/50",
       "icon": "assets/icons/carlyx.svg",
       "websiteUrl": "https://carlyx.ru/"
+    },
+    {
+      "id": "geelytube",
+      "name": "CarlyxTube (GeelyTube)",
+      "author": "@n1aremilxoxo",
+      "authorUrl": "https://t.me/n1aremilxoxo",
+      "description": "Клиент YouTube для Starship 7 дорест. Адаптировали под Android 9, исправили вылет при выборе видео и отключили плавающий плеер и режим «Картинка в картинке».",
+      "package": "dev.geelytube",
+      "file": "assets/apps/CarlyxTube-2.0.18-P145.apk",
+      "version": "2.0.18",
+      "versionCode": 21800,
+      "minSdk": 28,
+      "bytes": 58424723,
+      "sha256": "83189271b72d9f81958c6d95049604fd55cef7ec9541c5c4d73de6c600af997d",
+      "icon": "assets/icons/geelytube.png",
+      "modifiedBy": "Den Topchiev",
+      "sourceUrl": "https://ex5app.wingie.ru/apps/60",
+      "installNote": "Обновляется поверх нашего мода GeelyTube 2.0.16. У оригинального приложения другая подпись, установить поверх него нельзя.",
+      "pauseReason": "Установка временно отключена. Проверяем жалобу на воспроизведение видео в версии 2.0.18."
     }
   ]
 }
