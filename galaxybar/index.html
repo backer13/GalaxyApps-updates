@@ -3003,7 +3003,7 @@ html[data-visualize-standalone] #galaxybar-app-demo &gt; .gb-layout {block-size:
   const state = {
     section:0, tripRecording:globalThis.openai?.widgetState?.privateContent?.tripRecording!==false,routeOn:globalThis.openai?.widgetState?.privateContent?.routeOn===true,routeDays:globalThis.openai?.widgetState?.privateContent?.routeDays||90, enabled:true, limit:3, diagnosticSpeedGranted:false,
     vehicleProfile:&#x27;starship&#x27;,batterySize:0,batterySize2026:0,
-    experimental:true,escEnabled:false,navEnabled:true,acEnabled:true,acRestore:true,nightOrder:4,
+    experimental:true,escEnabled:true,navEnabled:true,acEnabled:true,acRestore:true,nightOrder:4,
     nightOptions:{style:0,nav:0,source:0,swap:false,brightness:80,horizon:false,fullscreen:true,hideStatusBar:false,hideGalaxyBar:true,speed:true,engine:true,battery:true,fuel:true,temperature:true,time:true,
       ...globalThis.openai?.widgetState?.privateContent?.nightOptions},
     widgetFields:{battery:[true,false,true,true,true],engine:[true,true,false,false],cabin:[true,true]},
@@ -4705,7 +4705,7 @@ track.onpointermove=e=&gt;{if(!drag)return;dx=clamp(e.clientX-drag[0],-zoom*w/2,
   const shadow=dockHost.attachShadow({mode:&#x27;open&#x27;});
   const musicPlayForPanel=root.querySelector(&#x27;.gb-music-play&#x27;);
   let dockData=savedSettings?.p145Dock||{value:&#x27;3:1:012345678&#x27;,bound:{}};
-  state.dockEnabled=dockData.enabled??openDockInitially;
+  state.dockEnabled=dockData.enabled??true;
   let dockEditor=false, dockView=null, dockGesture=null;
   function rememberDock(){
     const snapshot=globalThis.openai?.widgetState;
@@ -4732,7 +4732,10 @@ track.onpointermove=e=&gt;{if(!drag)return;dx=clamp(e.clientX-drag[0],-zoom*w/2,
     heading.tabIndex=-1;heading.focus({preventScroll:true});
   }
   function syncDock(){
-    if(dockEditor)return;
+    if(dockEditor){
+      shadow.getElementById(&#x27;screen&#x27;)?.classList.toggle(&#x27;light&#x27;,root.dataset.theme===&#x27;light&#x27;);
+      return;
+    }
     const active=state.experimental&amp;&amp;state.vehicleProfile===&#x27;starship&#x27;&amp;&amp;state.dockEnabled;
     for(const child of stockDock.children)if(child!==dockHost)child.style.display=active?&#x27;none&#x27;:&#x27;&#x27;;
     if(!active){dockHost.remove();dockView=null;stockDock.style.height=&#x27;&#x27;;return}
@@ -4980,7 +4983,7 @@ function draw(){
  resetFeedback();
  $(&#x27;undo&#x27;).disabled=scrolling===storedScroll&amp;&amp;layoutValue()===baseline&amp;&amp;binding()===initialBinding&amp;&amp;dividerList().join()===storedDividers.join()&amp;&amp;pinList().join()===storedPins.join();
  $(&#x27;hint&#x27;).textContent=tr(...captions.hint);
- screenEl.className=systemLight.matches?&#x27;light&#x27;:&#x27;&#x27;;
+ screenEl.classList.toggle(&#x27;light&#x27;,root.dataset.theme===&#x27;light&#x27;);
  segment(&#x27;density&#x27;,tr([&#x27;Плотно&#x27;,&#x27;Обычно&#x27;,&#x27;Свободно&#x27;],[&#x27;Compact&#x27;,&#x27;Normal&#x27;,&#x27;Spacious&#x27;]),density,i=&gt;density=i);
  segment(&#x27;styles&#x27;,tr([&#x27;Классика&#x27;,&#x27;Плитки&#x27;,&#x27;Подписи&#x27;,&#x27;Li Auto&#x27;],[&#x27;Classic&#x27;,&#x27;Tiles&#x27;,&#x27;Labels&#x27;,&#x27;Li Auto&#x27;]),style,i=&gt;style=i);
  const filled=(!scrolling&amp;&amp;order.length&gt;=limit);
@@ -5591,7 +5594,7 @@ $(&#x27;cancel&#x27;).onclick=()=&gt;{
     const light=state.day&lt;=state.night ? time&gt;=state.day&amp;&amp;time&lt;state.night : time&gt;=state.day||time&lt;state.night;
     return light?&#x27;light&#x27;:&#x27;dark&#x27;;
   }
-  systemLight.addEventListener(&#x27;change&#x27;,()=&gt;{dockView?.draw();if(state.theme===2&amp;&amp;state.follow)render();});
+  systemLight.addEventListener(&#x27;change&#x27;,()=&gt;{if(state.theme===2&amp;&amp;state.follow)render();});
   function render() {
     if (renderedSection !== undefined) sectionScroll.set(renderedSection, main.scrollTop);
     root.dataset.section = state.section;
