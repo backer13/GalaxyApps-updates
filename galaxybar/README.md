@@ -8,7 +8,7 @@
 
 Ярлыки приложений, папки, автомобильные виджеты и быстрые действия.
 
-**[Попробовать интерактивный макет](https://backer13.github.io/GalaxyApps-updates/galaxybar/)** · **[Скачать GalaxyBar 1.77](https://github.com/backer13/GalaxyApps-updates/releases/tag/galaxybar-v1.77)** · **[Онлайн-установщик](https://backer13.github.io/GalaxyApps-updates/installer/)**
+**[Попробовать интерактивный макет](https://backer13.github.io/GalaxyApps-updates/galaxybar/)** · **[Скачать GalaxyBar 1.78](https://github.com/backer13/GalaxyApps-updates/releases/tag/galaxybar-v1.78)** · **[Онлайн-установщик](https://backer13.github.io/GalaxyApps-updates/installer/)**
 
 </div>
 
@@ -45,7 +45,7 @@
 
 ## Получить приложение
 
-**GalaxyBar+Remote 1.77** — GalaxyBar с веб-пультом. [Скачать APK](https://github.com/backer13/GalaxyApps-updates/releases/tag/galaxybar-remote-v1.77) · [Интерактивный макет](https://backer13.github.io/GalaxyApps-updates/galaxybar/remote.html).
+**GalaxyBar+Remote 1.78** — GalaxyBar с веб-пультом. [Скачать APK](https://github.com/backer13/GalaxyApps-updates/releases/tag/galaxybar-remote-v1.78) · [Интерактивный макет](https://backer13.github.io/GalaxyApps-updates/galaxybar/remote.html).
 
 **[Релизы и обсуждение • Telegram • @GalaxyAppsRU](https://t.me/GalaxyAppsRU)**
 
