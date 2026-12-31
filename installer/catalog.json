@@ -164,15 +164,15 @@
       "authorUrl": "https://t.me/n1aremilxoxo",
       "description": "Музыкальный плеер для Starship 7 дорест. Адаптировали под Android 9, доработали воспроизведение с USB, автовоспроизведение и подбор цветов по обложке трека.",
       "package": "music.carlyx",
-      "file": "assets/apps/Carlyx-Music-1.5.49-P145.apk",
-      "version": "1.5.49",
-      "versionCode": 59,
+      "file": "assets/apps/Carlyx-Music-1.5.61-P145.apk",
+      "version": "1.5.61",
+      "versionCode": 71,
       "minSdk": 28,
-      "bytes": 10103650,
-      "sha256": "65f7dbee80d6656b3818402dc6432c65ae18fdff4741600e6d0c87424242ac70",
+      "bytes": 10148775,
+      "sha256": "f85b328744e9f601cfa76bb7a9d37bb694a48eb5d854d9b247c7d984907498ee",
       "icon": "assets/icons/carlyx-music.svg",
       "modifiedBy": "Den Topchiev",
-      "installNote": "У мода другая подпись. Установить поверх оригинального Carlyx Music нельзя."
+      "installNote": "Обновляется поверх нашего мода 1.5.49. У оригинального Carlyx Music другая подпись, установить поверх него нельзя."
     },
     {
       "id": "yandex-auto-hud",
